@@ -2,11 +2,11 @@
 
 [ext_resource type="Theme" uid="uid://c470tnqsj1f3q" path="res://assets/ui elements/new_theme.tres" id="1_w2gmr"]
 [ext_resource type="PackedScene" uid="uid://0le3t3blsldc" path="res://scenes/play_button.tscn" id="2_fqoth"]
-[ext_resource type="Script" uid="uid://dgsbjiyjoylwr" path="res://Scripts/play_button.gd" id="3_rh26o"]
+[ext_resource type="Script" path="res://scripts/PlayButton.cs" id="3_rh26o"]
 [ext_resource type="PackedScene" uid="uid://dpjbhuqhfol02" path="res://scenes/option_button.tscn" id="4_nfexr"]
-[ext_resource type="Script" uid="uid://db4k4l2qdhdp0" path="res://Scripts/option_button.gd" id="5_e0jkv"]
+[ext_resource type="Script" path="res://scripts/OptionButtonHandler.cs" id="5_e0jkv"]
 [ext_resource type="PackedScene" uid="uid://plgxvibwsxw1" path="res://scenes/quit_button.tscn" id="6_11rsu"]
-[ext_resource type="Script" uid="uid://db8fc1xfinxl8" path="res://Scripts/quit_button.gd" id="7_ymjvl"]
+[ext_resource type="Script" path="res://scripts/QuitButton.cs" id="7_ymjvl"]
 
 [node name="Control" type="Control" unique_id=1452029217]
 layout_mode = 3
@@ -60,5 +60,4 @@ script = ExtResource("7_ymjvl")
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/OptionButton" to="PanelContainer/VBoxContainer/OptionButton" method="_on_pressed"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/OptionButton" to="PanelContainer/VBoxContainer/QuitButton" method="_on_option_button_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="PanelContainer/VBoxContainer/QuitButton" method="_on_pressed"]

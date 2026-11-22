@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rm3uws0m0vvu"]
 
 [ext_resource type="Texture2D" uid="uid://cj2cq273qyvpv" path="res://icon.svg" id="1_2aw8l"]
-[ext_resource type="Script" uid="uid://b5hh58um4ucji" path="res://scripts/plr.gd" id="1_unb2m"]
+[ext_resource type="Script" path="res://scripts/PlayerCombat.cs" id="1_unb2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2qocg"]
 size = Vector2(120, 116)

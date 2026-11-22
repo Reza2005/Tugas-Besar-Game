@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dwd2dvbvwnvay"]
 
 [ext_resource type="Texture2D" uid="uid://jki0u7hx4rid" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/buildings_/redHouse_0_0.png" id="1_dlj2c"]
-[ext_resource type="Script" uid="uid://c4x1sosngcbwo" path="res://scripts/house_1.gd" id="1_ld5cv"]
+[ext_resource type="Script" path="res://scripts/House.cs" id="1_ld5cv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ld5cv"]
 atlas = ExtResource("1_dlj2c")
