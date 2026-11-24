@@ -23,6 +23,24 @@ public partial class BattleController : Control
 	private StyleBoxFlat enemy_fill;
 	private string enemy_name = "enemy";
 
+	// The battle screen reuses the map sprites, scaled up so the pixel art stays sharp.
+	private const float BattleSpriteScale = 6f;
+	private SpriteFrames player_frames;
+	private SpriteFrames enemy_frames;
+	private StringName player_anim = "idle";
+	private StringName enemy_anim = "";
+	private double anim_time;
+
+	// The backdrop shader needs to know where the fighters' feet are.
+	private ColorRect background;
+	private float player_feet = 1f;
+	private float enemy_feet = 1f;
+	private double ground_time;
+
+	// How many times Guard can be used in one fight.
+	private const int MaxGuardsPerBattle = 3;
+	private int guards_left = MaxGuardsPerBattle;
+
 	public override void _Ready()
 	{
 		enemy_texture = GetNode<TextureRect>("MainLayout/BattleArea/EnemySide/VBoxContainer/TextureRect");
@@ -35,8 +53,150 @@ public partial class BattleController : Control
 		atk_button = GetNode<Button>("MainLayout/ActionContainer/AtkButton");
 		block_button = GetNode<Button>("MainLayout/ActionContainer/BlockButton");
 		txt_label = GetNode<Label>("MainLayout/PanelContainer/Label");
+		background = GetNodeOrNull<ColorRect>("ColorRect");
 		player_fill = setup_bar_color(player_hp);
 		enemy_fill = setup_bar_color(enemy_hp);
+	}
+
+	public override void _Process(double delta)
+	{
+		anim_time += delta;
+		update_frame(player_texture, player_frames, player_anim);
+		update_frame(enemy_texture, enemy_frames, enemy_anim);
+
+		// Layout settles within the first few frames, so the ground only needs updating briefly.
+		if (player != null && ground_time < 1.0)
+		{
+			ground_time += delta;
+			update_ground();
+		}
+	}
+
+	// Takes the animations from the sprites on the map: the knight's idle loop and
+	// whatever the enemy that started the fight is playing. If either is missing,
+	// the placeholder picture stays.
+	private void setup_sprites()
+	{
+		var knight = player.GetParent()?.GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
+		if (knight?.SpriteFrames != null && knight.SpriteFrames.HasAnimation("idle"))
+		{
+			player_frames = knight.SpriteFrames;
+			player_anim = "idle";
+		}
+
+		var enemy_sprite = player.current_enemy?.GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
+		if (enemy_sprite?.SpriteFrames != null && enemy_sprite.SpriteFrames.HasAnimation(enemy_sprite.Animation))
+		{
+			enemy_frames = enemy_sprite.SpriteFrames;
+			enemy_anim = enemy_sprite.Animation;
+		}
+
+		size_to_frame(player_texture, player_frames, player_anim);
+		size_to_frame(enemy_texture, enemy_frames, enemy_anim);
+
+		player_feet = feet_fraction(player_frames, player_anim);
+		enemy_feet = feet_fraction(enemy_frames, enemy_anim);
+	}
+
+	// How far down the sprite's rectangle the feet are (0 = top, 1 = bottom): the lowest
+	// row that has any picture in it, over all frames. Used to put the ground under the feet.
+	private static float feet_fraction(SpriteFrames frames, StringName anim)
+	{
+		if (frames == null || !frames.HasAnimation(anim))
+			return 1f;
+
+		var lowest = 0;
+		var height = 0;
+		for (var i = 0; i < frames.GetFrameCount(anim); i++)
+		{
+			var image = frames.GetFrameTexture(anim, i)?.GetImage();
+			if (image == null)
+				continue;
+
+			if (image.IsCompressed())
+				image.Decompress();
+
+			height = image.GetHeight();
+			for (var y = image.GetHeight() - 1; y >= lowest; y--)
+			{
+				var found = false;
+				for (var x = 0; x < image.GetWidth() && !found; x++)
+					found = image.GetPixel(x, y).A > 0.1f;
+
+				if (found)
+				{
+					lowest = y + 1;
+					break;
+				}
+			}
+		}
+
+		return height > 0 && lowest > 0 ? (float)lowest / height : 1f;
+	}
+
+	// Puts the grass horizon a little above the fighters' feet and a shadow under each.
+	private void update_ground()
+	{
+		if (background?.Material is not ShaderMaterial material || Size.X <= 0f || Size.Y <= 0f)
+			return;
+
+		var screen = Size;
+		var player_rect = player_texture.GetGlobalRect();
+		var enemy_rect = enemy_texture.GetGlobalRect();
+		var player_feet_y = player_rect.Position.Y + player_rect.Size.Y * player_feet;
+		var enemy_feet_y = enemy_rect.Position.Y + enemy_rect.Size.Y * enemy_feet;
+		var feet_y = (player_feet_y + enemy_feet_y) / 2f;
+
+		material.SetShaderParameter("blocks", new Vector2(Mathf.Ceil(screen.X / BattleSpriteScale), Mathf.Ceil(screen.Y / BattleSpriteScale)));
+		material.SetShaderParameter("horizon", (feet_y - 40f) / screen.Y);
+		material.SetShaderParameter("shadow_a", shadow_for(player_rect, player_feet_y, screen));
+		material.SetShaderParameter("shadow_b", shadow_for(enemy_rect, enemy_feet_y, screen));
+	}
+
+	private static Vector4 shadow_for(Rect2 rect, float feet_y, Vector2 screen)
+	{
+		var radius_x = rect.Size.X * 0.30f;
+		var radius_y = radius_x * 0.25f;
+		return new Vector4(
+			(rect.Position.X + rect.Size.X / 2f) / screen.X,
+			(feet_y + 2f) / screen.Y,
+			radius_x / screen.X,
+			radius_y / screen.Y);
+	}
+
+	// Shows the first frame at battle size, so the layout is right before the animation runs.
+	private void size_to_frame(TextureRect rect, SpriteFrames frames, StringName anim)
+	{
+		if (frames == null || !frames.HasAnimation(anim) || frames.GetFrameCount(anim) == 0)
+			return;
+
+		var frame = frames.GetFrameTexture(anim, 0);
+		if (frame == null)
+			return;
+
+		rect.Texture = frame;
+		rect.CustomMinimumSize = frame.GetSize() * BattleSpriteScale;
+	}
+
+	private void update_frame(TextureRect rect, SpriteFrames frames, StringName anim)
+	{
+		if (rect == null || frames == null || !frames.HasAnimation(anim))
+			return;
+
+		var count = frames.GetFrameCount(anim);
+		if (count == 0)
+			return;
+
+		var index = (int)(anim_time * frames.GetAnimationSpeed(anim)) % count;
+		rect.Texture = frames.GetFrameTexture(anim, index);
+	}
+
+	// Every way a battle ends (win, Retreat, defeat) removes this scene,
+	// so this is where the world music comes back.
+	public override void _ExitTree()
+	{
+		if (AudioManager.Instance != null && GodotObject.IsInstanceValid(AudioManager.Instance))
+			AudioManager.Instance.PlayWorldMusic();
 	}
 
 	public void init(EnemyData enemy_data, PlayerCombat player_ref)
@@ -56,8 +216,12 @@ public partial class BattleController : Control
 		update_bar_color(player_hp, player_fill);
 		update_bar_color(enemy_hp, enemy_fill);
 		enemy_texture.Texture = enemy_data.texture;
+		setup_sprites();
 		enemy_name = enemy_data.name;
 		txt_label.Text = $"A wild {enemy_name} appears!";
+		guards_left = MaxGuardsPerBattle;
+		update_guard_button();
+		AudioManager.Instance?.PlayBattleMusic();
 		play_intro();
 	}
 
@@ -102,6 +266,8 @@ public partial class BattleController : Control
 			return;
 
 		set_action_buttons_disabled(true);
+		guards_left--;
+		update_guard_button();
 		txt_label.Text = "You brace for the attack.";
 		brace(player_texture);
 		await wait_seconds(0.5);
@@ -114,17 +280,23 @@ public partial class BattleController : Control
 		await wait_seconds(0.4);
 
 		var rolled_damage = GD.RandRange(enemyMinDMG, enemyMaxDMG);
-		var damage = guarding ? (rolled_damage + 1) / 2 : rolled_damage;
+		// Guarding blocks 90-100% of the hit, so it takes little to no damage.
+		var damage = guarding ? Mathf.RoundToInt(rolled_damage * GD.RandRange(0.0, 0.1)) : rolled_damage;
 		await lunge(enemy_texture, player_texture, () =>
 		{
 			player.currentHP = Mathf.Max(0, player.currentHP - damage);
 			animate_bar(player_hp, player.currentHP);
-			hit_flash(player_texture);
-			AudioManager.Instance?.PlaySfx("hurt");
+			if (damage > 0)
+			{
+				hit_flash(player_texture);
+				AudioManager.Instance?.PlaySfx("hurt");
+			}
 			if (guarding)
-				relax(player_texture);
+				relax(player_texture, damage == 0);
 			txt_label.Text = guarding
-				? $"You blocked part of the hit and took {damage}!"
+				? (damage == 0
+					? "You blocked the hit completely!"
+					: $"You blocked most of the hit and took {damage}!")
 				: $"The {enemy_name} hits you for {damage}!";
 		});
 		await wait_seconds(0.8);
@@ -284,10 +456,14 @@ public partial class BattleController : Control
 		tween.TweenProperty(target, "modulate", new Color(0.6f, 0.8f, 1f), 0.15);
 	}
 
-	private void relax(Control target)
+	private void relax(Control target, bool restore_color)
 	{
 		var tween = CreateTween();
+		tween.SetParallel(true);
 		tween.TweenProperty(target, "scale", Vector2.One, 0.2);
+		// A full block has no hit flash, so the guard tint is cleared here.
+		if (restore_color)
+			tween.TweenProperty(target, "modulate", Colors.White, 0.2);
 	}
 
 	private void fade_out(Control target)
@@ -296,10 +472,12 @@ public partial class BattleController : Control
 		tween.TweenProperty(target, "modulate:a", 0.0, 0.6);
 	}
 
+	private void update_guard_button() => block_button.Text = $"GUARD ({guards_left})";
+
 	private void set_action_buttons_disabled(bool disabled)
 	{
 		run_button.Disabled = disabled;
 		atk_button.Disabled = disabled;
-		block_button.Disabled = disabled;
+		block_button.Disabled = disabled || guards_left <= 0;
 	}
 }

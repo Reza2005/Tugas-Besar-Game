@@ -1,0 +1,32 @@
+[gd_resource type="Theme" format=3 uid="uid://d3xx0kjewey3c"]
+
+[ext_resource type="StyleBox" uid="uid://deo078fgupat" path="res://assets/ui elements/title_button_focus.tres" id="1_jo3wl"]
+[ext_resource type="StyleBox" uid="uid://bf8h6j10vlwly" path="res://assets/ui elements/title_button_hover.tres" id="2_8s4nk"]
+[ext_resource type="StyleBox" uid="uid://c38av83ecb2yk" path="res://assets/ui elements/title_button_pressed.tres" id="3_fayek"]
+[ext_resource type="StyleBox" uid="uid://bd3daxs6xxn5j" path="res://assets/ui elements/title_button_normal.tres" id="4_brkvv"]
+[ext_resource type="StyleBox" uid="uid://dm1xrb3101tas" path="res://assets/ui elements/title_panel_empty.tres" id="5_rcuwc"]
+[ext_resource type="FontFile" uid="uid://beni4x3lx6vqs" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="6_twm5e"]
+[ext_resource type="FontFile" uid="uid://i6vgy1snxe3i" path="res://assets/fonts/PixelOperator8.ttf" id="7_qjc8t"]
+
+[resource]
+default_font = ExtResource("7_qjc8t")
+Button/colors/font_color = Color(0.95686275, 0.91764706, 0.8235294, 1)
+Button/colors/font_focus_color = Color(0.95686275, 0.91764706, 0.8235294, 1)
+Button/colors/font_hover_color = Color(1, 0.9411765, 0.72156864, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 32
+Button/styles/focus = ExtResource("1_jo3wl")
+Button/styles/hover = ExtResource("2_8s4nk")
+Button/styles/hover_pressed = ExtResource("3_fayek")
+Button/styles/normal = ExtResource("4_brkvv")
+Button/styles/pressed = ExtResource("3_fayek")
+PanelContainer/styles/panel = ExtResource("5_rcuwc")
+RichTextLabelTitle/base_type = &"RichTextLabel"
+RichTextLabelTitle/colors/default_color = Color(1, 0.8235294, 0.47843137, 1)
+RichTextLabelTitle/colors/font_outline_color = Color(0.101960786, 0.043137256, 0.18039216, 1)
+RichTextLabelTitle/colors/font_shadow_color = Color(0, 0, 0, 0.6)
+RichTextLabelTitle/constants/outline_size = 12
+RichTextLabelTitle/constants/shadow_offset_y = 6
+RichTextLabelTitle/font_sizes/normal_font_size = 96
+RichTextLabelTitle/fonts/normal_font = ExtResource("6_twm5e")
+VBoxContainer/constants/separation = 20

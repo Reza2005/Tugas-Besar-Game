@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dn28mydvvh2uv"]
+
+[ext_resource type="Script" uid="uid://07cqq4bf7kyj" path="res://scripts/EnemyData.cs" id="1_5jym7"]
+[ext_resource type="Texture2D" uid="uid://b8qsg00n0juuu" path="res://assets/sprites/slime_purple.png" id="2_2rf4w"]
+
+[resource]
+script = ExtResource("1_5jym7")
+name = "purple slime"
+texture = ExtResource("2_2rf4w")
+health = 24
+min_damage = 4
+max_damage = 7

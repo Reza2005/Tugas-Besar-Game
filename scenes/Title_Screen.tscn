@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://d0p3uywney63w"]
 
-[ext_resource type="Theme" uid="uid://c470tnqsj1f3q" path="res://assets/ui elements/new_theme.tres" id="1_epng2"]
+[ext_resource type="Theme" uid="uid://d3xx0kjewey3c" path="res://assets/ui elements/title_theme.tres" id="1_25d2p"]
 [ext_resource type="PackedScene" uid="uid://0le3t3blsldc" path="res://scenes/play_button.tscn" id="2_88hrj"]
-[ext_resource type="Script" path="res://scripts/PlayButton.cs" id="3_f0wge"]
+[ext_resource type="Material" uid="uid://chsphir0r3ukr" path="res://shaders/menu_background_material.tres" id="2_133ns"]
+[ext_resource type="Script" uid="uid://b7hmhqjw2uqwx" path="res://scripts/PlayButton.cs" id="3_f0wge"]
 [ext_resource type="PackedScene" uid="uid://dpjbhuqhfol02" path="res://scenes/option_button.tscn" id="3_yikp0"]
 [ext_resource type="PackedScene" uid="uid://plgxvibwsxw1" path="res://scenes/quit_button.tscn" id="4_f0wge"]
-[ext_resource type="Script" path="res://scripts/OptionButtonHandler.cs" id="5_25d2p"]
-[ext_resource type="Script" path="res://scripts/QuitButton.cs" id="5_88hrj"]
+[ext_resource type="Script" uid="uid://3qelm7ye7vc3" path="res://scripts/OptionButtonHandler.cs" id="5_25d2p"]
+[ext_resource type="Script" uid="uid://dnx6xbufoam8b" path="res://scripts/QuitButton.cs" id="5_88hrj"]
 
 [node name="Control" type="Control" unique_id=1452029217]
 layout_mode = 3
@@ -15,7 +16,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_epng2")
+theme = ExtResource("1_25d2p")
+
+[node name="Background" type="ColorRect" parent="." unique_id=907484277]
+material = ExtResource("2_133ns")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=2091520170]
 layout_mode = 1

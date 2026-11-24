@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cggd7thtaeryg"]
+
+[ext_resource type="Texture2D" uid="uid://bvjpm54yu4pma" path="res://resources/enemies/purple_slime_frames/frame_1.tres" id="1_g4ss7"]
+[ext_resource type="Texture2D" uid="uid://cav3uley0sovh" path="res://resources/enemies/purple_slime_frames/frame_2.tres" id="2_hje7i"]
+[ext_resource type="Texture2D" uid="uid://cgehq3qo64xnd" path="res://resources/enemies/purple_slime_frames/frame_3.tres" id="3_hin31"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_g4ss7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hje7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hin31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hje7i")
+}],
+"loop": 1,
+"name": &"slime",
+"speed": 4.0
+}]
