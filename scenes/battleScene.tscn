@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cjocvfclpcknn" path="res://scripts/BattleController.cs" id="1_o08tv"]
 [ext_resource type="Texture2D" uid="uid://btj4i6sf1cx65" path="res://temp. assets/dde.jpg" id="2_hd5oe"]
 [ext_resource type="Texture2D" uid="uid://bbbubj61ex26k" path="res://icon.svg" id="2_oygwv"]
+[ext_resource type="Material" uid="uid://dhpt51d6t1xj" path="res://shaders/battle_background_material.tres" id="2_xhgvj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xhgvj"]
 atlas = ExtResource("2_hd5oe")
@@ -21,6 +22,7 @@ grow_vertical = 2
 script = ExtResource("1_o08tv")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1806401033]
+material = ExtResource("2_xhgvj")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,8 +55,11 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="MainLayout/BattleArea/PlrSide/VBoxContainer" unique_id=1933671443]
+texture_filter = 1
 layout_mode = 2
 texture = ExtResource("2_oygwv")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="EnemySide" type="CenterContainer" parent="MainLayout/BattleArea" unique_id=214914442]
 layout_mode = 2
@@ -70,7 +75,6 @@ layout_mode = 2
 [node name="TextureRect" type="TextureRect" parent="MainLayout/BattleArea/EnemySide/VBoxContainer" unique_id=464041455]
 texture_filter = 1
 custom_minimum_size = Vector2(64, 64)
-custom_maximum_size = Vector2(120, 120)
 layout_mode = 2
 texture = SubResource("AtlasTexture_xhgvj")
 expand_mode = 1

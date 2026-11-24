@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dhpt51d6t1xj"]
+
+[ext_resource type="Shader" uid="uid://bcey66dxxbovy" path="res://shaders/battle_background.gdshader" id="1_tefvp"]
+
+[resource]
+shader = ExtResource("1_tefvp")
+shader_parameter/blocks = Vector2(192, 108)
+shader_parameter/horizon = 0.4
+shader_parameter/shadow_a = Vector4(0, 0, 0, 0)
+shader_parameter/shadow_b = Vector4(0, 0, 0, 0)
+shader_parameter/sky_top = Color(0.3, 0.6, 0.92, 1)
+shader_parameter/sky_bottom = Color(0.8, 0.94, 1, 1)
+shader_parameter/hill_far = Color(0.58, 0.78, 0.74, 1)
+shader_parameter/hill_near = Color(0.4, 0.66, 0.5, 1)
+shader_parameter/grass_light = Color(0.62, 0.86, 0.38, 1)
+shader_parameter/grass_mid = Color(0.4, 0.7, 0.3, 1)
+shader_parameter/grass_dark = Color(0.25, 0.52, 0.28, 1)

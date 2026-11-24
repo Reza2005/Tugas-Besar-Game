@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cv5woqfgp10ej"]
+
+[ext_resource type="Script" uid="uid://c1g35jg47dq2l" path="res://scripts/SlimeEnemy.cs" id="1_o0hry"]
+[ext_resource type="Resource" uid="uid://dn28mydvvh2uv" path="res://resources/enemies/purple_slime.tres" id="2_o0hry"]
+[ext_resource type="PackedScene" uid="uid://kk8jdbvjmbwn" path="res://scenes/item.tscn" id="3_p467k"]
+[ext_resource type="SpriteFrames" uid="uid://cggd7thtaeryg" path="res://resources/enemies/purple_slime_frames/purple_slime_sprite_frames.tres" id="4_818gd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uuv2d"]
+size = Vector2(6, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnhtf"]
+size = Vector2(12, 9)
+
+[node name="PurpleSlime" type="AnimatableBody2D" unique_id=819263677]
+script = ExtResource("1_o0hry")
+monster_data = ExtResource("2_o0hry")
+item_scene = ExtResource("3_p467k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=85663599]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_uuv2d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2009553800]
+position = Vector2(0, -12)
+sprite_frames = ExtResource("4_818gd")
+animation = &"slime"
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=468413504]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1839419883]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_nnhtf")
