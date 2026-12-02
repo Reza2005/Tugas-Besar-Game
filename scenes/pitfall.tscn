@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Pitfall.cs" id="1_pit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit"]
+size = Vector2(8, 6)
+
+[node name="Pitfall" type="Area2D" unique_id=1739205611]
+script = ExtResource("1_pit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1739205612]
+shape = SubResource("RectangleShape2D_pit")

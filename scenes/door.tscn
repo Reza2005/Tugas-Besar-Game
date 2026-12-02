@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Door.cs" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(14, 8)
+
+[node name="Door" type="Area2D" unique_id=1489023551]
+script = ExtResource("1_door")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1489023552]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Prompt" type="Label" parent="." unique_id=1489023553]
+visible = false
+z_index = 10
+offset_left = -35.0
+offset_top = -34.0
+offset_right = 245.0
+offset_bottom = 6.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "E: enter"
+horizontal_alignment = 1

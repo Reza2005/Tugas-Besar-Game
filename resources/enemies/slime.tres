@@ -1,12 +1,9 @@
-[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://rqs01b6halpw"]
 
-[ext_resource type="Script" path="res://scripts/EnemyData.cs" id="1_enemy"]
+[ext_resource type="Script" uid="uid://07cqq4bf7kyj" path="res://scripts/EnemyData.cs" id="1_enemy"]
 [ext_resource type="Texture2D" uid="uid://d4eagq8v0ebb" path="res://assets/sprites/slime_green.png" id="2_texture"]
 
 [resource]
 script = ExtResource("1_enemy")
 name = "slime"
 texture = ExtResource("2_texture")
-health = 20
-min_damage = 5
-max_damage = 8

@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://r8h4cxkf1rx2" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestPath_.png" id="10_y5y3l"]
 [ext_resource type="PackedScene" uid="uid://dwd2dvbvwnvay" path="res://scenes/House1.tscn" id="14_7ua8r"]
 [ext_resource type="PackedScene" uid="uid://cv5woqfgp10ej" path="res://scenes/purple_slime.tscn" id="17_sv1m6"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="18_door"]
+[ext_resource type="PackedScene" path="res://scenes/pitfall.tscn" id="19_pit"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aug50"]
 texture = ExtResource("2_78awf")
@@ -1034,6 +1036,7 @@ offset_bottom = 995.0
 
 [node name="World" parent="." unique_id=193542932 instance=ExtResource("9_qy1jj")]
 position = Vector2(-758, 740)
+area_name = "Forest"
 
 [node name="Slime" parent="." unique_id=819263677 instance=ExtResource("10_qy1jj")]
 position = Vector2(70, -4)
@@ -1055,3 +1058,16 @@ tile_set = SubResource("TileSet_nnhtf")
 
 [node name="PurpleSlime" parent="." unique_id=24437392 instance=ExtResource("17_sv1m6")]
 position = Vector2(140, -4)
+
+[node name="HouseDoor" parent="." unique_id=1592734401 instance=ExtResource("18_door")]
+position = Vector2(-405, -92)
+target_map = "res://scenes/house1_interior.tscn"
+target_spawn = "FromOutside"
+
+[node name="FromHouse" type="Marker2D" parent="." unique_id=1592734402]
+position = Vector2(-405, -72)
+
+[node name="Pitfall" parent="." unique_id=1592734403 instance=ExtResource("19_pit")]
+position = Vector2(117, 90)
+target_map = "res://scenes/cave_1.tscn"
+target_spawn = "FromAbove"

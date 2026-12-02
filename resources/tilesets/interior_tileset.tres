@@ -1,0 +1,16 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interior_.png" id="1_interior"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interiorObjects_.png" id="2_objects"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_interior"]
+texture = ExtResource("1_interior")
+6:6/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_objects"]
+texture = ExtResource("2_objects")
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_interior")
+sources/1 = SubResource("TileSetAtlasSource_objects")

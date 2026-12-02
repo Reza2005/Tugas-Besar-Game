@@ -70,5 +70,5 @@ scale = Vector2(0.25, 0.25)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 24
-text = "Press E to rest"
+text = "E: rest & save"
 horizontal_alignment = 1

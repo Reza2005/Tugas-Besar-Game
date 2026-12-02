@@ -22,6 +22,7 @@ public partial class BattleController : Control
 	private StyleBoxFlat player_fill;
 	private StyleBoxFlat enemy_fill;
 	private string enemy_name = "enemy";
+	private int xp_reward;
 
 	// The battle screen reuses the map sprites, scaled up so the pixel art stays sharp.
 	private const float BattleSpriteScale = 6f;
@@ -218,6 +219,7 @@ public partial class BattleController : Control
 		enemy_texture.Texture = enemy_data.texture;
 		setup_sprites();
 		enemy_name = enemy_data.name;
+		xp_reward = enemy_data.xp_reward;
 		txt_label.Text = $"A wild {enemy_name} appears!";
 		guards_left = MaxGuardsPerBattle;
 		update_guard_button();
@@ -243,7 +245,7 @@ public partial class BattleController : Control
 
 		set_action_buttons_disabled(true);
 		txt_label.Text = "You attack!";
-		var damage = GD.RandRange(5, 10);
+		var damage = GD.RandRange(player.min_attack, player.max_attack);
 		await lunge(player_texture, enemy_texture, () =>
 		{
 			currentEnemyHP = Mathf.Max(0, currentEnemyHP - damage);
@@ -320,7 +322,25 @@ public partial class BattleController : Control
 		txt_label.Text = $"You defeated the {enemy_name}!";
 		fade_out(enemy_texture);
 		AudioManager.Instance?.PlaySfx("explosion");
-		await wait_seconds(2.0);
+		await wait_seconds(1.2);
+
+		if (player != null)
+		{
+			var levels_gained = player.add_xp(xp_reward);
+			txt_label.Text = $"You gained {xp_reward} XP!";
+			await wait_seconds(1.2);
+
+			if (levels_gained > 0)
+			{
+				// Level-up refills HP, and max HP went up, so the bar shows both.
+				player_hp.MaxValue = player.max_HP;
+				animate_bar(player_hp, player.currentHP);
+				AudioManager.Instance?.PlaySfx("power_up");
+				txt_label.Text = $"Level up! You are now level {player.level}.";
+				await wait_seconds(1.6);
+			}
+		}
+
 		GetTree().Paused = false;
 		if (player != null)
 		{
