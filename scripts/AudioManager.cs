@@ -32,6 +32,7 @@ public partial class AudioManager : Node
 	// The title screen has its own song.
 	private const string MenuMusicPath = "res://assets/music/For You (Instrumental).mp3";
 	private const string TitleScenePath = "res://scenes/Title_Screen.tscn";
+	private const string FileSelectScenePath = "res://scenes/File_Select.tscn";
 	private Tween music_tween;
 
 	// Read-only values that let you check from outside that audio really plays.
@@ -70,6 +71,13 @@ public partial class AudioManager : Node
 			sounds[sound_name] = stream;
 		}
 
+		PlayStream(stream);
+	}
+
+	// Plays a sound that is not a file in res://assets/sounds (e.g. one made by SfxSynth).
+	// It keeps playing through scene changes, because this autoload stays.
+	public void PlayStream(AudioStream stream)
+	{
 		if (stream == null)
 			return;
 
@@ -102,7 +110,7 @@ public partial class AudioManager : Node
 			return;
 
 		last_scene_path = scene.SceneFilePath;
-		set_menu_music(last_scene_path == TitleScenePath);
+		set_menu_music(last_scene_path == TitleScenePath || last_scene_path == FileSelectScenePath);
 	}
 
 	private void load_menu_music()

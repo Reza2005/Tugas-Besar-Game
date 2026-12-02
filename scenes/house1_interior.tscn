@@ -1,0 +1,97 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://resources/tilesets/interior_tileset.tres" id="1_tiles"]
+[ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
+[ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
+[ext_resource type="Script" path="res://scripts/Ladder.cs" id="5_ladder"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(192, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(16, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trapdoor"]
+size = Vector2(18, 16)
+
+[node name="House1Interior" type="Node2D" unique_id=2093847101]
+
+[node name="Background" type="ColorRect" parent="." unique_id=2093847102]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 600.0
+offset_bottom = 450.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=2093847103]
+tile_map_data = PackedByteArray("AAABAAEAAAAGAAYAAAACAAEAAAAGAAYAAAADAAEAAAAGAAYAAAAEAAEAAAAGAAYAAAAFAAEAAAAGAAYAAAAGAAEAAAAGAAYAAAAHAAEAAAAGAAYAAAAIAAEAAAAGAAYAAAAJAAEAAAAGAAYAAAAKAAEAAAAGAAYAAAABAAIAAAAGAAYAAAACAAIAAAAGAAYAAAADAAIAAAAGAAYAAAAEAAIAAAAGAAYAAAAFAAIAAAAGAAYAAAAGAAIAAAAGAAYAAAAHAAIAAAAGAAYAAAAIAAIAAAAGAAYAAAAJAAIAAAAGAAYAAAAKAAIAAAAGAAYAAAABAAMAAAAGAAYAAAACAAMAAAAGAAYAAAADAAMAAAAGAAYAAAAEAAMAAAAGAAYAAAAFAAMAAAAGAAYAAAAGAAMAAAAGAAYAAAAHAAMAAAAGAAYAAAAIAAMAAAAGAAYAAAAJAAMAAAAGAAYAAAAKAAMAAAAGAAYAAAABAAQAAAAGAAYAAAACAAQAAAAGAAYAAAADAAQAAAAGAAYAAAAEAAQAAAAGAAYAAAAFAAQAAAAGAAYAAAAGAAQAAAAGAAYAAAAHAAQAAAAGAAYAAAAIAAQAAAAGAAYAAAAJAAQAAAAGAAYAAAAKAAQAAAAGAAYAAAABAAUAAAAGAAYAAAACAAUAAAAGAAYAAAADAAUAAAAGAAYAAAAEAAUAAAAGAAYAAAAFAAUAAAAGAAYAAAAGAAUAAAAGAAYAAAAHAAUAAAAGAAYAAAAIAAUAAAAGAAYAAAAJAAUAAAAGAAYAAAAKAAUAAAAGAAYAAAABAAYAAAAGAAYAAAACAAYAAAAGAAYAAAADAAYAAAAGAAYAAAAEAAYAAAAGAAYAAAAFAAYAAAAGAAYAAAAGAAYAAAAGAAYAAAAHAAYAAAAGAAYAAAAIAAYAAAAGAAYAAAAJAAYAAAAGAAYAAAAKAAYAAAAGAAYAAAABAAcAAAAGAAYAAAACAAcAAAAGAAYAAAADAAcAAAAGAAYAAAAEAAcAAAAGAAYAAAAFAAcAAAAGAAYAAAAGAAcAAAAGAAYAAAAHAAcAAAAGAAYAAAAIAAcAAAAGAAYAAAAJAAcAAAAGAAYAAAAKAAcAAAAGAAYAAAA=")
+tile_set = ExtResource("1_tiles")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=2093847104]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=2093847105]
+position = Vector2(96, 8)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=2093847106]
+position = Vector2(96, 136)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=2093847107]
+position = Vector2(8, 72)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=2093847108]
+position = Vector2(184, 72)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Doorway" type="ColorRect" parent="." unique_id=2093847109]
+offset_left = 88.0
+offset_top = 128.0
+offset_right = 104.0
+offset_bottom = 136.0
+mouse_filter = 2
+color = Color(0.42, 0.27, 0.15, 1)
+
+[node name="ExitDoor" parent="." unique_id=2093847110 instance=ExtResource("4_door")]
+position = Vector2(96, 124)
+target_map = "res://scenes/Game.tscn"
+target_spawn = "FromHouse"
+prompt_text = "E: exit"
+
+[node name="FromOutside" type="Marker2D" parent="." unique_id=2093847111]
+position = Vector2(96, 108)
+
+[node name="Trapdoor" type="Node2D" parent="." unique_id=2093847115]
+position = Vector2(48, 40)
+script = ExtResource("5_ladder")
+length = 16.0
+fade_top = false
+fade_bottom = true
+hole_behind = true
+
+[node name="TrapdoorBody" type="StaticBody2D" parent="." unique_id=2093847116]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapdoorBody" unique_id=2093847117]
+position = Vector2(48, 48)
+shape = SubResource("RectangleShape2D_trapdoor")
+
+[node name="TrapdoorDown" parent="." unique_id=2093847118 instance=ExtResource("4_door")]
+position = Vector2(48, 60)
+target_map = "res://scenes/cave_1.tscn"
+target_spawn = "FromLadder"
+prompt_text = "E: climb down"
+
+[node name="FromCellar" type="Marker2D" parent="." unique_id=2093847119]
+position = Vector2(48, 76)
+
+[node name="World" parent="." unique_id=2093847112 instance=ExtResource("2_world")]
+area_name = "House"
+
+[node name="Player" parent="." unique_id=2093847113 instance=ExtResource("3_player")]
+position = Vector2(96, 108)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2093847114]
+zoom = Vector2(4, 4)

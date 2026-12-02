@@ -1,0 +1,243 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
+[ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
+[ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
+[ext_resource type="Script" path="res://scripts/Ladder.cs" id="5_ladder"]
+[ext_resource type="Script" path="res://scripts/SwitchPuzzle.cs" id="6_puzzle"]
+[ext_resource type="PackedScene" path="res://scenes/floor_switch.tscn" id="7_switch"]
+[ext_resource type="PackedScene" path="res://scenes/sign.tscn" id="8_sign"]
+[ext_resource type="PackedScene" path="res://scenes/chest.tscn" id="9_chest"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(352, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(16, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder"]
+size = Vector2(16, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alcove_left"]
+size = Vector2(8, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alcove_small"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alcove_right"]
+size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(16, 8)
+
+[node name="Cave1" type="Node2D" unique_id=1302958801]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1302958802]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1302958803]
+tile_map_data = PackedByteArray("AAABAAEAAAAFAAEAAAACAAEAAAAFAAEAAAADAAEAAAAFAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAFAAEAAAAHAAEAAAAFAAEAAAAIAAEAAAAFAAEAAAAJAAEAAAAFAAEAAAAKAAEAAAAFAAEAAAALAAEAAAAFAAEAAAAMAAEAAAAFAAEAAAANAAEAAAAFAAEAAAAOAAEAAAAFAAEAAAAPAAEAAAAFAAEAAAAQAAEAAAAFAAEAAAARAAEAAAAFAAEAAAASAAEAAAAFAAEAAAATAAEAAAAFAAEAAAAUAAEAAAAFAAEAAAABAAIAAAAFAAEAAAACAAIAAAAFAAEAAAADAAIAAAAFAAEAAAAEAAIAAAAFAAEAAAAFAAIAAAAFAAEAAAAGAAIAAAAFAAEAAAAHAAIAAAAFAAEAAAAIAAIAAAAFAAEAAAAJAAIAAAAFAAEAAAAKAAIAAAAFAAEAAAALAAIAAAAFAAEAAAAMAAIAAAAFAAEAAAANAAIAAAAFAAEAAAAOAAIAAAAFAAEAAAAPAAIAAAAFAAEAAAAQAAIAAAAFAAEAAAARAAIAAAAFAAEAAAASAAIAAAAFAAEAAAATAAIAAAAFAAEAAAAUAAIAAAAFAAEAAAABAAMAAAAFAAEAAAACAAMAAAAFAAEAAAADAAMAAAAFAAEAAAAEAAMAAAAFAAEAAAAFAAMAAAAFAAEAAAAGAAMAAAAFAAEAAAAHAAMAAAAFAAEAAAAIAAMAAAAFAAEAAAAJAAMAAAAFAAEAAAAKAAMAAAAFAAEAAAALAAMAAAAFAAEAAAAMAAMAAAAFAAEAAAANAAMAAAAFAAEAAAAOAAMAAAAFAAEAAAAPAAMAAAAFAAEAAAAQAAMAAAAFAAEAAAARAAMAAAAFAAEAAAASAAMAAAAFAAEAAAATAAMAAAAFAAEAAAAUAAMAAAAFAAEAAAABAAQAAAAFAAEAAAACAAQAAAAFAAEAAAADAAQAAAAFAAEAAAAEAAQAAAAFAAEAAAAFAAQAAAAFAAEAAAAGAAQAAAAFAAEAAAAHAAQAAAAFAAEAAAAIAAQAAAAFAAEAAAAJAAQAAAAFAAEAAAAKAAQAAAAFAAEAAAALAAQAAAAFAAEAAAAMAAQAAAAFAAEAAAANAAQAAAAFAAEAAAAOAAQAAAAFAAEAAAAPAAQAAAAFAAEAAAAQAAQAAAAFAAEAAAARAAQAAAAFAAEAAAASAAQAAAAFAAEAAAATAAQAAAAFAAEAAAAUAAQAAAAFAAEAAAABAAUAAAAFAAEAAAACAAUAAAAFAAEAAAADAAUAAAAFAAEAAAAEAAUAAAAFAAEAAAAFAAUAAAAFAAEAAAAGAAUAAAAFAAEAAAAHAAUAAAAFAAEAAAAIAAUAAAAFAAEAAAAJAAUAAAAFAAEAAAAKAAUAAAAFAAEAAAALAAUAAAAFAAEAAAAMAAUAAAAFAAEAAAANAAUAAAAFAAEAAAAOAAUAAAAFAAEAAAAPAAUAAAAFAAEAAAAQAAUAAAAFAAEAAAARAAUAAAAFAAEAAAASAAUAAAAFAAEAAAATAAUAAAAFAAEAAAAUAAUAAAAFAAEAAAABAAYAAAAFAAEAAAACAAYAAAAFAAEAAAADAAYAAAAFAAEAAAAEAAYAAAAFAAEAAAAFAAYAAAAFAAEAAAAGAAYAAAAFAAEAAAAHAAYAAAAFAAEAAAAIAAYAAAAFAAEAAAAJAAYAAAAFAAEAAAAKAAYAAAAFAAEAAAALAAYAAAAFAAEAAAAMAAYAAAAFAAEAAAANAAYAAAAFAAEAAAAOAAYAAAAFAAEAAAAPAAYAAAAFAAEAAAAQAAYAAAAFAAEAAAARAAYAAAAFAAEAAAASAAYAAAAFAAEAAAATAAYAAAAFAAEAAAAUAAYAAAAFAAEAAAABAAcAAAAFAAEAAAACAAcAAAAFAAEAAAADAAcAAAAFAAEAAAAEAAcAAAAFAAEAAAAFAAcAAAAFAAEAAAAGAAcAAAAFAAEAAAAHAAcAAAAFAAEAAAAIAAcAAAAFAAEAAAAJAAcAAAAFAAEAAAAKAAcAAAAFAAEAAAALAAcAAAAFAAEAAAAMAAcAAAAFAAEAAAANAAcAAAAFAAEAAAAOAAcAAAAFAAEAAAAPAAcAAAAFAAEAAAAQAAcAAAAFAAEAAAARAAcAAAAFAAEAAAASAAcAAAAFAAEAAAATAAcAAAAFAAEAAAAUAAcAAAAFAAEAAAABAAgAAAAFAAEAAAACAAgAAAAFAAEAAAADAAgAAAAFAAEAAAAEAAgAAAAFAAEAAAAFAAgAAAAFAAEAAAAGAAgAAAAFAAEAAAAHAAgAAAAFAAEAAAAIAAgAAAAFAAEAAAAJAAgAAAAFAAEAAAAKAAgAAAAFAAEAAAALAAgAAAAFAAEAAAAMAAgAAAAFAAEAAAANAAgAAAAFAAEAAAAOAAgAAAAFAAEAAAAPAAgAAAAFAAEAAAAQAAgAAAAFAAEAAAARAAgAAAAFAAEAAAASAAgAAAAFAAEAAAATAAgAAAAFAAEAAAAUAAgAAAAFAAEAAAABAAkAAAAFAAEAAAACAAkAAAAFAAEAAAADAAkAAAAFAAEAAAAEAAkAAAAFAAEAAAAFAAkAAAAFAAEAAAAGAAkAAAAFAAEAAAAHAAkAAAAFAAEAAAAIAAkAAAAFAAEAAAAJAAkAAAAFAAEAAAAKAAkAAAAFAAEAAAALAAkAAAAFAAEAAAAMAAkAAAAFAAEAAAANAAkAAAAFAAEAAAAOAAkAAAAFAAEAAAAPAAkAAAAFAAEAAAAQAAkAAAAFAAEAAAARAAkAAAAFAAEAAAASAAkAAAAFAAEAAAATAAkAAAAFAAEAAAAUAAkAAAAFAAEAAAABAAoAAAAFAAEAAAACAAoAAAAFAAEAAAADAAoAAAAFAAEAAAAEAAoAAAAFAAEAAAAFAAoAAAAFAAEAAAAGAAoAAAAFAAEAAAAHAAoAAAAFAAEAAAAIAAoAAAAFAAEAAAAJAAoAAAAFAAEAAAAKAAoAAAAFAAEAAAALAAoAAAAFAAEAAAAMAAoAAAAFAAEAAAANAAoAAAAFAAEAAAAOAAoAAAAFAAEAAAAPAAoAAAAFAAEAAAAQAAoAAAAFAAEAAAARAAoAAAAFAAEAAAASAAoAAAAFAAEAAAATAAoAAAAFAAEAAAAUAAoAAAAFAAEAAAABAAsAAAAFAAEAAAACAAsAAAAFAAEAAAADAAsAAAAFAAEAAAAEAAsAAAAFAAEAAAAFAAsAAAAFAAEAAAAGAAsAAAAFAAEAAAAHAAsAAAAFAAEAAAAIAAsAAAAFAAEAAAAJAAsAAAAFAAEAAAAKAAsAAAAFAAEAAAALAAsAAAAFAAEAAAAMAAsAAAAFAAEAAAANAAsAAAAFAAEAAAAOAAsAAAAFAAEAAAAPAAsAAAAFAAEAAAAQAAsAAAAFAAEAAAARAAsAAAAFAAEAAAASAAsAAAAFAAEAAAATAAsAAAAFAAEAAAAUAAsAAAAFAAEAAAABAAwAAAAFAAEAAAACAAwAAAAFAAEAAAADAAwAAAAFAAEAAAAEAAwAAAAFAAEAAAAFAAwAAAAFAAEAAAAGAAwAAAAFAAEAAAAHAAwAAAAFAAEAAAAIAAwAAAAFAAEAAAAJAAwAAAAFAAEAAAAKAAwAAAAFAAEAAAALAAwAAAAFAAEAAAAMAAwAAAAFAAEAAAANAAwAAAAFAAEAAAAOAAwAAAAFAAEAAAAPAAwAAAAFAAEAAAAQAAwAAAAFAAEAAAARAAwAAAAFAAEAAAASAAwAAAAFAAEAAAATAAwAAAAFAAEAAAAUAAwAAAAFAAEAAAA=")
+tile_set = ExtResource("1_tiles")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1302958804]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=1302958805]
+position = Vector2(176, 8)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=1302958806]
+position = Vector2(176, 216)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1302958807]
+position = Vector2(8, 112)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1302958808]
+position = Vector2(344, 112)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="LightFromHole" type="ColorRect" parent="." unique_id=1302958809]
+offset_left = 62.0
+offset_top = 50.0
+offset_right = 82.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(1, 0.95, 0.7, 0.15)
+
+[node name="Ladder" type="Node2D" parent="." unique_id=1302958810]
+position = Vector2(304, -8)
+script = ExtResource("5_ladder")
+length = 68.0
+fade_top = true
+
+[node name="LadderBody" type="StaticBody2D" parent="." unique_id=1302958811]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderBody" unique_id=1302958812]
+position = Vector2(304, 38)
+shape = SubResource("RectangleShape2D_ladder")
+
+[node name="AlcoveWalls" type="StaticBody2D" parent="." unique_id=1302958813]
+
+[node name="Left" type="CollisionShape2D" parent="AlcoveWalls" unique_id=1302958814]
+position = Vector2(284, 56)
+shape = SubResource("RectangleShape2D_alcove_left")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="AlcoveWalls" unique_id=1302958815]
+position = Vector2(292, 92)
+shape = SubResource("RectangleShape2D_alcove_small")
+
+[node name="BottomRight" type="CollisionShape2D" parent="AlcoveWalls" unique_id=1302958816]
+position = Vector2(324, 92)
+shape = SubResource("RectangleShape2D_alcove_right")
+
+[node name="LeftLook" type="ColorRect" parent="AlcoveWalls" unique_id=1302958822]
+offset_left = 280.0
+offset_top = 16.0
+offset_right = 288.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.24, 0.17, 0.12, 1)
+
+[node name="BottomLeftLook" type="ColorRect" parent="AlcoveWalls" unique_id=1302958823]
+offset_left = 288.0
+offset_top = 88.0
+offset_right = 296.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.24, 0.17, 0.12, 1)
+
+[node name="BottomRightLook" type="ColorRect" parent="AlcoveWalls" unique_id=1302958824]
+offset_left = 312.0
+offset_top = 88.0
+offset_right = 336.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.24, 0.17, 0.12, 1)
+
+[node name="Gate" type="Node2D" parent="." unique_id=1302958825]
+
+[node name="Body" type="StaticBody2D" parent="Gate" unique_id=1302958826]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate/Body" unique_id=1302958827]
+position = Vector2(304, 92)
+shape = SubResource("RectangleShape2D_gate")
+
+[node name="TopBar" type="ColorRect" parent="Gate" unique_id=1302958828]
+offset_left = 296.0
+offset_top = 88.0
+offset_right = 312.0
+offset_bottom = 89.0
+mouse_filter = 2
+color = Color(0.3, 0.31, 0.35, 1)
+
+[node name="BottomBar" type="ColorRect" parent="Gate" unique_id=1302958829]
+offset_left = 296.0
+offset_top = 95.0
+offset_right = 312.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.3, 0.31, 0.35, 1)
+
+[node name="Bar1" type="ColorRect" parent="Gate" unique_id=1302958830]
+offset_left = 297.0
+offset_top = 88.0
+offset_right = 299.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="Bar2" type="ColorRect" parent="Gate" unique_id=1302958831]
+offset_left = 301.0
+offset_top = 88.0
+offset_right = 303.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="Bar3" type="ColorRect" parent="Gate" unique_id=1302958832]
+offset_left = 305.0
+offset_top = 88.0
+offset_right = 307.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="Bar4" type="ColorRect" parent="Gate" unique_id=1302958833]
+offset_left = 309.0
+offset_top = 88.0
+offset_right = 311.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.5, 0.52, 0.58, 1)
+
+[node name="SwitchPuzzle" type="Node2D" parent="." unique_id=1302958834]
+script = ExtResource("6_puzzle")
+solution = PackedStringArray("red", "blue", "green", "yellow")
+gate_path = NodePath("../Gate")
+flag_name = "cave_1_switches"
+
+[node name="Red" parent="SwitchPuzzle" unique_id=1302958835 instance=ExtResource("7_switch")]
+position = Vector2(200, 64)
+switch_id = "red"
+gem_color = Color(0.9, 0.25, 0.2, 1)
+
+[node name="Blue" parent="SwitchPuzzle" unique_id=1302958836 instance=ExtResource("7_switch")]
+position = Vector2(120, 120)
+switch_id = "blue"
+gem_color = Color(0.25, 0.45, 0.95, 1)
+
+[node name="Yellow" parent="SwitchPuzzle" unique_id=1302958837 instance=ExtResource("7_switch")]
+position = Vector2(232, 160)
+switch_id = "yellow"
+gem_color = Color(0.95, 0.85, 0.25, 1)
+
+[node name="Green" parent="SwitchPuzzle" unique_id=1302958838 instance=ExtResource("7_switch")]
+position = Vector2(88, 176)
+switch_id = "green"
+gem_color = Color(0.3, 0.8, 0.3, 1)
+
+[node name="StoneTablet" parent="." unique_id=1302958839 instance=ExtResource("8_sign")]
+position = Vector2(56, 104)
+text = "Words are carved into the stone:
+
+\"The Serpent had four eyes.
+The first saw the world burn.
+The second saw it drown.\"
+
+\"The third saw it grow again.
+The last saw the sun rise over the world made new.\"
+
+\"So it was, and so it will be.\""
+
+[node name="RewardChest" parent="." unique_id=1302958841 instance=ExtResource("9_chest")]
+position = Vector2(324, 72)
+xp_reward = 40
+flag_name = "cave_1_chest"
+
+[node name="LadderUp" parent="." unique_id=1302958817 instance=ExtResource("4_door")]
+position = Vector2(304, 64)
+target_map = "res://scenes/house1_interior.tscn"
+target_spawn = "FromCellar"
+prompt_text = "E: climb up"
+
+[node name="FromLadder" type="Marker2D" parent="." unique_id=1302958840]
+position = Vector2(304, 82)
+
+[node name="FromAbove" type="Marker2D" parent="." unique_id=1302958818]
+position = Vector2(72, 64)
+
+[node name="World" parent="." unique_id=1302958819 instance=ExtResource("2_world")]
+area_name = "Cave"
+
+[node name="Player" parent="." unique_id=1302958820 instance=ExtResource("3_player")]
+position = Vector2(72, 64)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1302958821]
+zoom = Vector2(4, 4)

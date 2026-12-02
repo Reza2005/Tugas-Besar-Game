@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://d3xx0kjewey3c" path="res://assets/ui elements/title_theme.tres" id="1_theme"]
+[ext_resource type="Material" uid="uid://chsphir0r3ukr" path="res://shaders/menu_background_material.tres" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/FileSelectMenu.cs" id="3_menu"]
+
+[node name="FileSelect" type="Control" unique_id=1873450261]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("3_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1873450262]
+material = ExtResource("2_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

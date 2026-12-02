@@ -38,6 +38,7 @@ public partial class Campfire : StaticBody2D
 	}
 
 	// Press E (the "interact" action) while standing near the fire to rest.
+	// Resting heals to full and saves the game; this is the only place the game saves.
 	public override void _UnhandledInput(InputEvent @event)
 	{
 		if (player_in_range == null || !@event.IsActionPressed("interact"))
@@ -47,13 +48,19 @@ public partial class Campfire : StaticBody2D
 		var healed = player_in_range.heal_to_full();
 		if (healed)
 			AudioManager.Instance?.PlaySfx("power_up");
-		show_message(healed ? "HP restored!" : "HP is already full");
+
+		var body = player_in_range.GetParent<Node2D>();
+		var saved = SaveGame.Save(player_in_range, body.GlobalPosition, GetTree().CurrentScene.SceneFilePath);
+		if (!saved)
+			show_message("Could not save!");
+		else
+			show_message(healed ? "Rested & saved!" : "Game saved");
 	}
 
 	private void show_prompt()
 	{
 		label_tween?.Kill();
-		heal_label.Text = "Press E to rest";
+		heal_label.Text = "E: rest & save";
 		heal_label.Modulate = Colors.White;
 		heal_label.Visible = true;
 	}

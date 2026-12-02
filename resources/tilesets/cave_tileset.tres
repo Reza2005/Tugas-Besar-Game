@@ -1,0 +1,16 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_.png" id="1_cave"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="2_resources"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cave"]
+texture = ExtResource("1_cave")
+5:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_resources"]
+texture = ExtResource("2_resources")
+
+[resource]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_cave")
+sources/1 = SubResource("TileSetAtlasSource_resources")

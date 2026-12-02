@@ -1,0 +1,149 @@
+using System.Collections.Generic;
+using Godot;
+
+// A treasure chest. Stand next to it and press E to open it: it gives xp_reward XP and
+// shows found_text (then the XP, then a level-up if there is one) page by page.
+// When the text closes, the chest fades away. It stays gone through doors and, once saved
+// at the campfire, for good (remembered with flag_name). Drawn in code; [Tool] shows it in the editor.
+[Tool]
+public partial class Chest : Area2D
+{
+	[Export] public int xp_reward { get; set; } = 40;
+	[Export] public string flag_name { get; set; } = "";
+	[Export(PropertyHint.MultilineText)] public string found_text { get; set; } = "A warm light rises from the chest and flows into you.";
+
+	private bool opened;
+	private bool fading;
+	private PlayerCombat player_in_range;
+	private Label prompt;
+	private MessageBox box;
+
+	public override void _Ready()
+	{
+		if (Engine.IsEditorHint())
+			return;
+
+		// Already collected (this visit or in the loaded file): it is gone.
+		if (flag_name != "" && SaveGame.HasFlag(flag_name))
+		{
+			QueueFree();
+			return;
+		}
+
+		prompt = GetNodeOrNull<Label>("Prompt");
+		if (prompt != null)
+			prompt.Visible = false;
+
+		box = new MessageBox();
+		AddChild(box);
+		box.Closed += on_text_closed;
+
+		BodyEntered += on_body_entered;
+		BodyExited += on_body_exited;
+	}
+
+	private void on_body_entered(Node2D body)
+	{
+		var player = body.GetNodeOrNull<PlayerCombat>("CombatController");
+		if (player == null)
+			return;
+
+		player_in_range = player;
+		if (prompt != null)
+			prompt.Visible = !opened;
+	}
+
+	private void on_body_exited(Node2D body)
+	{
+		if (body.GetNodeOrNull<PlayerCombat>("CombatController") != player_in_range)
+			return;
+
+		player_in_range = null;
+		if (prompt != null)
+			prompt.Visible = false;
+		box.HideBox();
+	}
+
+	// While the box is open, the box itself handles E (next page / close).
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (Engine.IsEditorHint() || opened || player_in_range == null || box.IsOpen || !@event.IsActionPressed("interact"))
+			return;
+
+		GetViewport().SetInputAsHandled();
+		open(player_in_range);
+	}
+
+	private void open(PlayerCombat player)
+	{
+		opened = true;
+		if (flag_name != "")
+			SaveGame.SetFlag(flag_name);
+		QueueRedraw();
+		if (prompt != null)
+			prompt.Visible = false;
+
+		AudioManager.Instance?.PlaySfx("coin");
+		var levels_gained = player.add_xp(xp_reward);
+
+		var pages = new List<string> { found_text, $"You gained {xp_reward} XP!" };
+		if (levels_gained > 0)
+		{
+			AudioManager.Instance?.PlaySfx("power_up");
+			pages.Add($"Level up! You are now level {player.level}.");
+		}
+		box.ShowPages(pages);
+	}
+
+	// After the reward text is closed (or the player walks off), the chest fades away.
+	private void on_text_closed()
+	{
+		if (!opened || fading)
+			return;
+
+		fading = true;
+		foreach (var node in FindChildren("*", "CollisionShape2D", true, false))
+		{
+			if (node is CollisionShape2D shape)
+				shape.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+		}
+
+		var tween = CreateTween();
+		tween.TweenProperty(this, "modulate:a", 0.0, 0.6);
+		tween.TweenCallback(Callable.From(QueueFree));
+	}
+
+	public override void _Draw()
+	{
+		var wood = new Color(0.55f, 0.34f, 0.17f);
+		var wood_dark = new Color(0.33f, 0.19f, 0.09f);
+		var gold = new Color(0.95f, 0.78f, 0.25f);
+		var outline = new Color(0.12f, 0.07f, 0.04f);
+
+		// Body of the chest: 14 x 8, sitting on the node's position.
+		var body = new Rect2(-7f, -6f, 14f, 8f);
+		DrawRect(body, wood);
+		DrawRect(new Rect2(-7f, -2f, 14f, 1f), wood_dark);
+		DrawRect(new Rect2(-1f, -6f, 2f, 8f), gold);
+		DrawRect(body, outline, false, 1f);
+
+		if (!opened)
+		{
+			// Closed lid with a lock.
+			var lid = new Rect2(-7f, -10f, 14f, 4f);
+			DrawRect(lid, wood.Lightened(0.1f));
+			DrawRect(new Rect2(-1f, -10f, 2f, 4f), gold);
+			DrawRect(lid, outline, false, 1f);
+			DrawRect(new Rect2(-1.5f, -7f, 3f, 3f), gold.Darkened(0.2f));
+		}
+		else
+		{
+			// Open: dark inside, lid tipped back, a little glow.
+			DrawRect(new Rect2(-6f, -7f, 12f, 2f), new Color(0.08f, 0.05f, 0.03f));
+			var lid = new Rect2(-7f, -13f, 14f, 3f);
+			DrawRect(lid, wood_dark);
+			DrawRect(lid, outline, false, 1f);
+			DrawRect(new Rect2(-5f, -9f, 10f, 2f), new Color(1f, 0.9f, 0.5f, 0.35f));
+		}
+	}
+}

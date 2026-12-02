@@ -1,0 +1,77 @@
+using Godot;
+
+// A stone tablet set in the floor with words carved into it. Stand on it and press E
+// (the "interact" action) to read it page by page; walking away closes it. The text shows
+// in a MessageBox at the bottom of the screen; an empty line in "text" starts a new page.
+// Drawn in code; [Tool] shows it in the editor.
+[Tool]
+public partial class Sign : Area2D
+{
+	[Export(PropertyHint.MultilineText)] public string text { get; set; } = "";
+
+	private PlayerCombat player_in_range;
+	private Label prompt;
+	private MessageBox box;
+
+	public override void _Ready()
+	{
+		if (Engine.IsEditorHint())
+			return;
+
+		prompt = GetNodeOrNull<Label>("Prompt");
+		if (prompt != null)
+			prompt.Visible = false;
+
+		box = new MessageBox();
+		AddChild(box);
+
+		BodyEntered += on_body_entered;
+		BodyExited += on_body_exited;
+	}
+
+	private void on_body_entered(Node2D body)
+	{
+		var player = body.GetNodeOrNull<PlayerCombat>("CombatController");
+		if (player == null)
+			return;
+
+		player_in_range = player;
+		if (prompt != null)
+			prompt.Visible = true;
+	}
+
+	private void on_body_exited(Node2D body)
+	{
+		if (body.GetNodeOrNull<PlayerCombat>("CombatController") != player_in_range)
+			return;
+
+		player_in_range = null;
+		if (prompt != null)
+			prompt.Visible = false;
+		box.HideBox();
+	}
+
+	// While the box is open, the box itself handles E (next page / close).
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (Engine.IsEditorHint() || player_in_range == null || box.IsOpen || !@event.IsActionPressed("interact"))
+			return;
+
+		GetViewport().SetInputAsHandled();
+		box.ShowText(text);
+	}
+
+	public override void _Draw()
+	{
+		// A small stone slab with carved lines.
+		var slab = new Rect2(-7f, -5f, 14f, 10f);
+		var carving = new Color(0.27f, 0.26f, 0.25f);
+		DrawRect(slab, new Color(0.52f, 0.50f, 0.47f));
+		DrawRect(new Rect2(-7f, -5f, 14f, 1f), new Color(0.66f, 0.64f, 0.60f));
+		DrawRect(slab, new Color(0.16f, 0.15f, 0.14f), false, 1f);
+		DrawRect(new Rect2(-5f, -3f, 10f, 1f), carving);
+		DrawRect(new Rect2(-5f, -1f, 8f, 1f), carving);
+		DrawRect(new Rect2(-5f, 1f, 10f, 1f), carving);
+		DrawRect(new Rect2(-5f, 3f, 6f, 1f), carving);
+	}
+}
