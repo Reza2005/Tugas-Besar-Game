@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/KeyPickup.cs" id="1_key"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_key"]
+size = Vector2(14, 10)
+
+[node name="Key" type="Area2D"]
+z_index = 1
+script = ExtResource("1_key")
+flag_name = "cave_key"
+pickup_text = "You found an old iron key.
+
+A serpent biting its own tail is carved around the ring."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_key")

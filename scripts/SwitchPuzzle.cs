@@ -19,8 +19,10 @@ public partial class SwitchPuzzle : Node2D
 
 	public override void _Ready()
 	{
-		gate = gate_path != null && !gate_path.IsEmpty ? GetNodeOrNull<Node2D>(gate_path) : null;
-		if (gate == null)
+		// The gate is optional: a puzzle can also just set its flag (e.g. to wake the King Slime).
+		var has_gate_path = gate_path != null && !gate_path.IsEmpty;
+		gate = has_gate_path ? GetNodeOrNull<Node2D>(gate_path) : null;
+		if (has_gate_path && gate == null)
 			GD.PushError($"SwitchPuzzle '{Name}': no gate found at '{gate_path}', so solving it opens nothing.");
 
 		foreach (var child in GetChildren())

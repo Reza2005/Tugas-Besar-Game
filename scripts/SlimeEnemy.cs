@@ -17,6 +17,15 @@ public partial class SlimeEnemy : AnimatableBody2D
 	// Seconds after being beaten before the slime comes back. 0 or less = never comes back.
 	[Export] public float respawn_seconds { get; set; } = 30f;
 
+	// Boss settings; leave them empty for a normal slime.
+	//   talk_text: the slime talks instead of attacking on touch. Stand next to it and press E;
+	//              when the last page closes, the fight starts. An empty line starts a new page.
+	//   defeat_text: its last words, shown when it is beaten.
+	//   defeated_flag: set when it is beaten, so it stays gone for good once saved.
+	[Export(PropertyHint.MultilineText)] public string talk_text { get; set; } = "";
+	[Export(PropertyHint.MultilineText)] public string defeat_text { get; set; } = "";
+	[Export] public string defeated_flag { get; set; } = "";
+
 	private int current_health;
 	private Node2D last_body;
 	private bool is_dead;
@@ -24,8 +33,20 @@ public partial class SlimeEnemy : AnimatableBody2D
 	private Timer respawn_timer;
 	private string memory_key;
 
+	// Only used by a slime that talks.
+	private PlayerCombat listener;
+	private MessageBox talk_box;
+	private Label prompt;
+	private bool talk_cancelled;
+
 	public override void _Ready()
 	{
+		if (defeated_flag != "" && SaveGame.HasFlag(defeated_flag))
+		{
+			QueueFree();
+			return;
+		}
+
 		GetNode<AnimatedSprite2D>("AnimatedSprite2D").Play("slime");
 		if (monster_data != null)
 			current_health = monster_data.health;
@@ -39,6 +60,53 @@ public partial class SlimeEnemy : AnimatableBody2D
 
 		memory_key = Owner != null ? $"{Owner.SceneFilePath}:{Owner.GetPathTo(this)}" : GetPath().ToString();
 		restore_if_beaten();
+
+		if (talk_text != "")
+		{
+			prompt = GetNodeOrNull<Label>("Prompt");
+			talk_box = new MessageBox();
+			AddChild(talk_box);
+			talk_box.Closed += on_talk_closed;
+			detection_area.BodyExited += on_body_exited;
+		}
+	}
+
+	public override void _Process(double delta)
+	{
+		if (prompt != null)
+			prompt.Visible = listener != null && !is_dead && !listener.in_battle && !talk_box.IsOpen;
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (talk_box == null || listener == null || is_dead || listener.in_battle || talk_box.IsOpen
+			|| !@event.IsActionPressed("interact"))
+			return;
+
+		GetViewport().SetInputAsHandled();
+		talk_cancelled = false;
+		talk_box.ShowText(talk_text);
+	}
+
+	private void on_body_exited(Node2D body)
+	{
+		if (body.GetNodeOrNull<PlayerCombat>("CombatController") != listener)
+			return;
+
+		listener = null;
+		// Walking away mid-talk just closes the box; it does not start the fight.
+		talk_cancelled = true;
+		talk_box.HideBox();
+	}
+
+	// The talk is over: the fight starts.
+	private void on_talk_closed()
+	{
+		if (talk_cancelled || listener == null || is_dead)
+			return;
+
+		last_body = listener.GetParent<Node2D>();
+		listener.start_battle(monster_data, this);
 	}
 
 	// Coming back to this map: a slime beaten earlier stays gone for the rest of its time.
@@ -71,8 +139,16 @@ public partial class SlimeEnemy : AnimatableBody2D
 		if (is_dead || body is not CharacterBody2D)
 			return;
 
-		last_body = body;
 		var combat = body.GetNodeOrNull<PlayerCombat>("CombatController");
+		if (talk_box != null)
+		{
+			// A slime that talks waits for E instead of attacking on touch.
+			if (combat != null)
+				listener = combat;
+			return;
+		}
+
+		last_body = body;
 		combat?.start_battle(monster_data, this);
 	}
 
@@ -93,11 +169,35 @@ public partial class SlimeEnemy : AnimatableBody2D
 		// Stop it from starting another fight or blocking the way while it is gone.
 		is_dead = true;
 		set_body_collision(false);
+		if (defeated_flag != "")
+			SaveGame.SetFlag(defeated_flag);
+
 		come_back_times[memory_key] = respawn_seconds > 0f
 			? Time.GetTicksMsec() + (ulong)(respawn_seconds * 1000f)
 			: ulong.MaxValue;
 
-		if (item_scene != null)
+		// Last words. The box goes on the map, because this slime is about to be removed.
+		// The drop appears on the slime's spot once the words are closed, so it can't be
+		// picked up in the middle of them.
+		if (defeat_text != "")
+		{
+			var map = GetParent();
+			var spot = GlobalPosition;
+			var item = item_scene;
+			var box = new MessageBox();
+			map.AddChild(box);
+			box.Closed += () =>
+			{
+				box.QueueFree();
+				if (item == null)
+					return;
+				var dropped = item.Instantiate<Node2D>();
+				dropped.GlobalPosition = spot;
+				map.CallDeferred(Node.MethodName.AddChild, dropped);
+			};
+			box.ShowText(defeat_text);
+		}
+		else if (item_scene != null)
 		{
 			var spawned_item = item_scene.Instantiate<Node2D>();
 			// Drop the item a short way from the slime, on the player's side,

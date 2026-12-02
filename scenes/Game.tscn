@@ -1058,6 +1058,7 @@ tile_set = SubResource("TileSet_nnhtf")
 
 [node name="PurpleSlime" parent="." unique_id=24437392 instance=ExtResource("17_sv1m6")]
 position = Vector2(140, -4)
+item_scene = null
 
 [node name="HouseDoor" parent="." unique_id=1592734401 instance=ExtResource("18_door")]
 position = Vector2(-405, -92)
@@ -1071,3 +1072,13 @@ position = Vector2(-405, -72)
 position = Vector2(117, 90)
 target_map = "res://scenes/cave_1.tscn"
 target_spawn = "FromAbove"
+
+[node name="SealedCaveDoor" parent="." instance=ExtResource("18_door")]
+position = Vector2(-195, -188)
+target_map = "res://scenes/Credits.tscn"
+prompt_text = "E: open"
+required_flag = "cave_key"
+locked_text = "A heavy door, sealed shut.
+
+Around the keyhole, a serpent is carved biting its own tail."
+unlock_text = "The iron key fits. The serpent turns, and the door opens into the dark."

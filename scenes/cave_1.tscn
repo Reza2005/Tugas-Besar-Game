@@ -1,11 +1,11 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://dxl0twh3p3si0"]
 
 [ext_resource type="TileSet" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
 [ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
 [ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
-[ext_resource type="Script" path="res://scripts/Ladder.cs" id="5_ladder"]
-[ext_resource type="Script" path="res://scripts/SwitchPuzzle.cs" id="6_puzzle"]
+[ext_resource type="Script" uid="uid://b48v4apxwjih8" path="res://scripts/Ladder.cs" id="5_ladder"]
+[ext_resource type="Script" uid="uid://delqfwcgwde16" path="res://scripts/SwitchPuzzle.cs" id="6_puzzle"]
 [ext_resource type="PackedScene" path="res://scenes/floor_switch.tscn" id="7_switch"]
 [ext_resource type="PackedScene" path="res://scenes/sign.tscn" id="8_sign"]
 [ext_resource type="PackedScene" path="res://scenes/chest.tscn" id="9_chest"]
@@ -30,6 +30,9 @@ size = Vector2(24, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
 size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hole"]
+size = Vector2(16, 1)
 
 [node name="Cave1" type="Node2D" unique_id=1302958801]
 
@@ -75,7 +78,6 @@ color = Color(1, 0.95, 0.7, 0.15)
 position = Vector2(304, -8)
 script = ExtResource("5_ladder")
 length = 68.0
-fade_top = true
 
 [node name="LadderBody" type="StaticBody2D" parent="." unique_id=1302958811]
 
@@ -186,7 +188,6 @@ flag_name = "cave_1_switches"
 [node name="Red" parent="SwitchPuzzle" unique_id=1302958835 instance=ExtResource("7_switch")]
 position = Vector2(200, 64)
 switch_id = "red"
-gem_color = Color(0.9, 0.25, 0.2, 1)
 
 [node name="Blue" parent="SwitchPuzzle" unique_id=1302958836 instance=ExtResource("7_switch")]
 position = Vector2(120, 120)
@@ -218,7 +219,6 @@ The last saw the sun rise over the world made new.\"
 
 [node name="RewardChest" parent="." unique_id=1302958841 instance=ExtResource("9_chest")]
 position = Vector2(324, 72)
-xp_reward = 40
 flag_name = "cave_1_chest"
 
 [node name="LadderUp" parent="." unique_id=1302958817 instance=ExtResource("4_door")]
@@ -232,6 +232,30 @@ position = Vector2(304, 82)
 
 [node name="FromAbove" type="Marker2D" parent="." unique_id=1302958818]
 position = Vector2(72, 64)
+
+[node name="HoleDown" parent="." unique_id=1753711883 instance=ExtResource("4_door")]
+position = Vector2(296, 184)
+target_map = "res://scenes/cave_2.tscn"
+target_spawn = "FromAbove"
+prompt_text = "E: climb down"
+appears_with_flag = "cave_1_switches"
+
+[node name="Hole" type="Node2D" parent="HoleDown" unique_id=882020030]
+position = Vector2(0, -24)
+script = ExtResource("5_ladder")
+length = 16.0
+fade_top = false
+fade_bottom = true
+hole_behind = true
+
+[node name="HoleBody" type="StaticBody2D" parent="HoleDown" unique_id=425221626]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoleDown/HoleBody" unique_id=761668230]
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_hole")
+
+[node name="FromBelow" type="Marker2D" parent="." unique_id=2007298830]
+position = Vector2(296, 198)
 
 [node name="World" parent="." unique_id=1302958819 instance=ExtResource("2_world")]
 area_name = "Cave"
