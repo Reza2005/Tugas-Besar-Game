@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://plgxvibwsxw1" path="res://scenes/quit_button.tscn" id="4_f0wge"]
 [ext_resource type="Script" uid="uid://3qelm7ye7vc3" path="res://scripts/OptionButtonHandler.cs" id="5_25d2p"]
 [ext_resource type="Script" uid="uid://dnx6xbufoam8b" path="res://scripts/QuitButton.cs" id="5_88hrj"]
+
 [node name="Control" type="Control" unique_id=1452029217]
 layout_mode = 3
 anchors_preset = 15

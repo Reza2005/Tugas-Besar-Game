@@ -1073,7 +1073,7 @@ position = Vector2(117, 90)
 target_map = "res://scenes/cave_1.tscn"
 target_spawn = "FromAbove"
 
-[node name="SealedCaveDoor" parent="." instance=ExtResource("18_door")]
+[node name="SealedCaveDoor" parent="." unique_id=1339219388 instance=ExtResource("18_door")]
 position = Vector2(-195, -188)
 target_map = "res://scenes/Credits.tscn"
 prompt_text = "E: open"
