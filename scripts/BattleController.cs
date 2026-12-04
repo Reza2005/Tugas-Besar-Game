@@ -96,6 +96,9 @@ public partial class BattleController : Control
 			enemy_texture.SelfModulate = enemy_sprite.SelfModulate;
 		}
 
+		// The slime sprites look right; the enemy stands on the right, so turn it to face the knight.
+		enemy_texture.FlipH = true;
+
 		size_to_frame(player_texture, player_frames, player_anim);
 		size_to_frame(enemy_texture, enemy_frames, enemy_anim, enemy_scale);
 
@@ -224,7 +227,9 @@ public partial class BattleController : Control
 		setup_sprites();
 		enemy_name = enemy_data.name;
 		xp_reward = enemy_data.xp_reward;
-		txt_label.Text = $"A wild {enemy_name} appears!";
+		txt_label.Text = enemy_data.intro_text != "" ? enemy_data.intro_text : $"A wild {enemy_name} appears!";
+		if (enemy_data.battle_backdrop != null && background != null)
+			background.AddChild(enemy_data.battle_backdrop.Instantiate());
 		guards_left = MaxGuardsPerBattle;
 		update_guard_button();
 		AudioManager.Instance?.PlayBattleMusic();

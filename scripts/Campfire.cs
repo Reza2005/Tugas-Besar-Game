@@ -5,6 +5,7 @@ public partial class Campfire : StaticBody2D
 	private Label heal_label;
 	private PlayerCombat player_in_range;
 	private Tween label_tween;
+	private bool save_menu_open;
 
 	public override void _Ready()
 	{
@@ -38,10 +39,11 @@ public partial class Campfire : StaticBody2D
 	}
 
 	// Press E (the "interact" action) while standing near the fire to rest.
-	// Resting heals to full and saves the game; this is the only place the game saves.
+	// Resting heals to full, then a menu asks which save file to save into;
+	// this is the only place the game saves.
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (player_in_range == null || !@event.IsActionPressed("interact"))
+		if (player_in_range == null || save_menu_open || !@event.IsActionPressed("interact"))
 			return;
 
 		GetViewport().SetInputAsHandled();
@@ -49,12 +51,27 @@ public partial class Campfire : StaticBody2D
 		if (healed)
 			AudioManager.Instance?.PlaySfx("power_up");
 
-		var body = player_in_range.GetParent<Node2D>();
-		var saved = SaveGame.Save(player_in_range, body.GlobalPosition, GetTree().CurrentScene.SceneFilePath);
-		if (!saved)
-			show_message("Could not save!");
-		else
-			show_message(healed ? "Rested & saved!" : "Game saved");
+		var player = player_in_range;
+		var body = player.GetParent<Node2D>();
+		var position = body.GlobalPosition;
+		var map_path = GetTree().CurrentScene.SceneFilePath;
+
+		save_menu_open = true;
+		heal_label.Visible = false;
+		var menu = new SaveSlotMenu();
+		menu.Chosen += slot =>
+		{
+			save_menu_open = false;
+			if (slot == 0)
+			{
+				show_message(healed ? "Rested" : "Not saved");
+				return;
+			}
+
+			var saved = SaveGame.SaveTo(slot, player, position, map_path);
+			show_message(saved ? $"Saved to File {slot}" : "Could not save!");
+		};
+		GetTree().Root.AddChild(menu);
 	}
 
 	private void show_prompt()

@@ -27,6 +27,9 @@ size = Vector2(8, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_right"]
 size = Vector2(24, 8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_back"]
+size = Vector2(48, 24)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_secret"]
 size = Vector2(16, 8)
 
@@ -122,34 +125,48 @@ offset_bottom = 96.0
 mouse_filter = 2
 color = Color(0.17, 0.12, 0.09, 1)
 
+[node name="ChamberBack" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChamberBack"]
+position = Vector2(312, 28)
+shape = SubResource("RectangleShape2D_chamber_back")
+
+[node name="ChamberBackLook" type="ColorRect" parent="."]
+offset_left = 288.0
+offset_top = 16.0
+offset_right = 336.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.17, 0.12, 0.09, 1)
+
 [node name="LibraryDoorway" type="ColorRect" parent="."]
 offset_left = 304.0
-offset_top = 12.0
+offset_top = 19.0
 offset_right = 320.0
-offset_bottom = 32.0
+offset_bottom = 40.0
 mouse_filter = 2
 color = Color(0.05, 0.04, 0.04, 1)
 
 [node name="LibraryFrame" type="ColorRect" parent="."]
 offset_left = 302.0
-offset_top = 10.0
+offset_top = 16.0
 offset_right = 322.0
-offset_bottom = 13.0
+offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.36, 0.24, 0.15, 1)
 
 [node name="LibraryEntrance" parent="." instance=ExtResource("4_door")]
-position = Vector2(312, 28)
+position = Vector2(312, 46)
 target_map = "res://scenes/secret_library.tscn"
 target_spawn = "FromCave"
 prompt_text = "E: enter"
 
 [node name="Prompt" parent="LibraryEntrance" index="1"]
-offset_top = 4.0
-offset_bottom = 44.0
+offset_top = 8.0
+offset_bottom = 48.0
 
 [node name="FromLibrary" type="Marker2D" parent="."]
-position = Vector2(312, 56)
+position = Vector2(312, 64)
 
 [node name="SecretWall" type="Node2D" parent="."]
 

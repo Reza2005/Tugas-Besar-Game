@@ -73,10 +73,18 @@ public static class SaveGame
 
 	public static bool SlotExists(int slot) => FileAccess.FileExists(path_for(slot));
 
-	// Called by the campfire.
+	// Saves into the file being played.
 	public static bool Save(PlayerCombat player, Vector2 position, string map_path)
 	{
-		return write(CurrentSlot, new Data
+		return SaveTo(CurrentSlot, player, position, map_path);
+	}
+
+	// Called by the campfire's file menu. The chosen file becomes the file being played,
+	// so Play Again after a Game Over reloads it.
+	public static bool SaveTo(int slot, PlayerCombat player, Vector2 position, string map_path)
+	{
+		CurrentSlot = slot;
+		return write(slot, new Data
 		{
 			map_path = map_path,
 			area = CurrentArea,
