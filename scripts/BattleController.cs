@@ -37,6 +37,7 @@ public partial class BattleController : Control
 	private float player_feet = 1f;
 	private float enemy_feet = 1f;
 	private double ground_time;
+	private bool feet_lined_up;
 
 	// How many times Guard can be used in one fight.
 	private const int MaxGuardsPerBattle = 3;
@@ -69,6 +70,8 @@ public partial class BattleController : Control
 		if (player != null && ground_time < 1.0)
 		{
 			ground_time += delta;
+			if (!feet_lined_up && ground_time > 0.05)
+				line_up_feet();
 			update_ground();
 		}
 	}
@@ -140,6 +143,29 @@ public partial class BattleController : Control
 		}
 
 		return height > 0 && lowest > 0 ? (float)lowest / height : 1f;
+	}
+
+	// Each side is centered on its own, so a taller enemy (the King Slime) stands lower than
+	// the knight. A spacer on top of the higher side moves it down until the feet are level.
+	// (In a centered column, a spacer of 2*d moves the content down by d.)
+	private void line_up_feet()
+	{
+		feet_lined_up = true;
+		var player_rect = player_texture.GetGlobalRect();
+		var enemy_rect = enemy_texture.GetGlobalRect();
+		var difference = (enemy_rect.Position.Y + enemy_rect.Size.Y * enemy_feet)
+			- (player_rect.Position.Y + player_rect.Size.Y * player_feet);
+		if (Mathf.Abs(difference) < 2f)
+			return;
+
+		var higher_side = difference > 0f ? player_side : enemy_side;
+		var spacer = new Control
+		{
+			CustomMinimumSize = new Vector2(0f, Mathf.Round(Mathf.Abs(difference) * 2f)),
+			MouseFilter = MouseFilterEnum.Ignore
+		};
+		higher_side.AddChild(spacer);
+		higher_side.MoveChild(spacer, 0);
 	}
 
 	// Puts the grass horizon a little above the fighters' feet and a shadow under each.

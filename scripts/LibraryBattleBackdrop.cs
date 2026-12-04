@@ -16,8 +16,8 @@ public partial class LibraryBattleBackdrop : Control
 	{
 		SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
 		MouseFilter = MouseFilterEnum.Ignore;
-		// The same dim, slightly purple light as the library map.
-		Modulate = new Color(0.78f, 0.72f, 0.84f);
+		// A little of the library map's dim, slightly purple light.
+		Modulate = new Color(0.88f, 0.84f, 0.92f);
 		build();
 	}
 
@@ -26,13 +26,14 @@ public partial class LibraryBattleBackdrop : Control
 		var screen = GetViewportRect().Size;
 		var horizon = Mathf.Round(screen.Y * HorizonShare);
 
-		AddChild(new ColorRect
-		{
-			Color = new Color(0.16f, 0.11f, 0.09f),
-			Position = Vector2.Zero,
-			Size = new Vector2(screen.X, horizon),
-			MouseFilter = MouseFilterEnum.Ignore
-		});
+		// Wooden wall: planks with darker seams and a beam along the top.
+		var wall = new Color(0.38f, 0.27f, 0.2f);
+		var seam = new Color(0.29f, 0.2f, 0.15f);
+		AddChild(new ColorRect { Color = wall, Size = new Vector2(screen.X, horizon), MouseFilter = MouseFilterEnum.Ignore });
+		for (var x = 0f; x < screen.X; x += 18f * PixelScale)
+			AddChild(new ColorRect { Color = seam, Position = new Vector2(x, 0f), Size = new Vector2(PixelScale, horizon), MouseFilter = MouseFilterEnum.Ignore });
+		AddChild(new ColorRect { Color = seam, Size = new Vector2(screen.X, 5f * PixelScale), MouseFilter = MouseFilterEnum.Ignore });
+		AddChild(new ColorRect { Color = new Color(0.47f, 0.34f, 0.25f), Position = new Vector2(0f, 5f * PixelScale), Size = new Vector2(screen.X, PixelScale), MouseFilter = MouseFilterEnum.Ignore });
 
 		if (ResourceLoader.Exists(FloorPath))
 		{
@@ -62,21 +63,27 @@ public partial class LibraryBattleBackdrop : Control
 		if (!ResourceLoader.Exists(ObjectsPath))
 			return;
 
-		var shelf = new AtlasTexture { Atlas = GD.Load<Texture2D>(ObjectsPath), Region = new Rect2(240, 80, 48, 48) };
-		var shelf_size = 48f * PixelScale;
-		var count = Mathf.CeilToInt(screen.X / shelf_size) + 1;
-		var start_x = (screen.X - count * shelf_size) / 2f;
-		for (var i = 0; i < count; i++)
+		// A few different pieces with wall showing between them, placed by share of the screen width.
+		var objects = GD.Load<Texture2D>(ObjectsPath);
+		add_piece(objects, new Rect2(240, 80, 48, 48), 0.03f, horizon, screen);  // tall bookshelf
+		add_piece(objects, new Rect2(96, 112, 16, 32), 0.27f, horizon, screen);  // potted plant
+		add_piece(objects, new Rect2(192, 96, 48, 32), 0.40f, horizon, screen);  // low bookshelf
+		add_piece(objects, new Rect2(240, 32, 48, 48), 0.66f, horizon, screen);  // drawers
+		add_piece(objects, new Rect2(160, 112, 16, 32), 0.90f, horizon, screen); // small tree in a pot
+	}
+
+	// One piece of furniture standing on the floor line, its left edge at x_share of the width.
+	private void add_piece(Texture2D atlas, Rect2 region, float x_share, float horizon, Vector2 screen)
+	{
+		var height = region.Size.Y * PixelScale;
+		AddChild(new TextureRect
 		{
-			AddChild(new TextureRect
-			{
-				Texture = shelf,
-				TextureFilter = TextureFilterEnum.Nearest,
-				Position = new Vector2(start_x + i * shelf_size, horizon - shelf_size + 2f * PixelScale),
-				Size = new Vector2(48f, 48f),
-				Scale = new Vector2(PixelScale, PixelScale),
-				MouseFilter = MouseFilterEnum.Ignore
-			});
-		}
+			Texture = new AtlasTexture { Atlas = atlas, Region = region },
+			TextureFilter = TextureFilterEnum.Nearest,
+			Position = new Vector2(Mathf.Round(screen.X * x_share), horizon - height + 2f * PixelScale),
+			Size = region.Size,
+			Scale = new Vector2(PixelScale, PixelScale),
+			MouseFilter = MouseFilterEnum.Ignore
+		});
 	}
 }

@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/SwitchPuzzle.cs" id="6_puzzle"]
 [ext_resource type="PackedScene" path="res://scenes/floor_switch.tscn" id="7_switch"]
 [ext_resource type="PackedScene" path="res://scenes/sign.tscn" id="8_sign"]
+[ext_resource type="Texture2D" uid="uid://b22psgsmgaoiy" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="10_caveres"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(352, 16)
@@ -26,6 +27,12 @@ size = Vector2(8, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_right"]
 size = Vector2(24, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
+size = Vector2(22, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(12, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_back"]
 size = Vector2(48, 24)
@@ -86,6 +93,56 @@ prompt_text = "E: climb up"
 
 [node name="FromAbove" type="Marker2D" parent="."]
 position = Vector2(48, 82)
+
+[node name="Decor" type="StaticBody2D" parent="."]
+
+[node name="BigRock" type="Sprite2D" parent="Decor"]
+position = Vector2(244, 188)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(32, 48, 32, 32)
+
+[node name="BigRockShape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(244, 194)
+shape = SubResource("RectangleShape2D_big_rock")
+
+[node name="CrystalRock" type="Sprite2D" parent="Decor"]
+position = Vector2(104, 40)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(96, 64, 16, 16)
+
+[node name="CrystalRockShape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(104, 43)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="GoldRock" type="Sprite2D" parent="Decor"]
+position = Vector2(232, 40)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(96, 48, 16, 16)
+
+[node name="GoldRockShape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(232, 43)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Pebble" type="Sprite2D" parent="."]
+position = Vector2(120, 200)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(64, 48, 16, 16)
+
+[node name="OrangeMushroom" type="Sprite2D" parent="."]
+position = Vector2(262, 146)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 32)
+
+[node name="BrownMushroom" type="Sprite2D" parent="."]
+position = Vector2(22, 114)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(16, 16, 16, 32)
 
 [node name="ChamberWalls" type="StaticBody2D" parent="."]
 

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
 [ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
+[ext_resource type="Texture2D" uid="uid://b22psgsmgaoiy" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="5_caveres"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(352, 16)
@@ -13,6 +14,9 @@ size = Vector2(16, 224)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_old_door"]
 size = Vector2(40, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
+size = Vector2(22, 12)
 
 [node name="OldCave" type="Node2D"]
 
@@ -87,6 +91,46 @@ offset_right = 103.0
 offset_bottom = 173.0
 mouse_filter = 2
 color = Color(0.33, 0.26, 0.22, 1)
+
+[node name="Decor" type="StaticBody2D" parent="."]
+
+[node name="BigRock" type="Sprite2D" parent="Decor"]
+position = Vector2(64, 120)
+texture = ExtResource("5_caveres")
+region_enabled = true
+region_rect = Rect2(32, 48, 32, 32)
+
+[node name="BigRockShape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(64, 126)
+shape = SubResource("RectangleShape2D_big_rock")
+
+[node name="BigRock2" type="Sprite2D" parent="Decor"]
+position = Vector2(296, 76)
+texture = ExtResource("5_caveres")
+region_enabled = true
+region_rect = Rect2(32, 48, 32, 32)
+
+[node name="BigRock2Shape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(296, 82)
+shape = SubResource("RectangleShape2D_big_rock")
+
+[node name="DarkRock" type="Sprite2D" parent="."]
+position = Vector2(232, 186)
+texture = ExtResource("5_caveres")
+region_enabled = true
+region_rect = Rect2(80, 64, 16, 16)
+
+[node name="Mushroom" type="Sprite2D" parent="."]
+position = Vector2(130, 36)
+texture = ExtResource("5_caveres")
+region_enabled = true
+region_rect = Rect2(16, 16, 16, 32)
+
+[node name="Mushroom2" type="Sprite2D" parent="."]
+position = Vector2(222, 36)
+texture = ExtResource("5_caveres")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 32)
 
 [node name="OldDoorLook" type="Node2D" parent="."]
 

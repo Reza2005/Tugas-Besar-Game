@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://cv5woqfgp10ej" path="res://scenes/purple_slime.tscn" id="17_sv1m6"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="18_door"]
 [ext_resource type="PackedScene" path="res://scenes/pitfall.tscn" id="19_pit"]
+[ext_resource type="PackedScene" path="res://scenes/old_man.tscn" id="20_oldman"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aug50"]
 texture = ExtResource("2_78awf")
@@ -1078,6 +1079,18 @@ position = Vector2(-195, -188)
 target_map = "res://scenes/old_cave.tscn"
 target_spawn = "FromForest"
 prompt_text = "E: enter"
+
+[node name="OldMan" parent="." instance=ExtResource("20_oldman")]
+position = Vector2(12, -28)
+text = "Ah, a knight! Haven't seen one of those since the sun came back.
+
+The slimes have been restless lately. Beat a few of them. You'll get stronger.
+
+If you're hurt, rest by the campfire just south of here. It keeps your story safe.
+
+And the cave at the top of the woods... there's an old door in there that no one can open.
+
+They say the key sleeps under the earth, with a king who has forgotten his name."
 
 [node name="FromOldCave" type="Marker2D" parent="."]
 position = Vector2(-195, -172)

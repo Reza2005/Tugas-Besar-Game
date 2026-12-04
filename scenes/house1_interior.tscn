@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
 [ext_resource type="Script" path="res://scripts/Ladder.cs" id="5_ladder"]
+[ext_resource type="Texture2D" uid="uid://ci2vl5snxvou1" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interiorObjects_.png" id="6_objects"]
+[ext_resource type="Texture2D" uid="uid://wlicu85wba3t" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interior_.png" id="7_interior"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(192, 16)
@@ -14,6 +16,18 @@ size = Vector2(16, 144)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trapdoor"]
 size = Vector2(18, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dresser"]
+size = Vector2(44, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_table"]
+size = Vector2(44, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pot"]
+size = Vector2(10, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crates"]
+size = Vector2(28, 10)
 
 [node name="House1Interior" type="Node2D" unique_id=2093847101]
 
@@ -27,6 +41,10 @@ color = Color(0, 0, 0, 1)
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=2093847103]
 tile_map_data = PackedByteArray("AAABAAEAAAAGAAYAAAACAAEAAAAGAAYAAAADAAEAAAAGAAYAAAAEAAEAAAAGAAYAAAAFAAEAAAAGAAYAAAAGAAEAAAAGAAYAAAAHAAEAAAAGAAYAAAAIAAEAAAAGAAYAAAAJAAEAAAAGAAYAAAAKAAEAAAAGAAYAAAABAAIAAAAGAAYAAAACAAIAAAAGAAYAAAADAAIAAAAGAAYAAAAEAAIAAAAGAAYAAAAFAAIAAAAGAAYAAAAGAAIAAAAGAAYAAAAHAAIAAAAGAAYAAAAIAAIAAAAGAAYAAAAJAAIAAAAGAAYAAAAKAAIAAAAGAAYAAAABAAMAAAAGAAYAAAACAAMAAAAGAAYAAAADAAMAAAAGAAYAAAAEAAMAAAAGAAYAAAAFAAMAAAAGAAYAAAAGAAMAAAAGAAYAAAAHAAMAAAAGAAYAAAAIAAMAAAAGAAYAAAAJAAMAAAAGAAYAAAAKAAMAAAAGAAYAAAABAAQAAAAGAAYAAAACAAQAAAAGAAYAAAADAAQAAAAGAAYAAAAEAAQAAAAGAAYAAAAFAAQAAAAGAAYAAAAGAAQAAAAGAAYAAAAHAAQAAAAGAAYAAAAIAAQAAAAGAAYAAAAJAAQAAAAGAAYAAAAKAAQAAAAGAAYAAAABAAUAAAAGAAYAAAACAAUAAAAGAAYAAAADAAUAAAAGAAYAAAAEAAUAAAAGAAYAAAAFAAUAAAAGAAYAAAAGAAUAAAAGAAYAAAAHAAUAAAAGAAYAAAAIAAUAAAAGAAYAAAAJAAUAAAAGAAYAAAAKAAUAAAAGAAYAAAABAAYAAAAGAAYAAAACAAYAAAAGAAYAAAADAAYAAAAGAAYAAAAEAAYAAAAGAAYAAAAFAAYAAAAGAAYAAAAGAAYAAAAGAAYAAAAHAAYAAAAGAAYAAAAIAAYAAAAGAAYAAAAJAAYAAAAGAAYAAAAKAAYAAAAGAAYAAAABAAcAAAAGAAYAAAACAAcAAAAGAAYAAAADAAcAAAAGAAYAAAAEAAcAAAAGAAYAAAAFAAcAAAAGAAYAAAAGAAcAAAAGAAYAAAAHAAcAAAAGAAYAAAAIAAcAAAAGAAYAAAAJAAcAAAAGAAYAAAAKAAcAAAAGAAYAAAA=")
+tile_set = ExtResource("1_tiles")
+
+[node name="BehindBackWall" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAP//AAAGAAYAAAACAP//AAAGAAYAAAADAP//AAAGAAYAAAAEAP//AAAGAAYAAAAFAP//AAAGAAYAAAAGAP//AAAGAAYAAAAHAP//AAAGAAYAAAAIAP//AAAGAAYAAAAJAP//AAAGAAYAAAAKAP//AAAGAAYAAAABAAAAAAAGAAYAAAACAAAAAAAGAAYAAAADAAAAAAAGAAYAAAAEAAAAAAAGAAYAAAAFAAAAAAAGAAYAAAAGAAAAAAAGAAYAAAAHAAAAAAAGAAYAAAAIAAAAAAAGAAYAAAAJAAAAAAAGAAYAAAAKAAAAAAAGAAYAAAA=")
 tile_set = ExtResource("1_tiles")
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=2093847104]
@@ -46,6 +64,101 @@ shape = SubResource("RectangleShape2D_wall_v")
 [node name="Right" type="CollisionShape2D" parent="Walls" unique_id=2093847108]
 position = Vector2(184, 72)
 shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="BackWall" type="Node2D" parent="."]
+
+[node name="WindowWall1" type="Sprite2D" parent="BackWall"]
+position = Vector2(16, -16)
+texture = ExtResource("7_interior")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 48, 32)
+
+[node name="WindowWall2" type="Sprite2D" parent="BackWall"]
+position = Vector2(64, -16)
+texture = ExtResource("7_interior")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 48, 32)
+
+[node name="WindowWall3" type="Sprite2D" parent="BackWall"]
+position = Vector2(112, -16)
+texture = ExtResource("7_interior")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 80, 48, 32)
+
+[node name="PlainWall1" type="Sprite2D" parent="BackWall"]
+position = Vector2(160, -16)
+texture = ExtResource("7_interior")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 80, 8, 32)
+
+[node name="PlainWall2" type="Sprite2D" parent="BackWall"]
+position = Vector2(168, -16)
+texture = ExtResource("7_interior")
+centered = false
+region_enabled = true
+region_rect = Rect2(32, 80, 8, 32)
+
+[node name="Rug" type="Sprite2D" parent="."]
+position = Vector2(96, 86)
+texture = ExtResource("6_objects")
+region_enabled = true
+region_rect = Rect2(64, 48, 32, 32)
+
+[node name="Furniture" type="StaticBody2D" parent="."]
+
+[node name="Dresser" type="Sprite2D" parent="Furniture"]
+position = Vector2(104, 32)
+texture = ExtResource("6_objects")
+region_enabled = true
+region_rect = Rect2(192, 48, 48, 32)
+
+[node name="DresserShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(104, 38)
+shape = SubResource("RectangleShape2D_dresser")
+
+[node name="Table" type="Sprite2D" parent="Furniture"]
+position = Vector2(148, 76)
+texture = ExtResource("6_objects")
+region_enabled = true
+region_rect = Rect2(128, 16, 48, 32)
+
+[node name="TableShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(148, 76)
+shape = SubResource("RectangleShape2D_table")
+
+[node name="Plant" type="Sprite2D" parent="Furniture"]
+position = Vector2(166, 32)
+texture = ExtResource("6_objects")
+region_enabled = true
+region_rect = Rect2(96, 112, 16, 32)
+
+[node name="PlantShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(166, 42)
+shape = SubResource("RectangleShape2D_pot")
+
+[node name="Tree" type="Sprite2D" parent="Furniture"]
+position = Vector2(26, 108)
+texture = ExtResource("6_objects")
+region_enabled = true
+region_rect = Rect2(160, 112, 16, 32)
+
+[node name="TreeShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(26, 118)
+shape = SubResource("RectangleShape2D_pot")
+
+[node name="Crates" type="Sprite2D" parent="Furniture"]
+position = Vector2(156, 114)
+texture = ExtResource("6_objects")
+region_enabled = true
+region_rect = Rect2(96, 88, 32, 24)
+
+[node name="CratesShape" type="CollisionShape2D" parent="Furniture"]
+position = Vector2(156, 120)
+shape = SubResource("RectangleShape2D_crates")
 
 [node name="Doorway" type="ColorRect" parent="." unique_id=2093847109]
 offset_left = 88.0
@@ -83,6 +196,8 @@ position = Vector2(48, 60)
 target_map = "res://scenes/cave_1.tscn"
 target_spawn = "FromLadder"
 prompt_text = "E: climb down"
+required_flag = "cave_1_switches"
+locked_text = "The trapdoor won't budge. Something below is holding it shut."
 
 [node name="FromCellar" type="Marker2D" parent="." unique_id=2093847119]
 position = Vector2(48, 76)

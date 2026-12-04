@@ -52,6 +52,9 @@ public partial class SlimeEnemy : AnimatableBody2D
 
 	public override void _Ready()
 	{
+		// MoveAndCollide (used for wandering) does not work with sync to physics.
+		SyncToPhysics = false;
+
 		if (defeated_flag != "" && SaveGame.HasFlag(defeated_flag))
 		{
 			QueueFree();
