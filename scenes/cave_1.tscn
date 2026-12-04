@@ -254,6 +254,13 @@ hole_behind = true
 position = Vector2(0, -8.5)
 shape = SubResource("RectangleShape2D_hole")
 
+[node name="HoleDownFromAbove" parent="." instance=ExtResource("4_door")]
+position = Vector2(296, 170)
+target_map = "res://scenes/cave_2.tscn"
+target_spawn = "FromAbove"
+prompt_text = "E: climb down"
+appears_with_flag = "cave_1_switches"
+
 [node name="FromBelow" type="Marker2D" parent="." unique_id=2007298830]
 position = Vector2(296, 198)
 

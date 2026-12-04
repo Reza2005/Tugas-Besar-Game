@@ -26,6 +26,17 @@ public partial class SlimeEnemy : AnimatableBody2D
 	[Export(PropertyHint.MultilineText)] public string defeat_text { get; set; } = "";
 	[Export] public string defeated_flag { get; set; } = "";
 
+	// Normal slimes hop around near where they were placed. 0 = stays still.
+	// A slime that talks (a boss) never wanders.
+	[Export] public float wander_radius { get; set; } = 28f;
+	[Export] public float wander_speed { get; set; } = 16f;
+
+	private Vector2 home;
+	private Vector2 wander_target;
+	private double wander_wait;
+	private bool wandering;
+	private AnimatedSprite2D sprite;
+
 	private int current_health;
 	private Node2D last_body;
 	private bool is_dead;
@@ -47,7 +58,10 @@ public partial class SlimeEnemy : AnimatableBody2D
 			return;
 		}
 
-		GetNode<AnimatedSprite2D>("AnimatedSprite2D").Play("slime");
+		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+		sprite.Play("slime");
+		home = Position;
+		wander_wait = GD.RandRange(0.5, 2.0);
 		if (monster_data != null)
 			current_health = monster_data.health;
 		detection_area = GetNode<Area2D>("DetectionArea");
@@ -75,6 +89,45 @@ public partial class SlimeEnemy : AnimatableBody2D
 	{
 		if (prompt != null)
 			prompt.Visible = listener != null && !is_dead && !listener.in_battle && !talk_box.IsOpen;
+	}
+
+	// Wait a moment, pick a spot near home, slide there, repeat. Stops at walls and the player.
+	public override void _PhysicsProcess(double delta)
+	{
+		if (wander_radius <= 0f || talk_text != "" || is_dead)
+			return;
+
+		if (!wandering)
+		{
+			wander_wait -= delta;
+			if (wander_wait > 0)
+				return;
+
+			var angle = GD.Randf() * Mathf.Tau;
+			wander_target = home + Vector2.FromAngle(angle) * (float)GD.RandRange(wander_radius * 0.3, wander_radius);
+			wandering = true;
+		}
+
+		var to_target = wander_target - Position;
+		var step = wander_speed * (float)delta;
+		if (to_target.Length() <= step)
+		{
+			stop_wandering();
+			return;
+		}
+
+		var direction = to_target.Normalized();
+		if (Mathf.Abs(direction.X) > 0.1f)
+			sprite.FlipH = direction.X < 0f; // the sprite looks right by default
+
+		if (MoveAndCollide(direction * step) != null)
+			stop_wandering();
+	}
+
+	private void stop_wandering()
+	{
+		wandering = false;
+		wander_wait = GD.RandRange(1.0, 2.5);
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -221,6 +274,10 @@ public partial class SlimeEnemy : AnimatableBody2D
 
 	private void try_respawn()
 	{
+		// Comes back where it was placed, not where it was beaten.
+		Position = home;
+		wandering = false;
+
 		// If the player stands on the spot, coming back would start a fight at once,
 		// so wait until they have walked away.
 		if (player_on_spot())
