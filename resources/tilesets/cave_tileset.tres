@@ -1,7 +1,7 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://vg51xfv3jge"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_.png" id="1_cave"]
-[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="2_resources"]
+[ext_resource type="Texture2D" uid="uid://d15i7eheh7n24" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_.png" id="1_cave"]
+[ext_resource type="Texture2D" uid="uid://b22psgsmgaoiy" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="2_resources"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cave"]
 texture = ExtResource("1_cave")

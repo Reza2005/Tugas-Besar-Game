@@ -33,6 +33,7 @@ public partial class AudioManager : Node
 	private const string MenuMusicPath = "res://assets/music/For You (Instrumental).mp3";
 	private const string TitleScenePath = "res://scenes/Title_Screen.tscn";
 	private const string FileSelectScenePath = "res://scenes/File_Select.tscn";
+	private const string CreditsScenePath = "res://scenes/Credits.tscn";
 	private Tween music_tween;
 
 	// Read-only values that let you check from outside that audio really plays.
@@ -110,7 +111,8 @@ public partial class AudioManager : Node
 			return;
 
 		last_scene_path = scene.SceneFilePath;
-		set_menu_music(last_scene_path == TitleScenePath || last_scene_path == FileSelectScenePath);
+		set_menu_music(last_scene_path == TitleScenePath || last_scene_path == FileSelectScenePath
+			|| last_scene_path == CreditsScenePath);
 	}
 
 	private void load_menu_music()

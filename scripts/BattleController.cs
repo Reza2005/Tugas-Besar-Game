@@ -86,14 +86,18 @@ public partial class BattleController : Control
 		}
 
 		var enemy_sprite = player.current_enemy?.GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
+		var enemy_scale = 1f;
 		if (enemy_sprite?.SpriteFrames != null && enemy_sprite.SpriteFrames.HasAnimation(enemy_sprite.Animation))
 		{
 			enemy_frames = enemy_sprite.SpriteFrames;
 			enemy_anim = enemy_sprite.Animation;
+			// A bigger or recolored enemy on the map (like the King Slime) looks the same here.
+			enemy_scale = Mathf.Abs(enemy_sprite.Scale.Y);
+			enemy_texture.SelfModulate = enemy_sprite.SelfModulate;
 		}
 
 		size_to_frame(player_texture, player_frames, player_anim);
-		size_to_frame(enemy_texture, enemy_frames, enemy_anim);
+		size_to_frame(enemy_texture, enemy_frames, enemy_anim, enemy_scale);
 
 		player_feet = feet_fraction(player_frames, player_anim);
 		enemy_feet = feet_fraction(enemy_frames, enemy_anim);
@@ -166,7 +170,7 @@ public partial class BattleController : Control
 	}
 
 	// Shows the first frame at battle size, so the layout is right before the animation runs.
-	private void size_to_frame(TextureRect rect, SpriteFrames frames, StringName anim)
+	private void size_to_frame(TextureRect rect, SpriteFrames frames, StringName anim, float extra_scale = 1f)
 	{
 		if (frames == null || !frames.HasAnimation(anim) || frames.GetFrameCount(anim) == 0)
 			return;
@@ -176,7 +180,7 @@ public partial class BattleController : Control
 			return;
 
 		rect.Texture = frame;
-		rect.CustomMinimumSize = frame.GetSize() * BattleSpriteScale;
+		rect.CustomMinimumSize = frame.GetSize() * BattleSpriteScale * extra_scale;
 	}
 
 	private void update_frame(TextureRect rect, SpriteFrames frames, StringName anim)

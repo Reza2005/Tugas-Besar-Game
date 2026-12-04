@@ -45,7 +45,15 @@ public static class SaveGame
 
 	public static bool HasFlag(string name) => world_flags.Contains(name);
 
-	public static void SetFlag(string name) => world_flags.Add(name);
+	// Fires the first time a flag is set, so things in the map can react straight away
+	// (e.g. the King Slime rising when the puzzle is solved).
+	public static event System.Action<string> FlagSet;
+
+	public static void SetFlag(string name)
+	{
+		if (world_flags.Add(name))
+			FlagSet?.Invoke(name);
+	}
 
 	// The file being played. Campfires save into it; Play Again reloads it.
 	public static int CurrentSlot { get; private set; } = 1;

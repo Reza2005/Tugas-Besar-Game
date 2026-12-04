@@ -72,9 +72,31 @@ public partial class WorldController : Node2D
 		if (!has_map_bounds)
 			return;
 
+		add_edge_walls();
 		apply_camera_limits();
 		// Fullscreen or a resized window shows more of the world, so the limits are redone.
 		GetViewport().SizeChanged += apply_camera_limits;
+	}
+
+	// Invisible walls on the four edges of the painted map, so the player can't walk off it.
+	// Each WorldBoundaryShape2D is an endless line that keeps bodies on the side its normal points to.
+	private void add_edge_walls()
+	{
+		// TopLevel puts the walls in world coordinates, whatever the World node's position is.
+		var walls = new StaticBody2D { Name = "MapEdgeWalls", TopLevel = true };
+		walls.AddChild(edge_wall(Vector2.Right, map_bounds.Position.X));
+		walls.AddChild(edge_wall(Vector2.Left, -map_bounds.End.X));
+		walls.AddChild(edge_wall(Vector2.Down, map_bounds.Position.Y));
+		walls.AddChild(edge_wall(Vector2.Up, -map_bounds.End.Y));
+		AddChild(walls);
+	}
+
+	private static CollisionShape2D edge_wall(Vector2 normal, float distance)
+	{
+		return new CollisionShape2D
+		{
+			Shape = new WorldBoundaryShape2D { Normal = normal, Distance = distance }
+		};
 	}
 
 	private void apply_camera_limits()

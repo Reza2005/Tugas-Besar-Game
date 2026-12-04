@@ -1,7 +1,7 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://d1kquj54idj0y"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interior_.png" id="1_interior"]
-[ext_resource type="Texture2D" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interiorObjects_.png" id="2_objects"]
+[ext_resource type="Texture2D" uid="uid://wlicu85wba3t" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interior_.png" id="1_interior"]
+[ext_resource type="Texture2D" uid="uid://ci2vl5snxvou1" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestVillage_ [version 2.0]/interior_/interiorObjects_.png" id="2_objects"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_interior"]
 texture = ExtResource("1_interior")
