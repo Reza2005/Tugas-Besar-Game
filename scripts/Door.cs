@@ -18,6 +18,9 @@ public partial class Door : Area2D
 	[Export] public string required_flag { get; set; } = "";
 	[Export(PropertyHint.MultilineText)] public string locked_text { get; set; } = "It's locked.";
 	[Export(PropertyHint.MultilineText)] public string unlock_text { get; set; } = "";
+	// For the ending door: the screen slowly turns white before target_map loads.
+	[Export] public bool fade_to_white { get; set; }
+	[Export] public float fade_seconds { get; set; } = 3.5f;
 
 	private PlayerCombat player_in_range;
 	private Label prompt;
@@ -143,6 +146,41 @@ public partial class Door : Area2D
 			return;
 
 		used = true;
+		if (fade_to_white)
+		{
+			fade_out_to_white();
+			return;
+		}
+
 		SaveGame.Travel(GetTree(), player, target_map, target_spawn);
+	}
+
+	// Freezes the game, fades a white screen in over everything, then loads target_map.
+	private void fade_out_to_white()
+	{
+		if (prompt != null)
+			prompt.Visible = false;
+
+		var layer = new CanvasLayer { Layer = 50, ProcessMode = ProcessModeEnum.Always };
+		var white = new ColorRect
+		{
+			Color = new Color(1f, 1f, 1f, 0f),
+			MouseFilter = Control.MouseFilterEnum.Stop
+		};
+		white.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+		layer.AddChild(white);
+		GetTree().Root.AddChild(layer);
+		GetTree().Paused = true;
+
+		var tween = layer.CreateTween();
+		tween.TweenProperty(white, "color:a", 1.0, fade_seconds).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Sine);
+		tween.TweenInterval(0.6);
+		tween.TweenCallback(Callable.From(() =>
+		{
+			var tree = layer.GetTree();
+			tree.Paused = false;
+			tree.ChangeSceneToFile(target_map);
+			layer.QueueFree();
+		}));
 	}
 }

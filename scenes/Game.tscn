@@ -1075,10 +1075,9 @@ target_spawn = "FromAbove"
 
 [node name="SealedCaveDoor" parent="." unique_id=1339219388 instance=ExtResource("18_door")]
 position = Vector2(-195, -188)
-target_map = "res://scenes/Credits.tscn"
-prompt_text = "E: open"
-required_flag = "cave_key"
-locked_text = "A heavy door, sealed shut.
+target_map = "res://scenes/old_cave.tscn"
+target_spawn = "FromForest"
+prompt_text = "E: enter"
 
-Around the keyhole, a serpent is carved biting its own tail."
-unlock_text = "The iron key fits. The serpent turns, and the door opens into the dark."
+[node name="FromOldCave" type="Marker2D" parent="."]
+position = Vector2(-195, -172)
