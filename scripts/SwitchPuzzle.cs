@@ -50,7 +50,6 @@ public partial class SwitchPuzzle : Node2D
 			return;
 
 		floor_switch.set_pressed(true);
-		GD.Print($"SwitchPuzzle: stepped on '{floor_switch.switch_id}', expected '{solution[progress]}'.");
 
 		if (floor_switch.switch_id == solution[progress])
 		{
@@ -78,7 +77,6 @@ public partial class SwitchPuzzle : Node2D
 
 	private void solve()
 	{
-		GD.Print($"SwitchPuzzle: solved, opening '{gate?.Name}'.");
 		solved = true;
 		if (flag_name != "")
 			SaveGame.SetFlag(flag_name);

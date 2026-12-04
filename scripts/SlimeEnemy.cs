@@ -155,7 +155,6 @@ public partial class SlimeEnemy : AnimatableBody2D
 	public void take_damage(int amount)
 	{
 		current_health -= amount;
-		GD.Print($"Slime hit for {amount}; {current_health} HP left.");
 		if (current_health <= 0)
 			die();
 	}
@@ -165,7 +164,6 @@ public partial class SlimeEnemy : AnimatableBody2D
 		if (is_dead)
 			return;
 
-		GD.Print("Slime defeated.");
 		// Stop it from starting another fight or blocking the way while it is gone.
 		is_dead = true;
 		set_body_collision(false);
