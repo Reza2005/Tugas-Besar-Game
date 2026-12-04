@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://07cqq4bf7kyj" path="res://scripts/EnemyData.cs" id="1_enemy"]
 [ext_resource type="Texture2D" uid="uid://d4eagq8v0ebb" path="res://assets/sprites/slime_green.png" id="2_texture"]
 [ext_resource type="PackedScene" path="res://scenes/battle_backdrop_library.tscn" id="3_backdrop"]
+[ext_resource type="AudioStream" path="res://assets/music/boss_demon_king_castle.ogg" id="4_music"]
 
 [resource]
 script = ExtResource("1_enemy")
@@ -14,3 +15,4 @@ max_damage = 7
 xp_reward = 60
 intro_text = "The King Slime blocks your way!"
 battle_backdrop = ExtResource("3_backdrop")
+battle_music = ExtResource("4_music")

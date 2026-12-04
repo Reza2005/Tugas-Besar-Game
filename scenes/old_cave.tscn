@@ -254,7 +254,7 @@ position = Vector2(176, 190)
 area_name = "Old Cave"
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
-position = Vector2(176, 190)
+position = Vector2(176, 132)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(4, 4)

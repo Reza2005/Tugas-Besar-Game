@@ -258,7 +258,7 @@ public partial class BattleController : Control
 			background.AddChild(enemy_data.battle_backdrop.Instantiate());
 		guards_left = MaxGuardsPerBattle;
 		update_guard_button();
-		AudioManager.Instance?.PlayBattleMusic();
+		AudioManager.Instance?.PlayBattleMusic(enemy_data.battle_music);
 		play_intro();
 	}
 

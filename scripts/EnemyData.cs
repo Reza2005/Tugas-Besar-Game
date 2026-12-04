@@ -14,6 +14,8 @@ public partial class EnemyData : Resource
 	[Export] public string intro_text { get; set; } = "";
 	// A scene drawn over the normal (grass) battle background, e.g. the library for the King Slime.
 	[Export] public PackedScene battle_backdrop { get; set; }
+	// Its own battle song (e.g. a boss). Empty = the normal battle song.
+	[Export] public AudioStream battle_music { get; set; }
 
 	public int get_damage() => GD.RandRange(min_damage, max_damage);
 }

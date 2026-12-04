@@ -7,7 +7,19 @@ public partial class AudioManager : Node
 {
 	public static AudioManager Instance { get; private set; }
 
-	private const string MusicPath = "res://assets/music/time_for_adventure.mp3";
+	// World music: each map plays its area's song (the same song keeps playing between maps
+	// that share it). Maps not listed here play the village song.
+	private const string MusicPath = "res://assets/music/areas/peaceful_village.ogg";
+	private const string CaveMusicPath = "res://assets/music/areas/hidden_cavern.ogg";
+	private const string LibraryMusicPath = "res://assets/music/areas/ancient_library.ogg";
+	private static readonly Dictionary<string, string> area_music = new()
+	{
+		["res://scenes/cave_1.tscn"] = CaveMusicPath,
+		["res://scenes/cave_2.tscn"] = CaveMusicPath,
+		["res://scenes/old_cave.tscn"] = CaveMusicPath,
+		["res://scenes/secret_library.tscn"] = LibraryMusicPath,
+	};
+	private readonly Dictionary<string, AudioStream> music_streams = new();
 	private const string SoundFolder = "res://assets/sounds/";
 
 	private readonly Dictionary<string, AudioStream> sounds = new();
@@ -91,12 +103,9 @@ public partial class AudioManager : Node
 
 	private void start_music()
 	{
-		var stream = GD.Load<AudioStream>(MusicPath);
+		var stream = load_looping(MusicPath);
 		if (stream == null)
 			return;
-
-		if (stream is AudioStreamMP3 mp3)
-			mp3.Loop = true;
 
 		music_player = new AudioStreamPlayer { Name = "Music", Stream = stream, Bus = "Music" };
 		AddChild(music_player);
@@ -111,8 +120,50 @@ public partial class AudioManager : Node
 			return;
 
 		last_scene_path = scene.SceneFilePath;
-		set_menu_music(last_scene_path == TitleScenePath || last_scene_path == FileSelectScenePath
-			|| last_scene_path == CreditsScenePath);
+		var menu = last_scene_path == TitleScenePath || last_scene_path == FileSelectScenePath
+			|| last_scene_path == CreditsScenePath;
+		if (!menu)
+			set_area_music(last_scene_path);
+		set_menu_music(menu);
+	}
+
+	// Loads a song once and makes it loop.
+	private AudioStream load_looping(string path)
+	{
+		if (music_streams.TryGetValue(path, out var cached))
+			return cached;
+
+		var stream = ResourceLoader.Exists(path) ? GD.Load<AudioStream>(path) : null;
+		if (stream is AudioStreamMP3 mp3)
+			mp3.Loop = true;
+		else if (stream is AudioStreamOggVorbis ogg)
+			ogg.Loop = true;
+
+		music_streams[path] = stream;
+		return stream;
+	}
+
+	// Switches the world music to the song of the map that just opened.
+	private void set_area_music(string scene_path)
+	{
+		if (music_player == null)
+			return;
+
+		var path = area_music.TryGetValue(scene_path, out var area_path) ? area_path : MusicPath;
+		var stream = load_looping(path);
+		if (stream == null || stream == music_player.Stream)
+			return;
+
+		music_player.Stream = stream; // this stops the old song
+		music_player.StreamPaused = false;
+		if (in_menu_music || in_battle_music)
+			return; // set_menu_music / PlayWorldMusic start it
+
+		music_tween?.Kill();
+		music_player.VolumeDb = FadedDb;
+		music_player.Play();
+		music_tween = CreateTween();
+		music_tween.TweenProperty(music_player, "volume_db", 0f, FadeSeconds);
 	}
 
 	private void load_menu_music()
@@ -180,17 +231,32 @@ public partial class AudioManager : Node
 	// Switches to a battle song. Each fight gets the next song from a shuffled list,
 	// so you hear every song once before any repeats. With no battle songs in the
 	// folder the world music just keeps playing.
-	public void PlayBattleMusic()
+	// A boss can bring its own song (EnemyData.battle_music) instead.
+	public void PlayBattleMusic(AudioStream own_song = null)
 	{
-		if (battle_tracks.Count == 0 || music_player == null || in_battle_music)
+		if (own_song == null && battle_tracks.Count == 0 || music_player == null || in_battle_music)
 			return;
 
 		in_battle_music = true;
-		var index = next_battle_track();
-		CurrentMusic = "battle: " + battle_track_names[index];
+		AudioStream song;
+		if (own_song != null)
+		{
+			if (own_song is AudioStreamOggVorbis ogg)
+				ogg.Loop = true;
+			else if (own_song is AudioStreamMP3 mp3)
+				mp3.Loop = true;
+			song = own_song;
+			CurrentMusic = "battle: " + own_song.ResourcePath.GetFile();
+		}
+		else
+		{
+			var index = next_battle_track();
+			song = battle_tracks[index];
+			CurrentMusic = "battle: " + battle_track_names[index];
+		}
 
 		music_tween?.Kill();
-		battle_player.Stream = battle_tracks[index];
+		battle_player.Stream = song;
 		battle_player.VolumeDb = FadedDb;
 		battle_player.Play();
 
