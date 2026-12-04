@@ -67,7 +67,7 @@ public partial class OptionsMenu : Control
 		panel.AddChild(margin);
 
 		var column = new VBoxContainer();
-		column.AddThemeConstantOverride("separation", 20);
+		column.AddThemeConstantOverride("separation", 14);
 		margin.AddChild(column);
 
 		var title = new Label
@@ -89,6 +89,8 @@ public partial class OptionsMenu : Control
 		};
 		fullscreen_toggle.Toggled += on_fullscreen_toggled;
 		column.AddChild(fullscreen_toggle);
+
+		add_controls_list(column);
 
 		var buttons = new HBoxContainer();
 		buttons.AddThemeConstantOverride("separation", 16);
@@ -159,6 +161,45 @@ public partial class OptionsMenu : Control
 			slider.SetValueNoSignal(get_value());
 			value_label.Text = percent_text(get_value());
 		});
+	}
+
+	// Key list, so players can check the controls any time from Settings.
+	private void add_controls_list(Container parent)
+	{
+		// A bit smaller than the setting rows so the panel still fits the screen.
+		int small_font = Mathf.RoundToInt(row_font_size * 0.8f);
+		void use_small_font(Label label)
+		{
+			if (small_font > 0)
+				label.AddThemeFontSizeOverride("font_size", small_font);
+		}
+
+		var heading = new Label { Text = "Controls" };
+		use_small_font(heading);
+		parent.AddChild(heading);
+
+		var grid = new GridContainer { Columns = 4 };
+		grid.AddThemeConstantOverride("h_separation", 24);
+		grid.AddThemeConstantOverride("v_separation", 2);
+		parent.AddChild(grid);
+
+		string[][] keys =
+		{
+			new[] { "WASD / Arrows", "Walk" },
+			new[] { "Shift (hold)", "Run" },
+			new[] { "E", "Interact" },
+			new[] { "Esc", "Pause / Back" }
+		};
+		foreach (var pair in keys)
+		{
+			var key = new Label { Text = pair[0], Modulate = new Color(1f, 0.85f, 0.45f) };
+			use_small_font(key);
+			grid.AddChild(key);
+
+			var action = new Label { Text = pair[1] };
+			use_small_font(action);
+			grid.AddChild(action);
+		}
 	}
 
 	private void apply_row_font(Label label)

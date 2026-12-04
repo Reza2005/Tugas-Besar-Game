@@ -10,3 +10,4 @@ texture = ExtResource("2_2rf4w")
 health = 24
 min_damage = 4
 max_damage = 7
+xp_reward = 15

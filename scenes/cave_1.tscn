@@ -218,11 +218,11 @@ The last saw the sun rise over the world made new.\"
 \"So it was, and so it will be.\""
 
 [node name="RewardChest" parent="." unique_id=1302958841 instance=ExtResource("9_chest")]
-position = Vector2(324, 72)
+position = Vector2(329, 72)
 flag_name = "cave_1_chest"
 
 [node name="LadderUp" parent="." unique_id=1302958817 instance=ExtResource("4_door")]
-position = Vector2(304, 64)
+position = Vector2(299, 64)
 target_map = "res://scenes/house1_interior.tscn"
 target_spawn = "FromCellar"
 prompt_text = "E: climb up"
