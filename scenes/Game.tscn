@@ -1081,14 +1081,14 @@ target_spawn = "FromForest"
 prompt_text = "E: enter"
 
 [node name="OldMan" parent="." instance=ExtResource("20_oldman")]
-position = Vector2(12, -28)
+position = Vector2(-376, -76)
 text = "Ah, a knight! Haven't seen one of those since the sun came back.
 
 The slimes have been restless lately. Beat a few of them. You'll get stronger.
 
-If you're hurt, rest by the campfire just south of here. It keeps your story safe.
+If you're hurt, rest by the campfire near the bridge. It keeps your story safe.
 
-And the cave at the top of the woods... there's an old door in there that no one can open.
+You came out of the cave at the top of the woods? Then you've seen the old door. No one can open it.
 
 They say the key sleeps under the earth, with a king who has forgotten his name."
 

@@ -16,8 +16,9 @@ public static class SaveGame
 	public const int SlotCount = 3;
 	private const int SaveVersion = 2;
 
-	// The map a new game starts on.
-	public const string FirstMapPath = "res://scenes/Game.tscn";
+	// The map a new game starts on: the knight wakes up in the Old Cave
+	// (where the Player node stands in that scene).
+	public const string FirstMapPath = "res://scenes/old_cave.tscn";
 
 	public class Data
 	{
