@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://plgxvibwsxw1" path="res://scenes/quit_button.tscn" id="4_f0wge"]
 [ext_resource type="Script" uid="uid://3qelm7ye7vc3" path="res://scripts/OptionButtonHandler.cs" id="5_25d2p"]
 [ext_resource type="Script" uid="uid://dnx6xbufoam8b" path="res://scripts/QuitButton.cs" id="5_88hrj"]
+[ext_resource type="Script" path="res://scripts/CreditsButton.cs" id="6_credits"]
 
 [node name="Control" type="Control" unique_id=1452029217]
 layout_mode = 3
@@ -64,6 +65,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 script = ExtResource("5_25d2p")
 
+[node name="CreditsButton" type="Button" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Credits"
+script = ExtResource("6_credits")
+
 [node name="QuitButton" parent="PanelContainer/VBoxContainer" unique_id=512330429 instance=ExtResource("4_f0wge")]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
@@ -72,4 +80,5 @@ script = ExtResource("5_88hrj")
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/OptionButton" to="PanelContainer/VBoxContainer/OptionButton" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/CreditsButton" to="PanelContainer/VBoxContainer/CreditsButton" method="_on_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="PanelContainer/VBoxContainer/QuitButton" method="_on_pressed"]
