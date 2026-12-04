@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/floor_switch.tscn" id="7_switch"]
 [ext_resource type="PackedScene" path="res://scenes/sign.tscn" id="8_sign"]
 [ext_resource type="PackedScene" path="res://scenes/chest.tscn" id="9_chest"]
+[ext_resource type="Texture2D" uid="uid://b22psgsmgaoiy" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="10_caveres"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(352, 16)
@@ -33,6 +34,12 @@ size = Vector2(16, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hole"]
 size = Vector2(16, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
+size = Vector2(22, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(12, 6)
 
 [node name="Cave1" type="Node2D" unique_id=1302958801]
 
@@ -65,6 +72,62 @@ shape = SubResource("RectangleShape2D_wall_v")
 [node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1302958808]
 position = Vector2(344, 112)
 shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Decor" type="StaticBody2D" parent="."]
+
+[node name="BigRock" type="Sprite2D" parent="Decor"]
+position = Vector2(32, 188)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(32, 48, 32, 32)
+
+[node name="BigRockShape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(32, 194)
+shape = SubResource("RectangleShape2D_big_rock")
+
+[node name="Rocks" type="Sprite2D" parent="Decor"]
+position = Vector2(258, 112)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(64, 64, 16, 16)
+
+[node name="RocksShape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(258, 115)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="OreRock" type="Sprite2D" parent="Decor"]
+position = Vector2(250, 198)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(80, 48, 16, 16)
+
+[node name="OreRockShape" type="CollisionShape2D" parent="Decor"]
+position = Vector2(250, 201)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Pebble" type="Sprite2D" parent="."]
+position = Vector2(150, 28)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(64, 48, 16, 16)
+
+[node name="BigMushroom" type="Sprite2D" parent="."]
+position = Vector2(26, 34)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(16, 16, 16, 32)
+
+[node name="OrangeMushroom" type="Sprite2D" parent="."]
+position = Vector2(24, 136)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 32)
+
+[node name="Pebble2" type="Sprite2D" parent="."]
+position = Vector2(176, 198)
+texture = ExtResource("10_caveres")
+region_enabled = true
+region_rect = Rect2(64, 64, 16, 16)
 
 [node name="LightFromHole" type="ColorRect" parent="." unique_id=1302958809]
 offset_left = 62.0
