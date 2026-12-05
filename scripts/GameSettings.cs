@@ -25,6 +25,32 @@ public partial class GameSettings : Node
 		ensure_bus("SFX");
 		Load();
 		Apply();
+
+		GetTree().Root.SizeChanged += update_content_scale;
+		update_content_scale();
+	}
+
+	// The project stretches everything (UI and map) to fill the window from a 1152x648 base,
+	// so a fullscreen or maximized window looked zoomed in. Big windows are shown at 80% of
+	// that stretch, so more of the map fits, but never smaller than the old 1152x648 window.
+	private const float BigWindowScale = 0.8f;
+	private static readonly Vector2 BaseSize = new(1152, 648);
+
+	private void update_content_scale()
+	{
+		var root = GetTree().Root;
+		var window = (Vector2)root.Size;
+		var stretch = Mathf.Min(window.X / BaseSize.X, window.Y / BaseSize.Y);
+		if (stretch <= 0f)
+			return;
+
+		// How big the old 1152x648 window drew things (2 on a Retina screen, 1 on most others).
+		var old_window = DisplayServer.ScreenGetScale();
+		var factor = Mathf.Clamp(old_window / stretch, BigWindowScale, 1f);
+
+		// Changing the factor fires SizeChanged again, so only set it when it really changes.
+		if (!Mathf.IsEqualApprox(root.ContentScaleFactor, factor))
+			root.ContentScaleFactor = factor;
 	}
 
 	public void Apply()
@@ -33,9 +59,35 @@ public partial class GameSettings : Node
 		set_bus_volume("Music", MusicVolume);
 		set_bus_volume("SFX", SfxVolume);
 
-		var mode = Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed;
-		if (DisplayServer.WindowGetMode() != mode)
-			DisplayServer.WindowSetMode(mode);
+		// Not fullscreen: the window opens maximized, because the default 1152x648 window looked
+		// too small on big screens. Later calls (e.g. a volume change) leave a window the player
+		// resized alone; only leaving fullscreen maximizes it again.
+		if (Fullscreen)
+		{
+			if (!IsWindowFullscreen)
+				DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+		}
+		else if (!window_set_up)
+		{
+			// At startup the window may not be on screen yet, so it is maximized one frame later.
+			maximize_after_first_frame();
+		}
+		else if (IsWindowFullscreen)
+		{
+			DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
+		}
+		window_set_up = true;
+	}
+
+	private bool window_set_up;
+
+	// When the game runs inside the editor's Game tab, the window can't change mode,
+	// so this only shows in a game run in its own window (or the exported game).
+	private async void maximize_after_first_frame()
+	{
+		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+		if (!Fullscreen)
+			DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
 	}
 
 	public void ResetToDefaults()

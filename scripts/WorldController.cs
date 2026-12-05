@@ -9,11 +9,11 @@ public partial class WorldController : Node2D
 
 	private CanvasLayer ui_layer;
 	private SignalBus signal_bus;
-	private Label hp_label;
 	private PlayerCombat player_combat;
 
 	// The camera stops at the edges of the painted map (all TileMapLayers in this map).
 	private Camera2D camera;
+	private const float MapZoomOut = 0.8f;
 	private Rect2 map_bounds;
 	private bool has_map_bounds;
 
@@ -22,14 +22,36 @@ public partial class WorldController : Node2D
 		SaveGame.CurrentArea = area_name != "" ? area_name : Owner?.Name.ToString() ?? "";
 		ui_layer = GetNode<CanvasLayer>("UILayer");
 		AddChild(new PauseMenu { Name = "PauseMenu" });
-		hp_label = GetNodeOrNull<Label>("UILayer/HpLabel");
 		player_combat = GetNodeOrNull<PlayerCombat>("../Player/CombatController");
+
+		// The portrait with HP and XP bars replaces the old one-line "Lv  HP  XP" text,
+		// which some players didn't notice.
+		var old_label = GetNodeOrNull<Label>("UILayer/HpLabel");
+		if (old_label != null)
+			old_label.Visible = false;
+		ui_layer.AddChild(new PlayerHud { player = player_combat });
 		signal_bus = GetNode<SignalBus>("/root/_07SignalBus");
 		signal_bus.EncounterStarted += start_battle;
 
 		// Wait until the whole map is ready before measuring it.
 		camera = GetNodeOrNull<Camera2D>("../Player/Camera2D");
+		// Every map's camera is set to zoom 4 in its scene; the map is shown a bit further
+		// out than that, so more of it fits on screen. Battles and the UI are not affected.
+		if (camera != null)
+			camera.Zoom *= MapZoomOut;
 		Callable.From(setup_camera_limits).CallDeferred();
+
+		// The objective text and arrow, and the marker over the knight's head when it is
+		// behind a tree. Deferred, because the player may not be ready yet.
+		var player_body = GetNodeOrNull<Node2D>("../Player");
+		if (player_body != null)
+		{
+			Callable.From(() =>
+			{
+				player_body.AddChild(new PlayerMarker { Name = "PlayerMarker" });
+				player_body.AddChild(new ObjectiveGuide { Name = "ObjectiveGuide", ui_layer = ui_layer });
+			}).CallDeferred();
+		}
 	}
 
 	// The signal bus is an autoload and outlives this scene. Without this, a reloaded
@@ -132,14 +154,6 @@ public partial class WorldController : Node2D
 		camera.LimitRight = Mathf.FloorToInt(right);
 		camera.LimitTop = Mathf.CeilToInt(top);
 		camera.LimitBottom = Mathf.FloorToInt(bottom);
-	}
-
-	public override void _Process(double delta)
-	{
-		if (hp_label == null || player_combat == null)
-			return;
-
-		hp_label.Text = $"Lv {player_combat.level}   HP {player_combat.currentHP}/{player_combat.max_HP}   XP {player_combat.xp}/{player_combat.xp_to_next}";
 	}
 
 	private void start_battle(EnemyData enemy_data, PlayerCombat player)

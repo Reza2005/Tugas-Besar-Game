@@ -6,6 +6,9 @@ using Godot;
 [Tool]
 public partial class OldManNpc : Sign
 {
+	// Talking to him is the first objective.
+	protected override void on_read() => SaveGame.SetFlag(Objectives.TalkedToOldManFlag);
+
 	public override void _Draw()
 	{
 		var robe = new Color(0.42f, 0.29f, 0.2f);

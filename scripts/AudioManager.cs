@@ -160,6 +160,7 @@ public partial class AudioManager : Node
 			return; // set_menu_music / PlayWorldMusic start it
 
 		music_tween?.Kill();
+		stop_leftover_battle_song();
 		music_player.VolumeDb = FadedDb;
 		music_player.Play();
 		music_tween = CreateTween();
@@ -192,6 +193,7 @@ public partial class AudioManager : Node
 		music_started = true;
 		in_menu_music = on;
 		music_tween?.Kill();
+		stop_leftover_battle_song();
 
 		if (on)
 		{
@@ -264,6 +266,15 @@ public partial class AudioManager : Node
 		music_tween.TweenProperty(battle_player, "volume_db", 0f, FadeSeconds);
 		music_tween.TweenProperty(music_player, "volume_db", FadedDb, FadeSeconds);
 		music_tween.Chain().TweenCallback(Callable.From(() => music_player.StreamPaused = true));
+	}
+
+	// PlayWorldMusic stops the battle song at the end of its fade. Losing a fight changes the
+	// scene right away, and the new scene's music kills that fade, so without this the battle
+	// song kept playing under the next song (heard after Game Over -> Play Again).
+	private void stop_leftover_battle_song()
+	{
+		if (!in_battle_music && battle_player != null && battle_player.Playing)
+			battle_player.Stop();
 	}
 
 	// Goes back to the world music, from where it was paused.

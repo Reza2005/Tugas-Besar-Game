@@ -45,7 +45,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnhtf"]
-size = Vector2(12, 9)
+size = Vector2(16, 15)
 
 [node name="Slime" type="AnimatableBody2D" unique_id=819263677]
 script = ExtResource("1_p2gj0")

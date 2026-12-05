@@ -59,7 +59,11 @@ public partial class Sign : Area2D
 
 		GetViewport().SetInputAsHandled();
 		box.ShowText(text);
+		on_read();
 	}
+
+	// Called when the player starts reading. A sign does nothing more; an NPC can override it.
+	protected virtual void on_read() { }
 
 	public override void _Draw()
 	{

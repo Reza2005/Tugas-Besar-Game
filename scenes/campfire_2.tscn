@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bflxa6vcm318k" path="res://scripts/Campfire.cs" id="1_54scn"]
+[ext_resource type="Texture2D" uid="uid://b22psgsmgaoiy" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="1_cave"]
+[ext_resource type="Shape2D" uid="uid://bmljbs1o7k84o" path="res://resources/campfire_heal_area.tres" id="3_yfrnb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = ExtResource("1_cave")
+region = Rect2(112, 125, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2"]
+atlas = ExtResource("1_cave")
+region = Rect2(128, 125, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3"]
+atlas = ExtResource("1_cave")
+region = Rect2(144, 125, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4"]
+atlas = ExtResource("1_cave")
+region = Rect2(160, 125, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cave"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4")
+}],
+"loop": 1,
+"name": &"campfire",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 10)
+
+[node name="Campfire2" type="StaticBody2D"]
+script = ExtResource("1_54scn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cave")
+animation = &"campfire"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HealArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealArea"]
+shape = ExtResource("3_yfrnb")
+
+[node name="HealLabel" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = -35.0
+offset_top = -34.0
+offset_right = 245.0
+offset_bottom = 6.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "E: rest & save"
+horizontal_alignment = 1
