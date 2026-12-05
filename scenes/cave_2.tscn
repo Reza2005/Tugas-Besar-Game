@@ -1,11 +1,13 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://chsgnqp0e56ad"]
 
-[ext_resource type="TileSet" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
+[ext_resource type="TileSet" uid="uid://vg51xfv3jge" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
 [ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
 [ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
-[ext_resource type="Script" path="res://scripts/Ladder.cs" id="5_ladder"]
-[ext_resource type="Script" path="res://scripts/SwitchPuzzle.cs" id="6_puzzle"]
+[ext_resource type="PackedScene" uid="uid://4nkits8dpafu" path="res://scenes/campfire.tscn" id="4_px2hk"]
+[ext_resource type="Script" uid="uid://b48v4apxwjih8" path="res://scripts/Ladder.cs" id="5_ladder"]
+[ext_resource type="Script" uid="uid://bflxa6vcm318k" path="res://scripts/Campfire.cs" id="5_tkctf"]
+[ext_resource type="Script" uid="uid://delqfwcgwde16" path="res://scripts/SwitchPuzzle.cs" id="6_puzzle"]
 [ext_resource type="PackedScene" path="res://scenes/floor_switch.tscn" id="7_switch"]
 [ext_resource type="PackedScene" path="res://scenes/sign.tscn" id="8_sign"]
 [ext_resource type="Texture2D" uid="uid://b22psgsmgaoiy" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="10_caveres"]
@@ -19,6 +21,12 @@ size = Vector2(16, 224)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder"]
 size = Vector2(16, 44)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
+size = Vector2(22, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(12, 6)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_left"]
 size = Vector2(8, 80)
 
@@ -28,21 +36,15 @@ size = Vector2(8, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_right"]
 size = Vector2(24, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
-size = Vector2(22, 12)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
-size = Vector2(12, 6)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chamber_back"]
 size = Vector2(48, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_secret"]
 size = Vector2(16, 8)
 
-[node name="Cave2" type="Node2D"]
+[node name="Cave2" type="Node2D" unique_id=1649579438]
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=639482545]
 offset_left = -400.0
 offset_top = -300.0
 offset_right = 800.0
@@ -50,115 +52,118 @@ offset_bottom = 600.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Floor" type="TileMapLayer" parent="."]
+[node name="Floor" type="TileMapLayer" parent="." unique_id=127290467]
 modulate = Color(0.68, 0.64, 0.78, 1)
 tile_map_data = PackedByteArray("AAABAAEAAAAFAAEAAAACAAEAAAAFAAEAAAADAAEAAAAFAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAFAAEAAAAHAAEAAAAFAAEAAAAIAAEAAAAFAAEAAAAJAAEAAAAFAAEAAAAKAAEAAAAFAAEAAAALAAEAAAAFAAEAAAAMAAEAAAAFAAEAAAANAAEAAAAFAAEAAAAOAAEAAAAFAAEAAAAPAAEAAAAFAAEAAAAQAAEAAAAFAAEAAAARAAEAAAAFAAEAAAASAAEAAAAFAAEAAAATAAEAAAAFAAEAAAAUAAEAAAAFAAEAAAABAAIAAAAFAAEAAAACAAIAAAAFAAEAAAADAAIAAAAFAAEAAAAEAAIAAAAFAAEAAAAFAAIAAAAFAAEAAAAGAAIAAAAFAAEAAAAHAAIAAAAFAAEAAAAIAAIAAAAFAAEAAAAJAAIAAAAFAAEAAAAKAAIAAAAFAAEAAAALAAIAAAAFAAEAAAAMAAIAAAAFAAEAAAANAAIAAAAFAAEAAAAOAAIAAAAFAAEAAAAPAAIAAAAFAAEAAAAQAAIAAAAFAAEAAAARAAIAAAAFAAEAAAASAAIAAAAFAAEAAAATAAIAAAAFAAEAAAAUAAIAAAAFAAEAAAABAAMAAAAFAAEAAAACAAMAAAAFAAEAAAADAAMAAAAFAAEAAAAEAAMAAAAFAAEAAAAFAAMAAAAFAAEAAAAGAAMAAAAFAAEAAAAHAAMAAAAFAAEAAAAIAAMAAAAFAAEAAAAJAAMAAAAFAAEAAAAKAAMAAAAFAAEAAAALAAMAAAAFAAEAAAAMAAMAAAAFAAEAAAANAAMAAAAFAAEAAAAOAAMAAAAFAAEAAAAPAAMAAAAFAAEAAAAQAAMAAAAFAAEAAAARAAMAAAAFAAEAAAASAAMAAAAFAAEAAAATAAMAAAAFAAEAAAAUAAMAAAAFAAEAAAABAAQAAAAFAAEAAAACAAQAAAAFAAEAAAADAAQAAAAFAAEAAAAEAAQAAAAFAAEAAAAFAAQAAAAFAAEAAAAGAAQAAAAFAAEAAAAHAAQAAAAFAAEAAAAIAAQAAAAFAAEAAAAJAAQAAAAFAAEAAAAKAAQAAAAFAAEAAAALAAQAAAAFAAEAAAAMAAQAAAAFAAEAAAANAAQAAAAFAAEAAAAOAAQAAAAFAAEAAAAPAAQAAAAFAAEAAAAQAAQAAAAFAAEAAAARAAQAAAAFAAEAAAASAAQAAAAFAAEAAAATAAQAAAAFAAEAAAAUAAQAAAAFAAEAAAABAAUAAAAFAAEAAAACAAUAAAAFAAEAAAADAAUAAAAFAAEAAAAEAAUAAAAFAAEAAAAFAAUAAAAFAAEAAAAGAAUAAAAFAAEAAAAHAAUAAAAFAAEAAAAIAAUAAAAFAAEAAAAJAAUAAAAFAAEAAAAKAAUAAAAFAAEAAAALAAUAAAAFAAEAAAAMAAUAAAAFAAEAAAANAAUAAAAFAAEAAAAOAAUAAAAFAAEAAAAPAAUAAAAFAAEAAAAQAAUAAAAFAAEAAAARAAUAAAAFAAEAAAASAAUAAAAFAAEAAAATAAUAAAAFAAEAAAAUAAUAAAAFAAEAAAABAAYAAAAFAAEAAAACAAYAAAAFAAEAAAADAAYAAAAFAAEAAAAEAAYAAAAFAAEAAAAFAAYAAAAFAAEAAAAGAAYAAAAFAAEAAAAHAAYAAAAFAAEAAAAIAAYAAAAFAAEAAAAJAAYAAAAFAAEAAAAKAAYAAAAFAAEAAAALAAYAAAAFAAEAAAAMAAYAAAAFAAEAAAANAAYAAAAFAAEAAAAOAAYAAAAFAAEAAAAPAAYAAAAFAAEAAAAQAAYAAAAFAAEAAAARAAYAAAAFAAEAAAASAAYAAAAFAAEAAAATAAYAAAAFAAEAAAAUAAYAAAAFAAEAAAABAAcAAAAFAAEAAAACAAcAAAAFAAEAAAADAAcAAAAFAAEAAAAEAAcAAAAFAAEAAAAFAAcAAAAFAAEAAAAGAAcAAAAFAAEAAAAHAAcAAAAFAAEAAAAIAAcAAAAFAAEAAAAJAAcAAAAFAAEAAAAKAAcAAAAFAAEAAAALAAcAAAAFAAEAAAAMAAcAAAAFAAEAAAANAAcAAAAFAAEAAAAOAAcAAAAFAAEAAAAPAAcAAAAFAAEAAAAQAAcAAAAFAAEAAAARAAcAAAAFAAEAAAASAAcAAAAFAAEAAAATAAcAAAAFAAEAAAAUAAcAAAAFAAEAAAABAAgAAAAFAAEAAAACAAgAAAAFAAEAAAADAAgAAAAFAAEAAAAEAAgAAAAFAAEAAAAFAAgAAAAFAAEAAAAGAAgAAAAFAAEAAAAHAAgAAAAFAAEAAAAIAAgAAAAFAAEAAAAJAAgAAAAFAAEAAAAKAAgAAAAFAAEAAAALAAgAAAAFAAEAAAAMAAgAAAAFAAEAAAANAAgAAAAFAAEAAAAOAAgAAAAFAAEAAAAPAAgAAAAFAAEAAAAQAAgAAAAFAAEAAAARAAgAAAAFAAEAAAASAAgAAAAFAAEAAAATAAgAAAAFAAEAAAAUAAgAAAAFAAEAAAABAAkAAAAFAAEAAAACAAkAAAAFAAEAAAADAAkAAAAFAAEAAAAEAAkAAAAFAAEAAAAFAAkAAAAFAAEAAAAGAAkAAAAFAAEAAAAHAAkAAAAFAAEAAAAIAAkAAAAFAAEAAAAJAAkAAAAFAAEAAAAKAAkAAAAFAAEAAAALAAkAAAAFAAEAAAAMAAkAAAAFAAEAAAANAAkAAAAFAAEAAAAOAAkAAAAFAAEAAAAPAAkAAAAFAAEAAAAQAAkAAAAFAAEAAAARAAkAAAAFAAEAAAASAAkAAAAFAAEAAAATAAkAAAAFAAEAAAAUAAkAAAAFAAEAAAABAAoAAAAFAAEAAAACAAoAAAAFAAEAAAADAAoAAAAFAAEAAAAEAAoAAAAFAAEAAAAFAAoAAAAFAAEAAAAGAAoAAAAFAAEAAAAHAAoAAAAFAAEAAAAIAAoAAAAFAAEAAAAJAAoAAAAFAAEAAAAKAAoAAAAFAAEAAAALAAoAAAAFAAEAAAAMAAoAAAAFAAEAAAANAAoAAAAFAAEAAAAOAAoAAAAFAAEAAAAPAAoAAAAFAAEAAAAQAAoAAAAFAAEAAAARAAoAAAAFAAEAAAASAAoAAAAFAAEAAAATAAoAAAAFAAEAAAAUAAoAAAAFAAEAAAABAAsAAAAFAAEAAAACAAsAAAAFAAEAAAADAAsAAAAFAAEAAAAEAAsAAAAFAAEAAAAFAAsAAAAFAAEAAAAGAAsAAAAFAAEAAAAHAAsAAAAFAAEAAAAIAAsAAAAFAAEAAAAJAAsAAAAFAAEAAAAKAAsAAAAFAAEAAAALAAsAAAAFAAEAAAAMAAsAAAAFAAEAAAANAAsAAAAFAAEAAAAOAAsAAAAFAAEAAAAPAAsAAAAFAAEAAAAQAAsAAAAFAAEAAAARAAsAAAAFAAEAAAASAAsAAAAFAAEAAAATAAsAAAAFAAEAAAAUAAsAAAAFAAEAAAABAAwAAAAFAAEAAAACAAwAAAAFAAEAAAADAAwAAAAFAAEAAAAEAAwAAAAFAAEAAAAFAAwAAAAFAAEAAAAGAAwAAAAFAAEAAAAHAAwAAAAFAAEAAAAIAAwAAAAFAAEAAAAJAAwAAAAFAAEAAAAKAAwAAAAFAAEAAAALAAwAAAAFAAEAAAAMAAwAAAAFAAEAAAANAAwAAAAFAAEAAAAOAAwAAAAFAAEAAAAPAAwAAAAFAAEAAAAQAAwAAAAFAAEAAAARAAwAAAAFAAEAAAASAAwAAAAFAAEAAAATAAwAAAAFAAEAAAAUAAwAAAAFAAEAAAA=")
 tile_set = ExtResource("1_tiles")
 
-[node name="Walls" type="StaticBody2D" parent="."]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=89724932]
 
-[node name="Top" type="CollisionShape2D" parent="Walls"]
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=1489299224]
 position = Vector2(176, 8)
 shape = SubResource("RectangleShape2D_wall_h")
 
-[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=769368951]
 position = Vector2(176, 216)
 shape = SubResource("RectangleShape2D_wall_h")
 
-[node name="Left" type="CollisionShape2D" parent="Walls"]
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1569898472]
 position = Vector2(8, 112)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="Right" type="CollisionShape2D" parent="Walls"]
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=2119634316]
 position = Vector2(344, 112)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="Ladder" type="Node2D" parent="."]
+[node name="Ladder" type="Node2D" parent="." unique_id=1756488539]
 position = Vector2(48, -8)
 script = ExtResource("5_ladder")
 length = 68.0
-fade_top = true
 
-[node name="LadderBody" type="StaticBody2D" parent="."]
+[node name="LadderBody" type="StaticBody2D" parent="." unique_id=2106000601]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderBody"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderBody" unique_id=15651617]
 position = Vector2(48, 38)
 shape = SubResource("RectangleShape2D_ladder")
 
-[node name="LadderUp" parent="." instance=ExtResource("4_door")]
+[node name="LadderUp" parent="." unique_id=1212149991 instance=ExtResource("4_door")]
 position = Vector2(48, 64)
 target_map = "res://scenes/cave_1.tscn"
 target_spawn = "FromBelow"
 prompt_text = "E: climb up"
 
-[node name="FromAbove" type="Marker2D" parent="."]
+[node name="Campfire" type="StaticBody2D" parent="." unique_id=723373634 instance=ExtResource("4_px2hk")]
+position = Vector2(96, 88)
+script = ExtResource("5_tkctf")
+
+[node name="FromAbove" type="Marker2D" parent="." unique_id=1592824980]
 position = Vector2(48, 82)
 
-[node name="Decor" type="StaticBody2D" parent="."]
+[node name="Decor" type="StaticBody2D" parent="." unique_id=1075412222]
 
-[node name="BigRock" type="Sprite2D" parent="Decor"]
+[node name="BigRock" type="Sprite2D" parent="Decor" unique_id=1505280837]
 position = Vector2(244, 188)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(32, 48, 32, 32)
 
-[node name="BigRockShape" type="CollisionShape2D" parent="Decor"]
+[node name="BigRockShape" type="CollisionShape2D" parent="Decor" unique_id=622825268]
 position = Vector2(244, 194)
 shape = SubResource("RectangleShape2D_big_rock")
 
-[node name="CrystalRock" type="Sprite2D" parent="Decor"]
+[node name="CrystalRock" type="Sprite2D" parent="Decor" unique_id=1294427179]
 position = Vector2(104, 40)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(96, 64, 16, 16)
 
-[node name="CrystalRockShape" type="CollisionShape2D" parent="Decor"]
+[node name="CrystalRockShape" type="CollisionShape2D" parent="Decor" unique_id=304920818]
 position = Vector2(104, 43)
 shape = SubResource("RectangleShape2D_rock")
 
-[node name="GoldRock" type="Sprite2D" parent="Decor"]
+[node name="GoldRock" type="Sprite2D" parent="Decor" unique_id=1880825281]
 position = Vector2(232, 40)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(96, 48, 16, 16)
 
-[node name="GoldRockShape" type="CollisionShape2D" parent="Decor"]
+[node name="GoldRockShape" type="CollisionShape2D" parent="Decor" unique_id=81134880]
 position = Vector2(232, 43)
 shape = SubResource("RectangleShape2D_rock")
 
-[node name="Pebble" type="Sprite2D" parent="."]
+[node name="Pebble" type="Sprite2D" parent="." unique_id=906960925]
 position = Vector2(120, 200)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(64, 48, 16, 16)
 
-[node name="OrangeMushroom" type="Sprite2D" parent="."]
+[node name="OrangeMushroom" type="Sprite2D" parent="." unique_id=735706252]
 position = Vector2(262, 146)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(32, 16, 16, 32)
 
-[node name="BrownMushroom" type="Sprite2D" parent="."]
+[node name="BrownMushroom" type="Sprite2D" parent="." unique_id=461648185]
 position = Vector2(22, 114)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(16, 16, 16, 32)
 
-[node name="ChamberWalls" type="StaticBody2D" parent="."]
+[node name="ChamberWalls" type="StaticBody2D" parent="." unique_id=214663781]
 
-[node name="Left" type="CollisionShape2D" parent="ChamberWalls"]
+[node name="Left" type="CollisionShape2D" parent="ChamberWalls" unique_id=1563121508]
 position = Vector2(284, 56)
 shape = SubResource("RectangleShape2D_chamber_left")
 
-[node name="BottomLeft" type="CollisionShape2D" parent="ChamberWalls"]
+[node name="BottomLeft" type="CollisionShape2D" parent="ChamberWalls" unique_id=1354884267]
 position = Vector2(292, 92)
 shape = SubResource("RectangleShape2D_chamber_small")
 
-[node name="BottomRight" type="CollisionShape2D" parent="ChamberWalls"]
+[node name="BottomRight" type="CollisionShape2D" parent="ChamberWalls" unique_id=1977171493]
 position = Vector2(324, 92)
 shape = SubResource("RectangleShape2D_chamber_right")
 
-[node name="LeftLook" type="ColorRect" parent="ChamberWalls"]
+[node name="LeftLook" type="ColorRect" parent="ChamberWalls" unique_id=1187899531]
 offset_left = 280.0
 offset_top = 16.0
 offset_right = 288.0
@@ -166,7 +171,7 @@ offset_bottom = 96.0
 mouse_filter = 2
 color = Color(0.17, 0.12, 0.09, 1)
 
-[node name="BottomLeftLook" type="ColorRect" parent="ChamberWalls"]
+[node name="BottomLeftLook" type="ColorRect" parent="ChamberWalls" unique_id=1844592202]
 offset_left = 288.0
 offset_top = 88.0
 offset_right = 296.0
@@ -174,7 +179,7 @@ offset_bottom = 96.0
 mouse_filter = 2
 color = Color(0.17, 0.12, 0.09, 1)
 
-[node name="BottomRightLook" type="ColorRect" parent="ChamberWalls"]
+[node name="BottomRightLook" type="ColorRect" parent="ChamberWalls" unique_id=1760194250]
 offset_left = 312.0
 offset_top = 88.0
 offset_right = 336.0
@@ -182,13 +187,13 @@ offset_bottom = 96.0
 mouse_filter = 2
 color = Color(0.17, 0.12, 0.09, 1)
 
-[node name="ChamberBack" type="StaticBody2D" parent="."]
+[node name="ChamberBack" type="StaticBody2D" parent="." unique_id=495144841]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ChamberBack"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChamberBack" unique_id=1906584289]
 position = Vector2(312, 28)
 shape = SubResource("RectangleShape2D_chamber_back")
 
-[node name="ChamberBackLook" type="ColorRect" parent="."]
+[node name="ChamberBackLook" type="ColorRect" parent="." unique_id=2009076243]
 offset_left = 288.0
 offset_top = 16.0
 offset_right = 336.0
@@ -196,7 +201,7 @@ offset_bottom = 40.0
 mouse_filter = 2
 color = Color(0.17, 0.12, 0.09, 1)
 
-[node name="LibraryDoorway" type="ColorRect" parent="."]
+[node name="LibraryDoorway" type="ColorRect" parent="." unique_id=2106204681]
 offset_left = 304.0
 offset_top = 19.0
 offset_right = 320.0
@@ -204,7 +209,7 @@ offset_bottom = 40.0
 mouse_filter = 2
 color = Color(0.05, 0.04, 0.04, 1)
 
-[node name="LibraryFrame" type="ColorRect" parent="."]
+[node name="LibraryFrame" type="ColorRect" parent="." unique_id=1197532839]
 offset_left = 302.0
 offset_top = 16.0
 offset_right = 322.0
@@ -212,28 +217,27 @@ offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.36, 0.24, 0.15, 1)
 
-[node name="LibraryEntrance" parent="." instance=ExtResource("4_door")]
+[node name="LibraryEntrance" parent="." unique_id=274125289 instance=ExtResource("4_door")]
 position = Vector2(312, 46)
 target_map = "res://scenes/secret_library.tscn"
 target_spawn = "FromCave"
-prompt_text = "E: enter"
 
-[node name="Prompt" parent="LibraryEntrance" index="1"]
+[node name="Prompt" parent="LibraryEntrance" index="1" unique_id=1489023553]
 offset_top = 8.0
 offset_bottom = 48.0
 
-[node name="FromLibrary" type="Marker2D" parent="."]
+[node name="FromLibrary" type="Marker2D" parent="." unique_id=1548137238]
 position = Vector2(312, 64)
 
-[node name="SecretWall" type="Node2D" parent="."]
+[node name="SecretWall" type="Node2D" parent="." unique_id=598684631]
 
-[node name="Body" type="StaticBody2D" parent="SecretWall"]
+[node name="Body" type="StaticBody2D" parent="SecretWall" unique_id=1146790215]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SecretWall/Body"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SecretWall/Body" unique_id=1439345611]
 position = Vector2(304, 92)
 shape = SubResource("RectangleShape2D_secret")
 
-[node name="Darkness" type="ColorRect" parent="SecretWall"]
+[node name="Darkness" type="ColorRect" parent="SecretWall" unique_id=1112337481]
 offset_left = 288.0
 offset_top = 16.0
 offset_right = 336.0
@@ -241,7 +245,7 @@ offset_bottom = 88.0
 mouse_filter = 2
 color = Color(0.06, 0.05, 0.05, 1)
 
-[node name="Rock" type="ColorRect" parent="SecretWall"]
+[node name="Rock" type="ColorRect" parent="SecretWall" unique_id=564881376]
 offset_left = 296.0
 offset_top = 88.0
 offset_right = 312.0
@@ -249,33 +253,32 @@ offset_bottom = 96.0
 mouse_filter = 2
 color = Color(0.17, 0.12, 0.09, 1)
 
-[node name="SwitchPuzzle" type="Node2D" parent="."]
+[node name="SwitchPuzzle" type="Node2D" parent="." unique_id=1009943738]
 script = ExtResource("6_puzzle")
 solution = PackedStringArray("yellow", "green", "blue", "red")
 gate_path = NodePath("../SecretWall")
 flag_name = "cave_2_switches"
 
-[node name="Red" parent="SwitchPuzzle" instance=ExtResource("7_switch")]
+[node name="Red" parent="SwitchPuzzle" unique_id=855172569 instance=ExtResource("7_switch")]
 position = Vector2(168, 80)
 switch_id = "red"
-gem_color = Color(0.9, 0.25, 0.2, 1)
 
-[node name="Green" parent="SwitchPuzzle" instance=ExtResource("7_switch")]
+[node name="Green" parent="SwitchPuzzle" unique_id=11844176 instance=ExtResource("7_switch")]
 position = Vector2(216, 128)
 switch_id = "green"
 gem_color = Color(0.3, 0.8, 0.3, 1)
 
-[node name="Yellow" parent="SwitchPuzzle" instance=ExtResource("7_switch")]
+[node name="Yellow" parent="SwitchPuzzle" unique_id=322303623 instance=ExtResource("7_switch")]
 position = Vector2(168, 176)
 switch_id = "yellow"
 gem_color = Color(0.95, 0.85, 0.25, 1)
 
-[node name="Blue" parent="SwitchPuzzle" instance=ExtResource("7_switch")]
+[node name="Blue" parent="SwitchPuzzle" unique_id=193613418 instance=ExtResource("7_switch")]
 position = Vector2(120, 128)
 switch_id = "blue"
 gem_color = Color(0.25, 0.45, 0.95, 1)
 
-[node name="StoneTablet" parent="." instance=ExtResource("8_sign")]
+[node name="StoneTablet" parent="." unique_id=1473043243 instance=ExtResource("8_sign")]
 position = Vector2(48, 168)
 text = "Older words are carved here, under the first ones:
 
@@ -285,13 +288,13 @@ text = "Older words are carved here, under the first ones:
 
 \"Where it ends, it begins.\""
 
-[node name="World" parent="." instance=ExtResource("2_world")]
+[node name="World" parent="." unique_id=1195104260 instance=ExtResource("2_world")]
 area_name = "Deep Cave"
 
-[node name="Player" parent="." instance=ExtResource("3_player")]
+[node name="Player" parent="." unique_id=118488580 instance=ExtResource("3_player")]
 position = Vector2(48, 82)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=973561539]
 zoom = Vector2(4, 4)
 
 [editable path="LibraryEntrance"]

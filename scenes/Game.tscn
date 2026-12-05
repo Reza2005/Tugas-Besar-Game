@@ -1078,9 +1078,8 @@ target_spawn = "FromAbove"
 position = Vector2(-195, -188)
 target_map = "res://scenes/old_cave.tscn"
 target_spawn = "FromForest"
-prompt_text = "E: enter"
 
-[node name="OldMan" parent="." instance=ExtResource("20_oldman")]
+[node name="OldMan" parent="." unique_id=501527346 instance=ExtResource("20_oldman")]
 position = Vector2(-376, -76)
 text = "Ah, a knight! Haven't seen one of those since the sun came back.
 
@@ -1092,5 +1091,5 @@ You came out of the cave at the top of the woods? Then you've seen the old door.
 
 They say the key sleeps under the earth, with a king who has forgotten his name."
 
-[node name="FromOldCave" type="Marker2D" parent="."]
+[node name="FromOldCave" type="Marker2D" parent="." unique_id=866587348]
 position = Vector2(-195, -172)

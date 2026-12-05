@@ -40,6 +40,8 @@ public partial class SlimeEnemy : AnimatableBody2D
 	private int current_health;
 	private Node2D last_body;
 	private bool is_dead;
+	// False while beaten and waiting to come back (used by the objective arrow).
+	public bool IsAlive => !is_dead;
 	private Area2D detection_area;
 	private Timer respawn_timer;
 	private string memory_key;

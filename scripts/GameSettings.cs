@@ -33,9 +33,35 @@ public partial class GameSettings : Node
 		set_bus_volume("Music", MusicVolume);
 		set_bus_volume("SFX", SfxVolume);
 
-		var mode = Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed;
-		if (DisplayServer.WindowGetMode() != mode)
-			DisplayServer.WindowSetMode(mode);
+		// Not fullscreen: the window opens maximized, because the default 1152x648 window looked
+		// too small on big screens. Later calls (e.g. a volume change) leave a window the player
+		// resized alone; only leaving fullscreen maximizes it again.
+		if (Fullscreen)
+		{
+			if (!IsWindowFullscreen)
+				DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+		}
+		else if (!window_set_up)
+		{
+			// At startup the window may not be on screen yet, so it is maximized one frame later.
+			maximize_after_first_frame();
+		}
+		else if (IsWindowFullscreen)
+		{
+			DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
+		}
+		window_set_up = true;
+	}
+
+	private bool window_set_up;
+
+	// When the game runs inside the editor's Game tab, the window can't change mode,
+	// so this only shows in a game run in its own window (or the exported game).
+	private async void maximize_after_first_frame()
+	{
+		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+		if (!Fullscreen)
+			DisplayServer.WindowSetMode(DisplayServer.WindowMode.Maximized);
 	}
 
 	public void ResetToDefaults()

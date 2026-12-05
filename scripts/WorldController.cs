@@ -30,6 +30,18 @@ public partial class WorldController : Node2D
 		// Wait until the whole map is ready before measuring it.
 		camera = GetNodeOrNull<Camera2D>("../Player/Camera2D");
 		Callable.From(setup_camera_limits).CallDeferred();
+
+		// The objective text and arrow, and the marker over the knight's head when it is
+		// behind a tree. Deferred, because the player may not be ready yet.
+		var player_body = GetNodeOrNull<Node2D>("../Player");
+		if (player_body != null)
+		{
+			Callable.From(() =>
+			{
+				player_body.AddChild(new PlayerMarker { Name = "PlayerMarker" });
+				player_body.AddChild(new ObjectiveGuide { Name = "ObjectiveGuide", ui_layer = ui_layer });
+			}).CallDeferred();
+		}
 	}
 
 	// The signal bus is an autoload and outlives this scene. Without this, a reloaded
