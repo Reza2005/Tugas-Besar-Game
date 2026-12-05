@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
 [ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
-[ext_resource type="PackedScene" uid="uid://4nkits8dpafu" path="res://scenes/campfire.tscn" id="4_px2hk"]
+[ext_resource type="PackedScene" path="res://scenes/campfire_2.tscn" id="4_px2hk"]
 [ext_resource type="Script" uid="uid://b48v4apxwjih8" path="res://scripts/Ladder.cs" id="5_ladder"]
 [ext_resource type="Script" uid="uid://bflxa6vcm318k" path="res://scripts/Campfire.cs" id="5_tkctf"]
 [ext_resource type="Script" uid="uid://delqfwcgwde16" path="res://scripts/SwitchPuzzle.cs" id="6_puzzle"]
@@ -92,7 +92,7 @@ target_map = "res://scenes/cave_1.tscn"
 target_spawn = "FromBelow"
 prompt_text = "E: climb up"
 
-[node name="Campfire" type="StaticBody2D" parent="." unique_id=723373634 instance=ExtResource("4_px2hk")]
+[node name="Campfire" type="StaticBody2D" parent="." unique_id=1276975718 instance=ExtResource("4_px2hk")]
 position = Vector2(96, 88)
 script = ExtResource("5_tkctf")
 

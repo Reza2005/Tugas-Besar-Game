@@ -43,43 +43,35 @@ public partial class ObjectiveGuide : Node2D
 		if (ui_layer == null)
 			return;
 
-		var box = new VBoxContainer
+		// A panel in the top right corner, in the same look as the HP/XP panel (PlayerHud).
+		var panel = new PanelContainer
 		{
 			Name = "Objective",
 			MouseFilter = Control.MouseFilterEnum.Ignore,
 			GrowHorizontal = Control.GrowDirection.Begin,
 			AnchorLeft = 1f,
 			AnchorRight = 1f,
-			OffsetLeft = -16f - 460f,
+			OffsetLeft = -16f - PanelWidth,
 			OffsetRight = -16f,
 			OffsetTop = 12f
 		};
-		box.AddThemeConstantOverride("separation", 0);
-		ui_layer.AddChild(box);
+		panel.AddThemeStyleboxOverride("panel", PlayerHud.PanelStyle());
+		ui_layer.AddChild(panel);
 
-		var heading = make_label(20);
+		var box = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+		box.AddThemeConstantOverride("separation", 8);
+		panel.AddChild(box);
+
+		var heading = PlayerHud.MakeLabel(16, PlayerHud.HeadingColor);
 		heading.Text = "OBJECTIVE";
-		heading.AddThemeColorOverride("font_color", new Color(1f, 0.85f, 0.45f));
 		box.AddChild(heading);
 
-		text_label = make_label(24);
+		text_label = PlayerHud.MakeLabel(16, PlayerHud.TextColor);
 		text_label.AutowrapMode = TextServer.AutowrapMode.WordSmart;
 		box.AddChild(text_label);
 	}
 
-	// Same look as the Lv/HP line in the top left.
-	private static Label make_label(int font_size)
-	{
-		var label = new Label
-		{
-			HorizontalAlignment = HorizontalAlignment.Right,
-			MouseFilter = Control.MouseFilterEnum.Ignore
-		};
-		label.AddThemeColorOverride("font_outline_color", new Color(0f, 0f, 0f));
-		label.AddThemeConstantOverride("outline_size", 6);
-		label.AddThemeFontSizeOverride("font_size", font_size);
-		return label;
-	}
+	private const float PanelWidth = 380f;
 
 	public override void _Process(double delta)
 	{
