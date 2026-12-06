@@ -1,20 +1,28 @@
 using Godot;
 
 // The ending screen, shown after the old door in the Old Cave fades the screen to white.
-// It starts fully white, "THE END" fades in, then a line from the stone tablets, then a hint.
-// E, Enter or Esc goes back to the title screen. The whole UI is built here in code.
+// It starts fully white, "THE END" fades in, then a line from the stone tablets. A few seconds
+// later the screen fades to black and the scrolling credits start; E, Enter or Esc goes to them
+// sooner. Reaching this screen marks the save file as finished, which unlocks the credits on the
+// title screen. The UI is built in code.
 public partial class TheEnd : Control
 {
-	private const string TitleScenePath = "res://scenes/Title_Screen.tscn";
+	private const string CreditsScenePath = "res://scenes/Credits.tscn";
 	private const string FontPath = "res://assets/fonts/PixelOperator8.ttf";
 	private const string BoldFontPath = "res://assets/fonts/PixelOperator8-Bold.ttf";
+	// How long the finished screen stays before the credits start on their own.
+	private const double HoldSeconds = 3.0;
+	private const double FadeSeconds = 1.2;
 
 	private bool can_leave;
 	private bool leaving;
+	private Tween intro;
+	private ColorRect black;
 
 	public override void _Ready()
 	{
 		SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+		SaveGame.MarkFinished();
 		build_ui();
 	}
 
@@ -26,8 +34,24 @@ public partial class TheEnd : Control
 			return;
 
 		GetViewport().SetInputAsHandled();
+		go_to_credits();
+	}
+
+	// Fades to black, then opens the credits (which fade in from black).
+	private void go_to_credits()
+	{
+		if (leaving)
+			return;
 		leaving = true;
-		GetTree().ChangeSceneToFile(TitleScenePath);
+		intro?.Kill();
+
+		var tween = CreateTween();
+		tween.TweenProperty(black, "color:a", 1.0, FadeSeconds);
+		tween.TweenCallback(Callable.From(() =>
+		{
+			Credits.FromEnding = true;
+			GetTree().ChangeSceneToFile(CreditsScenePath);
+		}));
 	}
 
 	private void build_ui()
@@ -54,7 +78,7 @@ public partial class TheEnd : Control
 		var line = make_label("\"So it was, and so it will be.\"", font, 22, ink);
 		column.AddChild(line);
 
-		var hint = make_label("E: back to title", font, 16, ink);
+		var hint = make_label("E: continue", font, 16, ink);
 		hint.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomRight);
 		hint.OffsetLeft = -260f;
 		hint.OffsetTop = -40f;
@@ -63,18 +87,24 @@ public partial class TheEnd : Control
 		hint.HorizontalAlignment = HorizontalAlignment.Right;
 		AddChild(hint);
 
+		// Covers everything for the fade into the credits.
+		black = new ColorRect { Color = new Color(0f, 0f, 0f, 0f), MouseFilter = MouseFilterEnum.Ignore };
+		black.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+		AddChild(black);
+
 		title.Modulate = new Color(1f, 1f, 1f, 0f);
 		line.Modulate = new Color(1f, 1f, 1f, 0f);
 		hint.Modulate = new Color(1f, 1f, 1f, 0f);
 
-		var tween = CreateTween();
-		tween.TweenInterval(1.0);
-		tween.TweenProperty(title, "modulate:a", 1.0, 2.0);
-		tween.TweenInterval(1.0);
-		tween.TweenProperty(line, "modulate:a", 1.0, 1.5);
-		tween.TweenInterval(1.0);
-		tween.TweenCallback(Callable.From(() => can_leave = true));
-		tween.TweenProperty(hint, "modulate:a", 0.6, 0.8);
+		intro = CreateTween();
+		intro.TweenInterval(1.0);
+		intro.TweenProperty(title, "modulate:a", 1.0, 2.0);
+		intro.TweenInterval(1.0);
+		intro.TweenProperty(line, "modulate:a", 1.0, 1.5);
+		intro.TweenCallback(Callable.From(() => can_leave = true));
+		intro.TweenProperty(hint, "modulate:a", 0.6, 0.8);
+		intro.TweenInterval(HoldSeconds);
+		intro.TweenCallback(Callable.From(go_to_credits));
 	}
 
 	private static Label make_label(string text, Font font, int size, Color color)

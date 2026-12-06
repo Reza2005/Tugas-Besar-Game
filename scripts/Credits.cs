@@ -3,9 +3,14 @@ using Godot;
 // End credits: the lines below scroll up over the menu background, then the game goes
 // back to the title screen. E, Enter, Space or Esc skips to the title screen.
 // The background comes from the scene; the text is built here in code.
+// The credits are locked until a save file has been played to THE END (SaveGame.MarkFinished):
+// THE END then plays them. Until then the title screen hides its Credits button.
 public partial class Credits : Control
 {
 	private const string TitleScenePath = "res://scenes/Title_Screen.tscn";
+
+	// Set by THE END just before it opens the credits, so they fade in from its black screen.
+	public static bool FromEnding { get; set; }
 	private const string FontPath = "res://assets/fonts/PixelOperator8.ttf";
 	private const string BoldFontPath = "res://assets/fonts/PixelOperator8-Bold.ttf";
 	private const float ScrollSpeed = 45f; // pixels per second
@@ -60,6 +65,17 @@ public partial class Credits : Control
 	public override void _Ready()
 	{
 		build_ui();
+
+		if (FromEnding)
+		{
+			FromEnding = false;
+			var black = new ColorRect { Color = Colors.Black, MouseFilter = MouseFilterEnum.Ignore };
+			black.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+			AddChild(black);
+			var tween = black.CreateTween();
+			tween.TweenProperty(black, "color:a", 0.0, 1.5);
+			tween.TweenCallback(Callable.From(black.QueueFree));
+		}
 	}
 
 	public override void _Process(double delta)

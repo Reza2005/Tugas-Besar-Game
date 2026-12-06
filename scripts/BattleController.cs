@@ -342,7 +342,8 @@ public partial class BattleController : Control
 		{
 			txt_label.Text = "Defeated.";
 			fade_out(player_texture);
-			await wait_seconds(2.0);
+			await wait_seconds(1.2);
+			await fade_to_black(1.0);
 			GetTree().Paused = false;
 			GetTree().ChangeSceneToFile("res://scenes/Game_Over.tscn");
 			return;
@@ -370,7 +371,7 @@ public partial class BattleController : Control
 				// Level-up refills HP, and max HP went up, so the bar shows both.
 				player_hp.MaxValue = player.max_HP;
 				animate_bar(player_hp, player.currentHP);
-				AudioManager.Instance?.PlaySfx("power_up");
+				AudioManager.Instance?.PlayStream(SfxSynth.LevelUp());
 				txt_label.Text = $"Level up! You are now level {player.level}.";
 				await wait_seconds(1.6);
 			}
@@ -519,6 +520,21 @@ public partial class BattleController : Control
 		// A full block has no hit flash, so the guard tint is cleared here.
 		if (restore_color)
 			tween.TweenProperty(target, "modulate", Colors.White, 0.2);
+	}
+
+	// Covers the whole screen with black, fading in over the given time. The Game Over screen
+	// then starts on the same black.
+	private async Task fade_to_black(double seconds)
+	{
+		var layer = new CanvasLayer { Layer = 60 };
+		var black = new ColorRect { Color = new Color(0f, 0f, 0f, 0f), MouseFilter = MouseFilterEnum.Stop };
+		black.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+		layer.AddChild(black);
+		AddChild(layer);
+
+		var tween = CreateTween();
+		tween.TweenProperty(black, "color:a", 1.0, seconds);
+		await ToSignal(tween, Tween.SignalName.Finished);
 	}
 
 	private void fade_out(Control target)

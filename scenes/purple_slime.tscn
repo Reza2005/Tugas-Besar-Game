@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c1g35jg47dq2l" path="res://scripts/SlimeEnemy.cs" id="1_o0hry"]
 [ext_resource type="Resource" uid="uid://dn28mydvvh2uv" path="res://resources/enemies/purple_slime.tres" id="2_o0hry"]
-[ext_resource type="PackedScene" uid="uid://kk8jdbvjmbwn" path="res://scenes/item.tscn" id="3_p467k"]
 [ext_resource type="SpriteFrames" uid="uid://cggd7thtaeryg" path="res://resources/enemies/purple_slime_frames/purple_slime_sprite_frames.tres" id="4_818gd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uuv2d"]
@@ -14,7 +13,6 @@ size = Vector2(16, 15)
 [node name="PurpleSlime" type="AnimatableBody2D" unique_id=819263677]
 script = ExtResource("1_o0hry")
 monster_data = ExtResource("2_o0hry")
-item_scene = ExtResource("3_p467k")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=85663599]
 position = Vector2(0, -5.5)

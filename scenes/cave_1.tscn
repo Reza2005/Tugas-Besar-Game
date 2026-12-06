@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/sign.tscn" id="8_sign"]
 [ext_resource type="PackedScene" path="res://scenes/chest.tscn" id="9_chest"]
 [ext_resource type="Texture2D" uid="uid://b22psgsmgaoiy" path="res://assets/sprites/fantasy_ [version 2.0]/cave_/cave_ [resources].png" id="10_caveres"]
+[ext_resource type="PackedScene" uid="uid://cv5woqfgp10ej" path="res://scenes/purple_slime.tscn" id="11_wmy22"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
 size = Vector2(352, 16)
@@ -258,6 +259,7 @@ script = ExtResource("6_puzzle")
 solution = PackedStringArray("red", "blue", "green", "yellow")
 gate_path = NodePath("../Gate")
 flag_name = "cave_1_switches"
+reveal_path = NodePath("../LadderRoomDark")
 
 [node name="Red" parent="SwitchPuzzle" unique_id=1302958835 instance=ExtResource("7_switch")]
 position = Vector2(200, 64)
@@ -348,3 +350,15 @@ position = Vector2(72, 64)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1302958821]
 zoom = Vector2(4, 4)
+
+[node name="PurpleSlime" parent="." unique_id=819263677 instance=ExtResource("11_wmy22")]
+position = Vector2(165, 155)
+
+[node name="LadderRoomDark" type="ColorRect" parent="." unique_id=811022934]
+z_index = 1
+offset_left = 288.0
+offset_top = -12.0
+offset_right = 343.0
+offset_bottom = 88.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

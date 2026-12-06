@@ -48,6 +48,22 @@ public partial class AudioManager : Node
 	private const string CreditsScenePath = "res://scenes/Credits.tscn";
 	private Tween music_tween;
 
+	// The Game Over screen has its own song, played by the menu player in place of the
+	// title song. Put the file at one of these paths; without it the world music keeps playing.
+	private const string GameOverScenePath = "res://scenes/Game_Over.tscn";
+	private static readonly string[] GameOverMusicPaths =
+	{
+		"res://assets/music/game_over.ogg",
+		"res://assets/music/game_over.mp3"
+	};
+	private AudioStream menu_song;
+	private AudioStream game_over_song;
+
+	// Talking to an NPC (the old man) switches to this song until the talk is over.
+	private const string TalkMusicPath = "res://assets/music/time_for_adventure.mp3";
+	private AudioStreamPlayer talk_player;
+	private bool in_talk_music;
+
 	// Read-only values that let you check from outside that audio really plays.
 	public int SfxPlayCount { get; private set; }
 	public bool MusicPlaying =>
@@ -68,6 +84,7 @@ public partial class AudioManager : Node
 		start_music();
 		load_battle_tracks();
 		load_menu_music();
+		load_game_over_and_talk_music();
 		GetTree().NodeAdded += on_node_added;
 
 		// The title screen can already be in the tree by now, so hook its buttons too.
@@ -120,11 +137,109 @@ public partial class AudioManager : Node
 			return;
 
 		last_scene_path = scene.SceneFilePath;
-		var menu = last_scene_path == TitleScenePath || last_scene_path == FileSelectScenePath
+		// A talk can't go on into another scene.
+		stop_talk_music_now();
+
+		var game_over = last_scene_path == GameOverScenePath && game_over_song != null;
+		var menu = game_over || last_scene_path == TitleScenePath || last_scene_path == FileSelectScenePath
 			|| last_scene_path == CreditsScenePath;
 		if (!menu)
 			set_area_music(last_scene_path);
+		set_menu_song(game_over ? game_over_song : menu_song);
 		set_menu_music(menu);
+	}
+
+	// The menu player plays the title song on the menus and the Game Over song on Game Over.
+	// Switching between them restarts it with the other song.
+	private void set_menu_song(AudioStream song)
+	{
+		if (menu_player == null || song == null || menu_player.Stream == song)
+			return;
+
+		menu_player.Stream = song;
+		if (in_menu_music)
+		{
+			menu_player.VolumeDb = 0f;
+			menu_player.Play();
+		}
+	}
+
+	private void load_game_over_and_talk_music()
+	{
+		foreach (var path in GameOverMusicPaths)
+		{
+			if (!ResourceLoader.Exists(path))
+				continue;
+			game_over_song = load_looping(path);
+			break;
+		}
+
+		// With a Game Over song but no title song, the menu player is made here.
+		if (game_over_song != null && menu_player == null)
+		{
+			menu_player = new AudioStreamPlayer { Name = "MenuMusic", Bus = "Music" };
+			AddChild(menu_player);
+		}
+
+		var talk_song = load_looping(TalkMusicPath);
+		if (talk_song != null)
+		{
+			talk_player = new AudioStreamPlayer { Name = "TalkMusic", Stream = talk_song, Bus = "Music" };
+			AddChild(talk_player);
+		}
+	}
+
+	// Called when a talk with an NPC starts: the talk song fades in over the world music,
+	// which pauses where it was. Battles and menus keep their own music.
+	public void PlayTalkMusic()
+	{
+		if (in_talk_music || in_battle_music || in_menu_music || music_player == null || talk_player == null)
+			return;
+
+		in_talk_music = true;
+		CurrentMusic = "talk";
+		music_tween?.Kill();
+		talk_player.VolumeDb = FadedDb;
+		talk_player.Play(); // always from the start
+
+		music_tween = CreateTween().SetParallel(true);
+		music_tween.TweenProperty(talk_player, "volume_db", 0f, FadeSeconds);
+		music_tween.TweenProperty(music_player, "volume_db", FadedDb, FadeSeconds);
+		music_tween.Chain().TweenCallback(Callable.From(() => music_player.StreamPaused = true));
+	}
+
+	// Called when the talk is over: the world music comes back from where it paused.
+	public void StopTalkMusic()
+	{
+		if (!in_talk_music || music_player == null)
+			return;
+
+		in_talk_music = false;
+		CurrentMusic = "world";
+		music_tween?.Kill();
+		music_player.StreamPaused = false;
+		if (!music_player.Playing)
+			music_player.Play();
+
+		music_tween = CreateTween().SetParallel(true);
+		music_tween.TweenProperty(music_player, "volume_db", 0f, FadeSeconds);
+		music_tween.TweenProperty(talk_player, "volume_db", FadedDb, FadeSeconds);
+		music_tween.Chain().TweenCallback(Callable.From(() => talk_player.Stop()));
+	}
+
+	// Ends a talk without a fade, when a battle or another scene takes over the music.
+	private void stop_talk_music_now()
+	{
+		if (!in_talk_music)
+			return;
+
+		in_talk_music = false;
+		talk_player?.Stop();
+		if (music_player != null)
+		{
+			music_player.StreamPaused = false;
+			music_player.VolumeDb = 0f;
+		}
 	}
 
 	// Loads a song once and makes it loop.
@@ -179,6 +294,7 @@ public partial class AudioManager : Node
 		if (stream is AudioStreamMP3 mp3)
 			mp3.Loop = true;
 
+		menu_song = stream;
 		menu_player = new AudioStreamPlayer { Name = "MenuMusic", Stream = stream, Bus = "Music" };
 		AddChild(menu_player);
 	}
@@ -239,6 +355,7 @@ public partial class AudioManager : Node
 		if (own_song == null && battle_tracks.Count == 0 || music_player == null || in_battle_music)
 			return;
 
+		stop_talk_music_now();
 		in_battle_music = true;
 		AudioStream song;
 		if (own_song != null)

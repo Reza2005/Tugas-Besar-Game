@@ -6,9 +6,9 @@ using Godot;
 // no entry in project.godot.
 //
 // Progress comes from world flags (SaveGame), so it is saved at the campfire with everything
-// else. The current objective is the one after the furthest objective already done, so a
-// player who skips a step (e.g. goes underground before talking to the old man) still gets
-// the right next step.
+// else. The current objective is the first one in the list that isn't done yet. Steps the
+// player already did out of order (e.g. went underground before talking to the old man) are
+// checked too, so once the earlier step is done they are skipped straight away.
 //
 // Each objective says where the arrow points on each map: a node name in that map, or the
 // door that leads toward the goal when the goal is on another map.
@@ -55,7 +55,16 @@ public static class Objectives
 		{
 			text = _ => "Talk to the old man in the woods.",
 			done = _ => SaveGame.HasFlag(TalkedToOldManFlag),
-			targets = () => new() { { OldCave, "ExitToForest" }, { Forest, "OldMan" }, { House, "ExitDoor" } }
+			// Underground (a player who went down first), the arrow shows the way back up.
+			targets = () => new()
+			{
+				{ OldCave, "ExitToForest" },
+				{ Forest, "OldMan" },
+				{ House, "ExitDoor" },
+				{ Cave1, "LadderUp" },
+				{ Cave2, "LadderUp" },
+				{ Library, "ExitDoor" }
+			}
 		},
 		new()
 		{
@@ -159,30 +168,23 @@ public static class Objectives
 			SaveGame.SetFlag(flag);
 	}
 
+	// Which objective is current (its place in the list), so a change can be noticed.
+	public static int CurrentIndex(PlayerCombat player) => current_index(player);
+
+	// The first step not done yet (the last step, the iron door, stays once everything else is).
 	private static int current_index(PlayerCombat player)
 	{
-		// The furthest story step done. The level quest is left out: it is not a place
-		// on the path, the player can reach it at any time.
-		var furthest = -1;
-		for (var i = steps.Length - 1; i >= 0; i--)
+		for (var i = 0; i < steps.Length - 1; i++)
 		{
-			if (i != LevelStep && steps[i].done(player))
-			{
-				furthest = i;
-				break;
-			}
+			if (!is_done(i, player))
+				return i;
 		}
-
-		// Once the old man gave his quest, it stays the objective until it is done, even for
-		// a player who explores ahead (caves, puzzles) first: the King Slime needs that level.
-		if (furthest >= 0 && !steps[LevelStep].done(player) && !SaveGame.HasFlag("king_slime_defeated"))
-			return LevelStep;
-
-		var next = furthest + 1;
-		if (next == LevelStep)
-			next++;
-		return Mathf.Min(next, steps.Length - 1);
+		return steps.Length - 1;
 	}
+
+	// The old man's level quest also counts as done once the King Slime is beaten anyway.
+	private static bool is_done(int index, PlayerCombat player) =>
+		steps[index].done(player) || (index == LevelStep && SaveGame.HasFlag("king_slime_defeated"));
 
 	// The current objective's text, and the node on this map the arrow should point at
 	// (null = no arrow on this map).

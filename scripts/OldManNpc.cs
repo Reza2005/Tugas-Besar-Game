@@ -20,8 +20,14 @@ public partial class OldManNpc : Sign
 		return text;
 	}
 
-	// Talking to him is the first objective.
-	protected override void on_read() => SaveGame.SetFlag(Objectives.TalkedToOldManFlag);
+	// Talking to him is the first objective. His talk has its own song.
+	protected override void on_read()
+	{
+		SaveGame.SetFlag(Objectives.TalkedToOldManFlag);
+		AudioManager.Instance?.PlayTalkMusic();
+	}
+
+	protected override void on_closed() => AudioManager.Instance?.StopTalkMusic();
 
 	public override void _Draw()
 	{
