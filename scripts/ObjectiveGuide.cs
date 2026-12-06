@@ -18,6 +18,26 @@ public partial class ObjectiveGuide : Node2D
 	// The objective is looked up a few times a second, not every frame.
 	private const double RefreshSeconds = 0.15;
 
+	// The objective the player last heard about. Static, so walking through a door to another
+	// map doesn't play the sound again. -1 = none yet (after loading a file or a new game).
+	private static int shown_index = -1;
+	// True right after a new game: the first objective is announced with a sound.
+	private static bool announce_first;
+
+	// Called when a file is loaded (no sound for the objective it is already on)
+	// or a new game starts (the first objective gets its sound).
+	public static void ResetShown(bool new_game)
+	{
+		shown_index = -1;
+		announce_first = new_game;
+	}
+
+	// Waits a moment before the sound, so it doesn't land on top of the level-up fanfare
+	// or the sound of whatever finished the objective (a gate opening, a chest).
+	private const double SoundDelay = 0.8;
+	// Gap between the "done" notes and the "new objective" notes.
+	private const double NewAfterDone = 0.7;
+
 	private PlayerCombat player;
 	private Label text_label;
 	private Node2D target;
@@ -101,6 +121,63 @@ public partial class ObjectiveGuide : Node2D
 		var text = Objectives.Current(player, GetTree().CurrentScene, out target);
 		if (text_label != null && text_label.Text != text)
 			text_label.Text = text;
+
+		play_sound_if_changed();
+	}
+
+	// A finished objective plays the "done" notes and then the "new objective" notes.
+	// Only the "Lv x/4" text changing is not a new objective, so it stays quiet.
+	private void play_sound_if_changed()
+	{
+		var index = Objectives.CurrentIndex(player);
+		if (index == shown_index)
+			return;
+
+		var finished = shown_index >= 0 && index > shown_index;
+		var announce = shown_index >= 0 || announce_first;
+		shown_index = index;
+		announce_first = false;
+		if (!announce)
+			return;
+
+		var tree = GetTree();
+		// Arriving in a new area under the black tip screen (AreaTransition): the sound waits
+		// until the color is back and the objective can be seen.
+		if (AreaTransition.Playing)
+		{
+			void after_transition()
+			{
+				AreaTransition.Finished -= after_transition;
+				play_notes(tree, finished, AfterTransitionDelay);
+			}
+			AreaTransition.Finished += after_transition;
+			return;
+		}
+
+		play_notes(tree, finished, SoundDelay);
+	}
+
+	// Gap between the color coming back and the sound.
+	private const double AfterTransitionDelay = 0.3;
+
+	private static void play_notes(SceneTree tree, bool finished, double delay)
+	{
+		if (finished)
+		{
+			play_later(tree, delay, SfxSynth.ObjectiveDone());
+			delay += NewAfterDone;
+		}
+		play_later(tree, delay, SfxSynth.ObjectiveNew());
+	}
+
+	// The timer belongs to the tree, so the sound still plays if this map is left meanwhile.
+	private static void play_later(SceneTree tree, double seconds, AudioStream sound)
+	{
+		tree.CreateTimer(seconds).Timeout += () =>
+		{
+			if (AudioManager.Instance != null && GodotObject.IsInstanceValid(AudioManager.Instance))
+				AudioManager.Instance.PlayStream(sound);
+		};
 	}
 
 	// An arrowhead pointing right (Rotation turns it toward the target), with a dark outline.

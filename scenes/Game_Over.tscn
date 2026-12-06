@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dijcg5bqku64a"]
 
-[ext_resource type="Theme" uid="uid://c470tnqsj1f3q" path="res://assets/ui elements/new_theme.tres" id="1_w2gmr"]
+[ext_resource type="Theme" uid="uid://d3xx0kjewey3c" path="res://assets/ui elements/title_theme.tres" id="1_w2gmr"]
+[ext_resource type="Script" path="res://scripts/GameOverScreen.cs" id="8_fade"]
 [ext_resource type="PackedScene" uid="uid://0le3t3blsldc" path="res://scenes/play_button.tscn" id="2_fqoth"]
 [ext_resource type="Script" path="res://scripts/PlayButton.cs" id="3_rh26o"]
 [ext_resource type="PackedScene" uid="uid://dpjbhuqhfol02" path="res://scenes/option_button.tscn" id="4_nfexr"]
@@ -16,6 +17,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_w2gmr")
+script = ExtResource("8_fade")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=2091520170]
 layout_mode = 1
@@ -33,27 +45,41 @@ size_flags_vertical = 4
 [node name="Title" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=2107063284]
 layout_mode = 2
 theme_type_variation = &"RichTextLabelTitle"
+theme_override_colors/default_color = Color(0.86, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.02, 0.03, 1)
 theme_override_font_sizes/normal_font_size = 96
 bbcode_enabled = true
 text = "[wave]GAME OVER"
 fit_content = true
 autowrap_mode = 0
 
+[node name="Hint" type="Label" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.957, 0.918, 0.824, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "Stuck? Try leveling up more by opening chests, doing quests, or defeating enemies."
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="PlayButton" parent="PanelContainer/VBoxContainer" unique_id=592916096 instance=ExtResource("2_fqoth")]
-custom_minimum_size = Vector2(300, 100)
+custom_minimum_size = Vector2(340, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Play Again?"
 script = ExtResource("3_rh26o")
 
 [node name="OptionButton" parent="PanelContainer/VBoxContainer" unique_id=750871203 instance=ExtResource("4_nfexr")]
-custom_minimum_size = Vector2(300, 100)
+custom_minimum_size = Vector2(340, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 script = ExtResource("5_e0jkv")
 
 [node name="QuitButton" parent="PanelContainer/VBoxContainer" unique_id=512330429 instance=ExtResource("6_11rsu")]
-custom_minimum_size = Vector2(300, 100)
+custom_minimum_size = Vector2(340, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 script = ExtResource("7_ymjvl")

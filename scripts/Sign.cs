@@ -24,6 +24,7 @@ public partial class Sign : Area2D
 
 		box = new MessageBox();
 		AddChild(box);
+		box.Closed += on_closed;
 
 		BodyEntered += on_body_entered;
 		BodyExited += on_body_exited;
@@ -67,6 +68,9 @@ public partial class Sign : Area2D
 
 	// Called when the player starts reading. A sign does nothing more; an NPC can override it.
 	protected virtual void on_read() { }
+
+	// Called when the text closes (last page read, or the player walked off).
+	protected virtual void on_closed() { }
 
 	public override void _Draw()
 	{

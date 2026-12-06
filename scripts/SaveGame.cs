@@ -56,6 +56,41 @@ public static class SaveGame
 			FlagSet?.Invoke(name);
 	}
 
+	// Set when the player reaches THE END. A file with it unlocks the credits on the title screen.
+	public const string GameFinishedFlag = "game_finished";
+
+	// Marks the file being played as finished. Only the flag is added to the file on disk;
+	// the rest of it stays as it was at the last campfire.
+	public static void MarkFinished()
+	{
+		SetFlag(GameFinishedFlag);
+
+		var config = new ConfigFile();
+		if (!SlotExists(CurrentSlot) || config.Load(path_for(CurrentSlot)) != Error.Ok)
+			return;
+
+		var flags = config.GetValue("world", "flags", System.Array.Empty<string>()).AsStringArray();
+		if (flags.Contains(GameFinishedFlag))
+			return;
+
+		config.SetValue("world", "flags", flags.Append(GameFinishedFlag).ToArray());
+		var error = config.Save(path_for(CurrentSlot));
+		if (error != Error.Ok)
+			GD.PushError($"Could not mark file {CurrentSlot} as finished: {error}");
+	}
+
+	// True if any of the save files has been played to THE END.
+	public static bool AnyFileFinished()
+	{
+		for (var slot = 1; slot <= SlotCount; slot++)
+		{
+			var data = ReadSlot(slot);
+			if (data != null && data.flags.Contains(GameFinishedFlag))
+				return true;
+		}
+		return false;
+	}
+
 	// The file being played. Campfires save into it; Play Again reloads it.
 	public static int CurrentSlot { get; private set; } = 1;
 
@@ -150,6 +185,7 @@ public static class SaveGame
 		pending = data;
 		start_clock(data.play_seconds);
 		SlimeEnemy.ForgetAllDefeated();
+		ObjectiveGuide.ResetShown(false);
 		world_flags.Clear();
 		world_flags.UnionWith(data.flags);
 		tree.Paused = false;
@@ -163,6 +199,7 @@ public static class SaveGame
 		pending = null;
 		start_clock(0.0);
 		SlimeEnemy.ForgetAllDefeated();
+		ObjectiveGuide.ResetShown(true);
 		world_flags.Clear();
 		write(slot, new Data { area = "Start" });
 		tree.Paused = false;
@@ -182,7 +219,13 @@ public static class SaveGame
 			spawn_name = spawn_name,
 			arrival = arrival
 		};
-		tree.ChangeSceneToFile(map_path);
+
+		// Into another area (e.g. forest -> cave): black screen with a tip first.
+		var from_map = tree.CurrentScene?.SceneFilePath ?? "";
+		if (AreaTransition.ChangesArea(from_map, map_path))
+			AreaTransition.Play(tree, () => tree.ChangeSceneToFile(map_path));
+		else
+			tree.ChangeSceneToFile(map_path);
 	}
 
 	public static void Erase(int slot)

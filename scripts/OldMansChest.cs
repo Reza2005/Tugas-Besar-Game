@@ -41,6 +41,8 @@ public partial class OldMansChest : Chest
 		var knight = player.GetParent<Node2D>();
 		var old_man = GetNodeOrNull<Node2D>(old_man_path);
 		in_scene = true;
+		// He is talking, so his talk song plays (see OldManNpc).
+		AudioManager.Instance?.PlayTalkMusic();
 
 		// The knight stands still for the whole scene.
 		knight.SetPhysicsProcess(false);
@@ -111,6 +113,7 @@ public partial class OldMansChest : Chest
 	{
 		knight.SetPhysicsProcess(true);
 		in_scene = false;
+		AudioManager.Instance?.StopTalkMusic();
 	}
 
 	// A "!" that pops up over the old man's head and fades.

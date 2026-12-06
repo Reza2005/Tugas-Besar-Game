@@ -10,9 +10,12 @@ public partial class SwitchPuzzle : Node2D
 	[Export] public string[] solution { get; set; } = System.Array.Empty<string>();
 	[Export] public NodePath gate_path { get; set; }
 	[Export] public string flag_name { get; set; } = "";
+	// Optional: darkness over the room behind the gate. It fades away when the gate opens.
+	[Export] public NodePath reveal_path { get; set; }
 
 	private readonly List<FloorSwitch> switches = new();
 	private Node2D gate;
+	private CanvasItem reveal;
 	private int progress;
 	private bool solved;
 	private bool resetting;
@@ -24,6 +27,7 @@ public partial class SwitchPuzzle : Node2D
 		gate = has_gate_path ? GetNodeOrNull<Node2D>(gate_path) : null;
 		if (has_gate_path && gate == null)
 			GD.PushError($"SwitchPuzzle '{Name}': no gate found at '{gate_path}', so solving it opens nothing.");
+		reveal = reveal_path != null && !reveal_path.IsEmpty ? GetNodeOrNull<CanvasItem>(reveal_path) : null;
 
 		foreach (var child in GetChildren())
 		{
@@ -88,6 +92,7 @@ public partial class SwitchPuzzle : Node2D
 
 	private void open_gate(bool instant)
 	{
+		reveal_room(instant);
 		if (gate == null)
 			return;
 
@@ -114,5 +119,22 @@ public partial class SwitchPuzzle : Node2D
 		tween.TweenProperty(gate, "position", start, 0.05);
 		tween.TweenProperty(gate, "modulate:a", 0.0, 0.6);
 		tween.TweenCallback(Callable.From(() => gate.Visible = false));
+	}
+
+	private void reveal_room(bool instant)
+	{
+		if (reveal == null)
+			return;
+
+		if (instant)
+		{
+			reveal.Visible = false;
+			return;
+		}
+
+		// The light slowly reaches into the room while the gate fades.
+		var tween = reveal.CreateTween();
+		tween.TweenProperty(reveal, "modulate:a", 0.0, 1.5);
+		tween.TweenCallback(Callable.From(() => reveal.Visible = false));
 	}
 }

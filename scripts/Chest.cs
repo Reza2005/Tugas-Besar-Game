@@ -98,7 +98,7 @@ public partial class Chest : Area2D
 		var pages = new List<string> { found_text, $"You gained {xp_reward} XP!" };
 		if (levels_gained > 0)
 		{
-			AudioManager.Instance?.PlaySfx("power_up");
+			AudioManager.Instance?.PlayStream(SfxSynth.LevelUp());
 			pages.Add($"Level up! You are now level {player.level}.");
 		}
 		box.ShowPages(pages);

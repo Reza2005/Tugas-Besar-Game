@@ -29,6 +29,57 @@ public static class SfxSynth
 	// A heavy gate grinding open.
 	public static AudioStreamWav GateRumble() => gate_rumble ??= make_gate_rumble();
 
+	private static AudioStreamWav objective_done;
+	private static AudioStreamWav objective_new;
+	private static AudioStreamWav level_up;
+
+	// Three bright rising notes, for finishing an objective.
+	public static AudioStreamWav ObjectiveDone() => objective_done ??= make_notes(
+		new[] { 784.0, 1046.5, 1318.5 }, new[] { 0.09, 0.09, 0.45 }, 0.22);
+
+	// Two soft notes, for a new objective showing up.
+	public static AudioStreamWav ObjectiveNew() => objective_new ??= make_notes(
+		new[] { 659.3, 880.0 }, new[] { 0.08, 0.3 }, 0.16);
+
+	// A quick climbing fanfare that ends on a held high note, for a level-up.
+	public static AudioStreamWav LevelUp() => level_up ??= make_notes(
+		new[] { 523.3, 659.3, 784.0, 1046.5, 784.0, 1046.5 }, new[] { 0.07, 0.07, 0.07, 0.12, 0.07, 0.6 }, 0.2, true);
+
+	// Plays the notes one after another. Each note starts with a soft edge and fades,
+	// so they ring like a little bell. pulse = a rounder retro "chip" tone instead.
+	private static AudioStreamWav make_notes(double[] frequencies, double[] lengths, double volume, bool pulse = false)
+	{
+		var total = 0.0;
+		foreach (var length in lengths)
+			total += length;
+
+		var samples = new float[(int)(MixRate * (total + 0.05))];
+		var start = 0;
+		for (var n = 0; n < frequencies.Length; n++)
+		{
+			var count = (int)(MixRate * lengths[n]);
+			var is_last = n == frequencies.Length - 1;
+			var phase = 0.0;
+			for (var i = 0; i < count && start + i < samples.Length; i++)
+			{
+				var t = (double)i / MixRate;
+				// The last note gets a slight wobble and a long fade.
+				var frequency = frequencies[n] * (is_last ? 1.0 + 0.006 * Math.Sin(2.0 * Math.PI * 6.0 * t) : 1.0);
+				phase += 2.0 * Math.PI * frequency / MixRate;
+
+				var tone = pulse
+					? (Math.Sin(phase) >= 0.4 ? 0.6 : -0.6) * 0.5 + Math.Sin(phase) * 0.5
+					: Math.Sin(phase) * 0.8 + Math.Sin(2.0 * phase) * 0.2;
+				var fade = is_last ? Math.Max(0.0, 1.0 - t / lengths[n]) : Math.Exp(-t * 6.0);
+				var edge = Math.Min(1.0, t / 0.004) * Math.Min(1.0, (lengths[n] - t) / 0.006);
+				samples[start + i] = (float)(tone * fade * edge * volume);
+			}
+			start += count;
+		}
+
+		return to_wav(samples);
+	}
+
 	private static AudioStreamWav make_switch_click()
 	{
 		const double length = 0.09;

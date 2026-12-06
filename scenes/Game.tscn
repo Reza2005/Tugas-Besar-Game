@@ -16,13 +16,14 @@
 [ext_resource type="PackedScene" uid="uid://bl256ls45d0ky" path="res://scenes/slime.tscn" id="10_qy1jj"]
 [ext_resource type="Texture2D" uid="uid://r8h4cxkf1rx2" path="res://assets/sprites/fantasy_ [version 2.0]/forest_/forestPath_.png" id="10_y5y3l"]
 [ext_resource type="PackedScene" uid="uid://dwd2dvbvwnvay" path="res://scenes/House1.tscn" id="14_7ua8r"]
-[ext_resource type="PackedScene" uid="uid://cv5woqfgp10ej" path="res://scenes/purple_slime.tscn" id="17_sv1m6"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="18_door"]
 [ext_resource type="PackedScene" path="res://scenes/pitfall.tscn" id="19_pit"]
 [ext_resource type="PackedScene" path="res://scenes/old_man.tscn" id="20_oldman"]
 [ext_resource type="PackedScene" path="res://scenes/chest.tscn" id="21_bneo8"]
 [ext_resource type="Script" uid="uid://d3so7c4pjt0bh" path="res://scripts/OldMansChest.cs" id="22_ocgqw"]
+[ext_resource type="Script" uid="uid://c1g35jg47dq2l" path="res://scripts/SlimeEnemy.cs" id="23_a85ww"]
 [ext_resource type="Script" uid="uid://dr0lwfqjsnvu3" path="res://scripts/Chest.cs" id="23_jbgew"]
+[ext_resource type="Resource" uid="uid://rqs01b6halpw" path="res://resources/enemies/slime.tres" id="24_jhsr3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aug50"]
 texture = ExtResource("2_78awf")
@@ -1063,10 +1064,6 @@ position = Vector2(-19, 18)
 tile_map_data = PackedByteArray("AAABAAgABgAAAAQAAAABAAcABgAAAAQAAAAAAAcABgAAAAQAAAD//wgABgAAAAQAAAD+/wgABgAAAAQAAAD9/wgABgAAAAQAAAD8/wgABgAAAAQAAAD7/wgABgAAAAQAAAD6/wgABgAAAAQAAAD5/wgABgAAAAQAAAD4/wgABgAAAAQAAAD3/wgABgAAAAQAAAD2/wgABgAAAAQAAAD1/wgABgAAAAQAAAD0/wgABgAAAAQAAADz/wgABgAAAAQAAADy/wgABgAAAAQAAADx/wgABgAAAAQAAADw/wgABgAAAAQAAADv/wgABgAAAAQAAADu/wgABgAAAAQAAADt/wgABgAAAAQAAADs/wgABgAAAAQAAADr/wgABgAAAAQAAADq/wgABgAAAAQAAADp/wgABgAAAAQAAADp/wcABgAAAAQAAADo/wcABgAAAAQAAADm/wcABgAAAAQAAADm/wgABgAAAAQAAADn/wgABgAAAAQAAADo/wgABgAAAAQAAADn/wcABgAAAAQAAADq/wcABgAAAAQAAADr/wcABgAAAAQAAADs/wcABgAAAAQAAADt/wcABgAAAAQAAADu/wcABgAAAAQAAADv/wcABgAAAAQAAADw/wcABgAAAAQAAADx/wcABgAAAAQAAADy/wcABgAAAAQAAADz/wcABgAAAAQAAAD0/wcABgAAAAQAAAD1/wcABgAAAAQAAAD2/wcABgAAAAQAAAD3/wcABgAAAAQAAAD4/wcABgAAAAQAAAD5/wcABgAAAAQAAAD6/wcABgAAAAQAAAD7/wcABgAAAAQAAAD8/wcABgAAAAQAAAD9/wcABgAAAAQAAAD+/wcABgAAAAQAAAD//wcABgAAAAQAAAAAAAgABgAAAAQAAAABAAYABgAAAAQAAAAAAAYABgAAAAQAAAD//wYABgAAAAQAAAD+/wYABgAAAAQAAAD9/wYABgAAAAQAAAD8/wYABgAAAAQAAAD7/wYABgAAAAQAAAD6/wYABgAAAAQAAAD5/wYABgAAAAQAAAD4/wYABgAAAAQAAAD3/wYABgAAAAQAAAD2/wYABgAAAAQAAAD1/wYABgAAAAQAAAD0/wYABgAAAAQAAADz/wYABgAAAAQAAADy/wYABgAAAAQAAADx/wYABgAAAAQAAADw/wYABgAAAAQAAADv/wYABgAAAAQAAADu/wYABgAAAAQAAADt/wYABgAAAAQAAADs/wYABgAAAAQAAADr/wYABgAAAAQAAADq/wYABgAAAAQAAADp/wYABgAAAAQAAADo/wYABgAAAAQAAADn/wYABgAAAAQAAADm/wYABgAAAAQAAADm/wkABgAAAAUAAADn/wkABgAAAAUAAADo/wkABgAAAAUAAADp/wkABgAAAAUAAADq/wkABgAAAAUAAADr/wkABgAAAAUAAADs/wkABgAAAAUAAADt/wkABgAAAAUAAADu/wkABgAAAAUAAADv/wkABgAAAAUAAADw/wkABgAAAAUAAADx/wkABgAAAAUAAADy/wkABgAAAAUAAADz/wkABgAAAAUAAAD0/wkABgAAAAUAAAD1/wkABgAAAAUAAAD2/wkABgAAAAUAAAD3/wkABgAAAAUAAAD4/wkABgAAAAUAAAD5/wkABgAAAAUAAAD6/wkABgAAAAUAAAD7/wkABgAAAAUAAAD8/wkABgAAAAUAAAD9/wkABgAAAAUAAAD+/wkABgAAAAUAAAD//wkABgAAAAUAAAAAAAkABgAAAAUAAAABAAkABgAAAAUAAAABAAUABgAAAAMAAAAAAAUABgAAAAMAAAD//wUABgAAAAMAAAD+/wUABgAAAAMAAAD9/wUABgAAAAMAAAD8/wUABgAAAAMAAAD7/wUABgAAAAMAAAD6/wUABgAAAAMAAAD5/wUABgAAAAMAAAD4/wUABgAAAAMAAAD3/wUABgAAAAMAAAD2/wUABgAAAAMAAAD1/wUABgAAAAMAAAD0/wUABgAAAAMAAADz/wUABgAAAAMAAADy/wUABgAAAAMAAADx/wUABgAAAAMAAADw/wUABgAAAAMAAADv/wUABgAAAAMAAADu/wUABgAAAAMAAADt/wUABgAAAAMAAADs/wUABgAAAAMAAADr/wUABgAAAAMAAADq/wUABgAAAAMAAADp/wUABgAAAAMAAADo/wUABgAAAAMAAADn/wUABgAAAAMAAADm/wUABgAAAAMAAADr//z/CAAJAAQAAADq//z/CAAIAAQAAADr//v/CAAJAAMAAADq//v/CAAIAAMAAAA=")
 tile_set = SubResource("TileSet_nnhtf")
 
-[node name="PurpleSlime" parent="." unique_id=24437392 instance=ExtResource("17_sv1m6")]
-position = Vector2(140, -4)
-item_scene = null
-
 [node name="HouseDoor" parent="." unique_id=1592734401 instance=ExtResource("18_door")]
 position = Vector2(-405, -92)
 target_map = "res://scenes/house1_interior.tscn"
@@ -1130,3 +1127,8 @@ flag_name = "forest_chest_2"
 found_text = "A chest tucked away in a quiet corner of the woods. A warm light flows into you."
 sprite_texture = ExtResource("2_78awf")
 sprite_region = Rect2(16, 96, 16, 16)
+
+[node name="Slime2" type="AnimatableBody2D" parent="." unique_id=1733296561 instance=ExtResource("10_qy1jj")]
+position = Vector2(-150, 40)
+script = ExtResource("23_a85ww")
+monster_data = ExtResource("24_jhsr3")
