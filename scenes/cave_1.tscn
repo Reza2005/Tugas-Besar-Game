@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dxl0twh3p3si0"]
 
-[ext_resource type="TileSet" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
+[ext_resource type="TileSet" uid="uid://vg51xfv3jge" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
 [ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
 [ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
@@ -16,6 +16,12 @@ size = Vector2(352, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
 size = Vector2(16, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
+size = Vector2(22, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(12, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ladder"]
 size = Vector2(16, 44)
@@ -35,15 +41,11 @@ size = Vector2(16, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hole"]
 size = Vector2(16, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
-size = Vector2(22, 12)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
-size = Vector2(12, 6)
-
 [node name="Cave1" type="Node2D" unique_id=1302958801]
+y_sort_enabled = true
 
 [node name="Background" type="ColorRect" parent="." unique_id=1302958802]
+z_index = -3
 offset_left = -400.0
 offset_top = -300.0
 offset_right = 800.0
@@ -52,6 +54,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1302958803]
+z_index = -2
 tile_map_data = PackedByteArray("AAABAAEAAAAFAAEAAAACAAEAAAAFAAEAAAADAAEAAAAFAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAFAAEAAAAHAAEAAAAFAAEAAAAIAAEAAAAFAAEAAAAJAAEAAAAFAAEAAAAKAAEAAAAFAAEAAAALAAEAAAAFAAEAAAAMAAEAAAAFAAEAAAANAAEAAAAFAAEAAAAOAAEAAAAFAAEAAAAPAAEAAAAFAAEAAAAQAAEAAAAFAAEAAAARAAEAAAAFAAEAAAASAAEAAAAFAAEAAAATAAEAAAAFAAEAAAAUAAEAAAAFAAEAAAABAAIAAAAFAAEAAAACAAIAAAAFAAEAAAADAAIAAAAFAAEAAAAEAAIAAAAFAAEAAAAFAAIAAAAFAAEAAAAGAAIAAAAFAAEAAAAHAAIAAAAFAAEAAAAIAAIAAAAFAAEAAAAJAAIAAAAFAAEAAAAKAAIAAAAFAAEAAAALAAIAAAAFAAEAAAAMAAIAAAAFAAEAAAANAAIAAAAFAAEAAAAOAAIAAAAFAAEAAAAPAAIAAAAFAAEAAAAQAAIAAAAFAAEAAAARAAIAAAAFAAEAAAASAAIAAAAFAAEAAAATAAIAAAAFAAEAAAAUAAIAAAAFAAEAAAABAAMAAAAFAAEAAAACAAMAAAAFAAEAAAADAAMAAAAFAAEAAAAEAAMAAAAFAAEAAAAFAAMAAAAFAAEAAAAGAAMAAAAFAAEAAAAHAAMAAAAFAAEAAAAIAAMAAAAFAAEAAAAJAAMAAAAFAAEAAAAKAAMAAAAFAAEAAAALAAMAAAAFAAEAAAAMAAMAAAAFAAEAAAANAAMAAAAFAAEAAAAOAAMAAAAFAAEAAAAPAAMAAAAFAAEAAAAQAAMAAAAFAAEAAAARAAMAAAAFAAEAAAASAAMAAAAFAAEAAAATAAMAAAAFAAEAAAAUAAMAAAAFAAEAAAABAAQAAAAFAAEAAAACAAQAAAAFAAEAAAADAAQAAAAFAAEAAAAEAAQAAAAFAAEAAAAFAAQAAAAFAAEAAAAGAAQAAAAFAAEAAAAHAAQAAAAFAAEAAAAIAAQAAAAFAAEAAAAJAAQAAAAFAAEAAAAKAAQAAAAFAAEAAAALAAQAAAAFAAEAAAAMAAQAAAAFAAEAAAANAAQAAAAFAAEAAAAOAAQAAAAFAAEAAAAPAAQAAAAFAAEAAAAQAAQAAAAFAAEAAAARAAQAAAAFAAEAAAASAAQAAAAFAAEAAAATAAQAAAAFAAEAAAAUAAQAAAAFAAEAAAABAAUAAAAFAAEAAAACAAUAAAAFAAEAAAADAAUAAAAFAAEAAAAEAAUAAAAFAAEAAAAFAAUAAAAFAAEAAAAGAAUAAAAFAAEAAAAHAAUAAAAFAAEAAAAIAAUAAAAFAAEAAAAJAAUAAAAFAAEAAAAKAAUAAAAFAAEAAAALAAUAAAAFAAEAAAAMAAUAAAAFAAEAAAANAAUAAAAFAAEAAAAOAAUAAAAFAAEAAAAPAAUAAAAFAAEAAAAQAAUAAAAFAAEAAAARAAUAAAAFAAEAAAASAAUAAAAFAAEAAAATAAUAAAAFAAEAAAAUAAUAAAAFAAEAAAABAAYAAAAFAAEAAAACAAYAAAAFAAEAAAADAAYAAAAFAAEAAAAEAAYAAAAFAAEAAAAFAAYAAAAFAAEAAAAGAAYAAAAFAAEAAAAHAAYAAAAFAAEAAAAIAAYAAAAFAAEAAAAJAAYAAAAFAAEAAAAKAAYAAAAFAAEAAAALAAYAAAAFAAEAAAAMAAYAAAAFAAEAAAANAAYAAAAFAAEAAAAOAAYAAAAFAAEAAAAPAAYAAAAFAAEAAAAQAAYAAAAFAAEAAAARAAYAAAAFAAEAAAASAAYAAAAFAAEAAAATAAYAAAAFAAEAAAAUAAYAAAAFAAEAAAABAAcAAAAFAAEAAAACAAcAAAAFAAEAAAADAAcAAAAFAAEAAAAEAAcAAAAFAAEAAAAFAAcAAAAFAAEAAAAGAAcAAAAFAAEAAAAHAAcAAAAFAAEAAAAIAAcAAAAFAAEAAAAJAAcAAAAFAAEAAAAKAAcAAAAFAAEAAAALAAcAAAAFAAEAAAAMAAcAAAAFAAEAAAANAAcAAAAFAAEAAAAOAAcAAAAFAAEAAAAPAAcAAAAFAAEAAAAQAAcAAAAFAAEAAAARAAcAAAAFAAEAAAASAAcAAAAFAAEAAAATAAcAAAAFAAEAAAAUAAcAAAAFAAEAAAABAAgAAAAFAAEAAAACAAgAAAAFAAEAAAADAAgAAAAFAAEAAAAEAAgAAAAFAAEAAAAFAAgAAAAFAAEAAAAGAAgAAAAFAAEAAAAHAAgAAAAFAAEAAAAIAAgAAAAFAAEAAAAJAAgAAAAFAAEAAAAKAAgAAAAFAAEAAAALAAgAAAAFAAEAAAAMAAgAAAAFAAEAAAANAAgAAAAFAAEAAAAOAAgAAAAFAAEAAAAPAAgAAAAFAAEAAAAQAAgAAAAFAAEAAAARAAgAAAAFAAEAAAASAAgAAAAFAAEAAAATAAgAAAAFAAEAAAAUAAgAAAAFAAEAAAABAAkAAAAFAAEAAAACAAkAAAAFAAEAAAADAAkAAAAFAAEAAAAEAAkAAAAFAAEAAAAFAAkAAAAFAAEAAAAGAAkAAAAFAAEAAAAHAAkAAAAFAAEAAAAIAAkAAAAFAAEAAAAJAAkAAAAFAAEAAAAKAAkAAAAFAAEAAAALAAkAAAAFAAEAAAAMAAkAAAAFAAEAAAANAAkAAAAFAAEAAAAOAAkAAAAFAAEAAAAPAAkAAAAFAAEAAAAQAAkAAAAFAAEAAAARAAkAAAAFAAEAAAASAAkAAAAFAAEAAAATAAkAAAAFAAEAAAAUAAkAAAAFAAEAAAABAAoAAAAFAAEAAAACAAoAAAAFAAEAAAADAAoAAAAFAAEAAAAEAAoAAAAFAAEAAAAFAAoAAAAFAAEAAAAGAAoAAAAFAAEAAAAHAAoAAAAFAAEAAAAIAAoAAAAFAAEAAAAJAAoAAAAFAAEAAAAKAAoAAAAFAAEAAAALAAoAAAAFAAEAAAAMAAoAAAAFAAEAAAANAAoAAAAFAAEAAAAOAAoAAAAFAAEAAAAPAAoAAAAFAAEAAAAQAAoAAAAFAAEAAAARAAoAAAAFAAEAAAASAAoAAAAFAAEAAAATAAoAAAAFAAEAAAAUAAoAAAAFAAEAAAABAAsAAAAFAAEAAAACAAsAAAAFAAEAAAADAAsAAAAFAAEAAAAEAAsAAAAFAAEAAAAFAAsAAAAFAAEAAAAGAAsAAAAFAAEAAAAHAAsAAAAFAAEAAAAIAAsAAAAFAAEAAAAJAAsAAAAFAAEAAAAKAAsAAAAFAAEAAAALAAsAAAAFAAEAAAAMAAsAAAAFAAEAAAANAAsAAAAFAAEAAAAOAAsAAAAFAAEAAAAPAAsAAAAFAAEAAAAQAAsAAAAFAAEAAAARAAsAAAAFAAEAAAASAAsAAAAFAAEAAAATAAsAAAAFAAEAAAAUAAsAAAAFAAEAAAABAAwAAAAFAAEAAAACAAwAAAAFAAEAAAADAAwAAAAFAAEAAAAEAAwAAAAFAAEAAAAFAAwAAAAFAAEAAAAGAAwAAAAFAAEAAAAHAAwAAAAFAAEAAAAIAAwAAAAFAAEAAAAJAAwAAAAFAAEAAAAKAAwAAAAFAAEAAAALAAwAAAAFAAEAAAAMAAwAAAAFAAEAAAANAAwAAAAFAAEAAAAOAAwAAAAFAAEAAAAPAAwAAAAFAAEAAAAQAAwAAAAFAAEAAAARAAwAAAAFAAEAAAASAAwAAAAFAAEAAAATAAwAAAAFAAEAAAAUAAwAAAAFAAEAAAA=")
 tile_set = ExtResource("1_tiles")
 
@@ -73,63 +76,70 @@ shape = SubResource("RectangleShape2D_wall_v")
 position = Vector2(344, 112)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="Decor" type="StaticBody2D" parent="."]
+[node name="Decor" type="StaticBody2D" parent="." unique_id=322236380]
+y_sort_enabled = true
 
-[node name="BigRock" type="Sprite2D" parent="Decor"]
-position = Vector2(32, 188)
+[node name="BigRock" type="Sprite2D" parent="Decor" unique_id=963237308]
+position = Vector2(32, 204)
 texture = ExtResource("10_caveres")
+offset = Vector2(0, -16)
 region_enabled = true
 region_rect = Rect2(32, 48, 32, 32)
 
-[node name="BigRockShape" type="CollisionShape2D" parent="Decor"]
+[node name="BigRockShape" type="CollisionShape2D" parent="Decor" unique_id=798033081]
 position = Vector2(32, 194)
 shape = SubResource("RectangleShape2D_big_rock")
 
-[node name="Rocks" type="Sprite2D" parent="Decor"]
-position = Vector2(258, 112)
+[node name="Rocks" type="Sprite2D" parent="Decor" unique_id=1289343964]
+position = Vector2(258, 120)
 texture = ExtResource("10_caveres")
+offset = Vector2(0, -8)
 region_enabled = true
 region_rect = Rect2(64, 64, 16, 16)
 
-[node name="RocksShape" type="CollisionShape2D" parent="Decor"]
+[node name="RocksShape" type="CollisionShape2D" parent="Decor" unique_id=1477860596]
 position = Vector2(258, 115)
 shape = SubResource("RectangleShape2D_rock")
 
-[node name="OreRock" type="Sprite2D" parent="Decor"]
-position = Vector2(250, 198)
+[node name="OreRock" type="Sprite2D" parent="Decor" unique_id=526588139]
+position = Vector2(250, 206)
 texture = ExtResource("10_caveres")
+offset = Vector2(0, -8)
 region_enabled = true
 region_rect = Rect2(80, 48, 16, 16)
 
-[node name="OreRockShape" type="CollisionShape2D" parent="Decor"]
+[node name="OreRockShape" type="CollisionShape2D" parent="Decor" unique_id=1500055220]
 position = Vector2(250, 201)
 shape = SubResource("RectangleShape2D_rock")
 
-[node name="Pebble" type="Sprite2D" parent="."]
+[node name="Pebble" type="Sprite2D" parent="." unique_id=283918573]
+z_index = -1
 position = Vector2(150, 28)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(64, 48, 16, 16)
 
-[node name="BigMushroom" type="Sprite2D" parent="."]
+[node name="BigMushroom" type="Sprite2D" parent="." unique_id=1819321540]
 position = Vector2(26, 34)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(16, 16, 16, 32)
 
-[node name="OrangeMushroom" type="Sprite2D" parent="."]
+[node name="OrangeMushroom" type="Sprite2D" parent="." unique_id=1625578638]
 position = Vector2(24, 136)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(32, 16, 16, 32)
 
-[node name="Pebble2" type="Sprite2D" parent="."]
+[node name="Pebble2" type="Sprite2D" parent="." unique_id=1172270139]
+z_index = -1
 position = Vector2(176, 198)
 texture = ExtResource("10_caveres")
 region_enabled = true
 region_rect = Rect2(64, 64, 16, 16)
 
 [node name="LightFromHole" type="ColorRect" parent="." unique_id=1302958809]
+z_index = -1
 offset_left = 62.0
 offset_top = 50.0
 offset_right = 82.0
@@ -243,6 +253,7 @@ mouse_filter = 2
 color = Color(0.5, 0.52, 0.58, 1)
 
 [node name="SwitchPuzzle" type="Node2D" parent="." unique_id=1302958834]
+z_index = -1
 script = ExtResource("6_puzzle")
 solution = PackedStringArray("red", "blue", "green", "yellow")
 gate_path = NodePath("../Gate")
@@ -268,6 +279,7 @@ switch_id = "green"
 gem_color = Color(0.3, 0.8, 0.3, 1)
 
 [node name="StoneTablet" parent="." unique_id=1302958839 instance=ExtResource("8_sign")]
+z_index = -1
 position = Vector2(56, 104)
 text = "Words are carved into the stone:
 
@@ -304,6 +316,7 @@ prompt_text = "E: climb down"
 appears_with_flag = "cave_1_switches"
 
 [node name="Hole" type="Node2D" parent="HoleDown" unique_id=882020030]
+z_index = -1
 position = Vector2(0, -24)
 script = ExtResource("5_ladder")
 length = 16.0
@@ -317,7 +330,7 @@ hole_behind = true
 position = Vector2(0, -8.5)
 shape = SubResource("RectangleShape2D_hole")
 
-[node name="HoleDownFromAbove" parent="." instance=ExtResource("4_door")]
+[node name="HoleDownFromAbove" parent="." unique_id=1617998635 instance=ExtResource("4_door")]
 position = Vector2(296, 170)
 target_map = "res://scenes/cave_2.tscn"
 target_spawn = "FromAbove"

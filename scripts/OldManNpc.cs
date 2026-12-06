@@ -6,6 +6,20 @@ using Godot;
 [Tool]
 public partial class OldManNpc : Sign
 {
+	// What he says once the knight reached the level of his quest (Objectives.TargetLevel):
+	// the chest beside his house is the reward.
+	[Export(PropertyHint.MultilineText)] public string quest_done_text { get; set; } =
+		"Look at you! You've grown strong, knight. I can see it.\n\n"
+		+ "That chest beside my house... it's yours now. You've earned it.\n\n"
+		+ "They say the key sleeps under the earth, with a king who has forgotten his name.";
+
+	protected override string text_for(PlayerCombat player)
+	{
+		if (player != null && player.level >= Objectives.TargetLevel && quest_done_text != "")
+			return quest_done_text;
+		return text;
+	}
+
 	// Talking to him is the first objective.
 	protected override void on_read() => SaveGame.SetFlag(Objectives.TalkedToOldManFlag);
 

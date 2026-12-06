@@ -58,9 +58,12 @@ public partial class Sign : Area2D
 			return;
 
 		GetViewport().SetInputAsHandled();
-		box.ShowText(text);
+		box.ShowText(text_for(player_in_range));
 		on_read();
 	}
+
+	// What to show. A sign always shows its text; an NPC can say something else later on.
+	protected virtual string text_for(PlayerCombat player) => text;
 
 	// Called when the player starts reading. A sign does nothing more; an NPC can override it.
 	protected virtual void on_read() { }

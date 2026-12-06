@@ -1,6 +1,6 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://bwpnw3eis27ks"]
 
-[ext_resource type="TileSet" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
+[ext_resource type="TileSet" uid="uid://vg51xfv3jge" path="res://resources/tilesets/cave_tileset.tres" id="1_tiles"]
 [ext_resource type="PackedScene" uid="uid://ctwwqy2ss8gmf" path="res://scenes/world.tscn" id="2_world"]
 [ext_resource type="PackedScene" uid="uid://5xrq7yv6yw5o" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
@@ -12,15 +12,17 @@ size = Vector2(352, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
 size = Vector2(16, 224)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_old_door"]
-size = Vector2(40, 28)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_big_rock"]
 size = Vector2(22, 12)
 
-[node name="OldCave" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_old_door"]
+size = Vector2(40, 28)
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="OldCave" type="Node2D" unique_id=1887279929]
+y_sort_enabled = true
+
+[node name="Background" type="ColorRect" parent="." unique_id=2126719887]
+z_index = -3
 offset_left = -400.0
 offset_top = -300.0
 offset_right = 800.0
@@ -28,31 +30,33 @@ offset_bottom = 600.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Floor" type="TileMapLayer" parent="."]
+[node name="Floor" type="TileMapLayer" parent="." unique_id=620907793]
+z_index = -2
 tile_map_data = PackedByteArray("AAABAAEAAAAFAAEAAAACAAEAAAAFAAEAAAADAAEAAAAFAAEAAAAEAAEAAAAFAAEAAAAFAAEAAAAFAAEAAAAGAAEAAAAFAAEAAAAHAAEAAAAFAAEAAAAIAAEAAAAFAAEAAAAJAAEAAAAFAAEAAAAKAAEAAAAFAAEAAAALAAEAAAAFAAEAAAAMAAEAAAAFAAEAAAANAAEAAAAFAAEAAAAOAAEAAAAFAAEAAAAPAAEAAAAFAAEAAAAQAAEAAAAFAAEAAAARAAEAAAAFAAEAAAASAAEAAAAFAAEAAAATAAEAAAAFAAEAAAAUAAEAAAAFAAEAAAABAAIAAAAFAAEAAAACAAIAAAAFAAEAAAADAAIAAAAFAAEAAAAEAAIAAAAFAAEAAAAFAAIAAAAFAAEAAAAGAAIAAAAFAAEAAAAHAAIAAAAFAAEAAAAIAAIAAAAFAAEAAAAJAAIAAAAFAAEAAAAKAAIAAAAFAAEAAAALAAIAAAAFAAEAAAAMAAIAAAAFAAEAAAANAAIAAAAFAAEAAAAOAAIAAAAFAAEAAAAPAAIAAAAFAAEAAAAQAAIAAAAFAAEAAAARAAIAAAAFAAEAAAASAAIAAAAFAAEAAAATAAIAAAAFAAEAAAAUAAIAAAAFAAEAAAABAAMAAAAFAAEAAAACAAMAAAAFAAEAAAADAAMAAAAFAAEAAAAEAAMAAAAFAAEAAAAFAAMAAAAFAAEAAAAGAAMAAAAFAAEAAAAHAAMAAAAFAAEAAAAIAAMAAAAFAAEAAAAJAAMAAAAFAAEAAAAKAAMAAAAFAAEAAAALAAMAAAAFAAEAAAAMAAMAAAAFAAEAAAANAAMAAAAFAAEAAAAOAAMAAAAFAAEAAAAPAAMAAAAFAAEAAAAQAAMAAAAFAAEAAAARAAMAAAAFAAEAAAASAAMAAAAFAAEAAAATAAMAAAAFAAEAAAAUAAMAAAAFAAEAAAABAAQAAAAFAAEAAAACAAQAAAAFAAEAAAADAAQAAAAFAAEAAAAEAAQAAAAFAAEAAAAFAAQAAAAFAAEAAAAGAAQAAAAFAAEAAAAHAAQAAAAFAAEAAAAIAAQAAAAFAAEAAAAJAAQAAAAFAAEAAAAKAAQAAAAFAAEAAAALAAQAAAAFAAEAAAAMAAQAAAAFAAEAAAANAAQAAAAFAAEAAAAOAAQAAAAFAAEAAAAPAAQAAAAFAAEAAAAQAAQAAAAFAAEAAAARAAQAAAAFAAEAAAASAAQAAAAFAAEAAAATAAQAAAAFAAEAAAAUAAQAAAAFAAEAAAABAAUAAAAFAAEAAAACAAUAAAAFAAEAAAADAAUAAAAFAAEAAAAEAAUAAAAFAAEAAAAFAAUAAAAFAAEAAAAGAAUAAAAFAAEAAAAHAAUAAAAFAAEAAAAIAAUAAAAFAAEAAAAJAAUAAAAFAAEAAAAKAAUAAAAFAAEAAAALAAUAAAAFAAEAAAAMAAUAAAAFAAEAAAANAAUAAAAFAAEAAAAOAAUAAAAFAAEAAAAPAAUAAAAFAAEAAAAQAAUAAAAFAAEAAAARAAUAAAAFAAEAAAASAAUAAAAFAAEAAAATAAUAAAAFAAEAAAAUAAUAAAAFAAEAAAABAAYAAAAFAAEAAAACAAYAAAAFAAEAAAADAAYAAAAFAAEAAAAEAAYAAAAFAAEAAAAFAAYAAAAFAAEAAAAGAAYAAAAFAAEAAAAHAAYAAAAFAAEAAAAIAAYAAAAFAAEAAAAJAAYAAAAFAAEAAAAKAAYAAAAFAAEAAAALAAYAAAAFAAEAAAAMAAYAAAAFAAEAAAANAAYAAAAFAAEAAAAOAAYAAAAFAAEAAAAPAAYAAAAFAAEAAAAQAAYAAAAFAAEAAAARAAYAAAAFAAEAAAASAAYAAAAFAAEAAAATAAYAAAAFAAEAAAAUAAYAAAAFAAEAAAABAAcAAAAFAAEAAAACAAcAAAAFAAEAAAADAAcAAAAFAAEAAAAEAAcAAAAFAAEAAAAFAAcAAAAFAAEAAAAGAAcAAAAFAAEAAAAHAAcAAAAFAAEAAAAIAAcAAAAFAAEAAAAJAAcAAAAFAAEAAAAKAAcAAAAFAAEAAAALAAcAAAAFAAEAAAAMAAcAAAAFAAEAAAANAAcAAAAFAAEAAAAOAAcAAAAFAAEAAAAPAAcAAAAFAAEAAAAQAAcAAAAFAAEAAAARAAcAAAAFAAEAAAASAAcAAAAFAAEAAAATAAcAAAAFAAEAAAAUAAcAAAAFAAEAAAABAAgAAAAFAAEAAAACAAgAAAAFAAEAAAADAAgAAAAFAAEAAAAEAAgAAAAFAAEAAAAFAAgAAAAFAAEAAAAGAAgAAAAFAAEAAAAHAAgAAAAFAAEAAAAIAAgAAAAFAAEAAAAJAAgAAAAFAAEAAAAKAAgAAAAFAAEAAAALAAgAAAAFAAEAAAAMAAgAAAAFAAEAAAANAAgAAAAFAAEAAAAOAAgAAAAFAAEAAAAPAAgAAAAFAAEAAAAQAAgAAAAFAAEAAAARAAgAAAAFAAEAAAASAAgAAAAFAAEAAAATAAgAAAAFAAEAAAAUAAgAAAAFAAEAAAABAAkAAAAFAAEAAAACAAkAAAAFAAEAAAADAAkAAAAFAAEAAAAEAAkAAAAFAAEAAAAFAAkAAAAFAAEAAAAGAAkAAAAFAAEAAAAHAAkAAAAFAAEAAAAIAAkAAAAFAAEAAAAJAAkAAAAFAAEAAAAKAAkAAAAFAAEAAAALAAkAAAAFAAEAAAAMAAkAAAAFAAEAAAANAAkAAAAFAAEAAAAOAAkAAAAFAAEAAAAPAAkAAAAFAAEAAAAQAAkAAAAFAAEAAAARAAkAAAAFAAEAAAASAAkAAAAFAAEAAAATAAkAAAAFAAEAAAAUAAkAAAAFAAEAAAABAAoAAAAFAAEAAAACAAoAAAAFAAEAAAADAAoAAAAFAAEAAAAEAAoAAAAFAAEAAAAFAAoAAAAFAAEAAAAGAAoAAAAFAAEAAAAHAAoAAAAFAAEAAAAIAAoAAAAFAAEAAAAJAAoAAAAFAAEAAAAKAAoAAAAFAAEAAAALAAoAAAAFAAEAAAAMAAoAAAAFAAEAAAANAAoAAAAFAAEAAAAOAAoAAAAFAAEAAAAPAAoAAAAFAAEAAAAQAAoAAAAFAAEAAAARAAoAAAAFAAEAAAASAAoAAAAFAAEAAAATAAoAAAAFAAEAAAAUAAoAAAAFAAEAAAABAAsAAAAFAAEAAAACAAsAAAAFAAEAAAADAAsAAAAFAAEAAAAEAAsAAAAFAAEAAAAFAAsAAAAFAAEAAAAGAAsAAAAFAAEAAAAHAAsAAAAFAAEAAAAIAAsAAAAFAAEAAAAJAAsAAAAFAAEAAAAKAAsAAAAFAAEAAAALAAsAAAAFAAEAAAAMAAsAAAAFAAEAAAANAAsAAAAFAAEAAAAOAAsAAAAFAAEAAAAPAAsAAAAFAAEAAAAQAAsAAAAFAAEAAAARAAsAAAAFAAEAAAASAAsAAAAFAAEAAAATAAsAAAAFAAEAAAAUAAsAAAAFAAEAAAABAAwAAAAFAAEAAAACAAwAAAAFAAEAAAADAAwAAAAFAAEAAAAEAAwAAAAFAAEAAAAFAAwAAAAFAAEAAAAGAAwAAAAFAAEAAAAHAAwAAAAFAAEAAAAIAAwAAAAFAAEAAAAJAAwAAAAFAAEAAAAKAAwAAAAFAAEAAAALAAwAAAAFAAEAAAAMAAwAAAAFAAEAAAANAAwAAAAFAAEAAAAOAAwAAAAFAAEAAAAPAAwAAAAFAAEAAAAQAAwAAAAFAAEAAAARAAwAAAAFAAEAAAASAAwAAAAFAAEAAAATAAwAAAAFAAEAAAAUAAwAAAAFAAEAAAA=")
 tile_set = ExtResource("1_tiles")
 
-[node name="Walls" type="StaticBody2D" parent="."]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=136069490]
 
-[node name="Top" type="CollisionShape2D" parent="Walls"]
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=21147919]
 position = Vector2(176, 8)
 shape = SubResource("RectangleShape2D_wall_h")
 
-[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=1073480180]
 position = Vector2(176, 216)
 shape = SubResource("RectangleShape2D_wall_h")
 
-[node name="Left" type="CollisionShape2D" parent="Walls"]
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=732224028]
 position = Vector2(8, 112)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="Right" type="CollisionShape2D" parent="Walls"]
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=786132038]
 position = Vector2(344, 112)
 shape = SubResource("RectangleShape2D_wall_v")
 
-[node name="Rubble" type="Node2D" parent="."]
+[node name="Rubble" type="Node2D" parent="." unique_id=104351432]
+z_index = -1
 
-[node name="Rock1" type="ColorRect" parent="Rubble"]
+[node name="Rock1" type="ColorRect" parent="Rubble" unique_id=1826493824]
 offset_left = 52.0
 offset_top = 40.0
 offset_right = 62.0
@@ -60,7 +64,7 @@ offset_bottom = 47.0
 mouse_filter = 2
 color = Color(0.3, 0.24, 0.2, 1)
 
-[node name="Rock2" type="ColorRect" parent="Rubble"]
+[node name="Rock2" type="ColorRect" parent="Rubble" unique_id=635186896]
 offset_left = 64.0
 offset_top = 44.0
 offset_right = 69.0
@@ -68,7 +72,7 @@ offset_bottom = 48.0
 mouse_filter = 2
 color = Color(0.36, 0.29, 0.24, 1)
 
-[node name="Rock3" type="ColorRect" parent="Rubble"]
+[node name="Rock3" type="ColorRect" parent="Rubble" unique_id=139599951]
 offset_left = 282.0
 offset_top = 150.0
 offset_right = 293.0
@@ -76,7 +80,7 @@ offset_bottom = 158.0
 mouse_filter = 2
 color = Color(0.3, 0.24, 0.2, 1)
 
-[node name="Rock4" type="ColorRect" parent="Rubble"]
+[node name="Rock4" type="ColorRect" parent="Rubble" unique_id=910322049]
 offset_left = 274.0
 offset_top = 156.0
 offset_right = 280.0
@@ -84,7 +88,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.36, 0.29, 0.24, 1)
 
-[node name="Rock5" type="ColorRect" parent="Rubble"]
+[node name="Rock5" type="ColorRect" parent="Rubble" unique_id=705354808]
 offset_left = 96.0
 offset_top = 168.0
 offset_right = 103.0
@@ -92,49 +96,53 @@ offset_bottom = 173.0
 mouse_filter = 2
 color = Color(0.33, 0.26, 0.22, 1)
 
-[node name="Decor" type="StaticBody2D" parent="."]
+[node name="Decor" type="StaticBody2D" parent="." unique_id=658533116]
+y_sort_enabled = true
 
-[node name="BigRock" type="Sprite2D" parent="Decor"]
-position = Vector2(64, 120)
+[node name="BigRock" type="Sprite2D" parent="Decor" unique_id=49431646]
+position = Vector2(64, 136)
 texture = ExtResource("5_caveres")
+offset = Vector2(0, -16)
 region_enabled = true
 region_rect = Rect2(32, 48, 32, 32)
 
-[node name="BigRockShape" type="CollisionShape2D" parent="Decor"]
+[node name="BigRockShape" type="CollisionShape2D" parent="Decor" unique_id=425803532]
 position = Vector2(64, 126)
 shape = SubResource("RectangleShape2D_big_rock")
 
-[node name="BigRock2" type="Sprite2D" parent="Decor"]
-position = Vector2(296, 76)
+[node name="BigRock2" type="Sprite2D" parent="Decor" unique_id=1808201464]
+position = Vector2(296, 92)
 texture = ExtResource("5_caveres")
+offset = Vector2(0, -16)
 region_enabled = true
 region_rect = Rect2(32, 48, 32, 32)
 
-[node name="BigRock2Shape" type="CollisionShape2D" parent="Decor"]
+[node name="BigRock2Shape" type="CollisionShape2D" parent="Decor" unique_id=1596234166]
 position = Vector2(296, 82)
 shape = SubResource("RectangleShape2D_big_rock")
 
-[node name="DarkRock" type="Sprite2D" parent="."]
+[node name="DarkRock" type="Sprite2D" parent="." unique_id=1180095127]
+z_index = -1
 position = Vector2(232, 186)
 texture = ExtResource("5_caveres")
 region_enabled = true
 region_rect = Rect2(80, 64, 16, 16)
 
-[node name="Mushroom" type="Sprite2D" parent="."]
+[node name="Mushroom" type="Sprite2D" parent="." unique_id=2025923882]
 position = Vector2(130, 36)
 texture = ExtResource("5_caveres")
 region_enabled = true
 region_rect = Rect2(16, 16, 16, 32)
 
-[node name="Mushroom2" type="Sprite2D" parent="."]
+[node name="Mushroom2" type="Sprite2D" parent="." unique_id=849869739]
 position = Vector2(222, 36)
 texture = ExtResource("5_caveres")
 region_enabled = true
 region_rect = Rect2(32, 16, 16, 32)
 
-[node name="OldDoorLook" type="Node2D" parent="."]
+[node name="OldDoorLook" type="Node2D" parent="." unique_id=1315487771]
 
-[node name="Frame" type="ColorRect" parent="OldDoorLook"]
+[node name="Frame" type="ColorRect" parent="OldDoorLook" unique_id=792870008]
 offset_left = 154.0
 offset_top = 16.0
 offset_right = 198.0
@@ -142,7 +150,7 @@ offset_bottom = 58.0
 mouse_filter = 2
 color = Color(0.18, 0.14, 0.11, 1)
 
-[node name="Metal" type="ColorRect" parent="OldDoorLook"]
+[node name="Metal" type="ColorRect" parent="OldDoorLook" unique_id=1172981068]
 offset_left = 158.0
 offset_top = 20.0
 offset_right = 194.0
@@ -150,7 +158,7 @@ offset_bottom = 58.0
 mouse_filter = 2
 color = Color(0.34, 0.36, 0.41, 1)
 
-[node name="Seam" type="ColorRect" parent="OldDoorLook"]
+[node name="Seam" type="ColorRect" parent="OldDoorLook" unique_id=492946414]
 offset_left = 175.0
 offset_top = 20.0
 offset_right = 177.0
@@ -158,7 +166,7 @@ offset_bottom = 58.0
 mouse_filter = 2
 color = Color(0.16, 0.16, 0.2, 1)
 
-[node name="BandTop" type="ColorRect" parent="OldDoorLook"]
+[node name="BandTop" type="ColorRect" parent="OldDoorLook" unique_id=1213614801]
 offset_left = 158.0
 offset_top = 27.0
 offset_right = 194.0
@@ -166,7 +174,7 @@ offset_bottom = 29.0
 mouse_filter = 2
 color = Color(0.22, 0.23, 0.27, 1)
 
-[node name="BandBottom" type="ColorRect" parent="OldDoorLook"]
+[node name="BandBottom" type="ColorRect" parent="OldDoorLook" unique_id=7046033]
 offset_left = 158.0
 offset_top = 50.0
 offset_right = 194.0
@@ -174,7 +182,7 @@ offset_bottom = 52.0
 mouse_filter = 2
 color = Color(0.22, 0.23, 0.27, 1)
 
-[node name="Rust1" type="ColorRect" parent="OldDoorLook"]
+[node name="Rust1" type="ColorRect" parent="OldDoorLook" unique_id=1134202963]
 offset_left = 160.0
 offset_top = 44.0
 offset_right = 165.0
@@ -182,7 +190,7 @@ offset_bottom = 48.0
 mouse_filter = 2
 color = Color(0.47, 0.29, 0.18, 1)
 
-[node name="Rust2" type="ColorRect" parent="OldDoorLook"]
+[node name="Rust2" type="ColorRect" parent="OldDoorLook" unique_id=899814474]
 offset_left = 187.0
 offset_top = 31.0
 offset_right = 191.0
@@ -190,7 +198,7 @@ offset_bottom = 34.0
 mouse_filter = 2
 color = Color(0.47, 0.29, 0.18, 1)
 
-[node name="SerpentRing" type="ColorRect" parent="OldDoorLook"]
+[node name="SerpentRing" type="ColorRect" parent="OldDoorLook" unique_id=950423906]
 offset_left = 171.0
 offset_top = 35.0
 offset_right = 181.0
@@ -198,7 +206,7 @@ offset_bottom = 45.0
 mouse_filter = 2
 color = Color(0.82, 0.66, 0.3, 1)
 
-[node name="Keyhole" type="ColorRect" parent="OldDoorLook"]
+[node name="Keyhole" type="ColorRect" parent="OldDoorLook" unique_id=1128774552]
 offset_left = 174.0
 offset_top = 38.0
 offset_right = 178.0
@@ -206,7 +214,7 @@ offset_bottom = 42.0
 mouse_filter = 2
 color = Color(0.05, 0.05, 0.07, 1)
 
-[node name="LightUnderDoor" type="ColorRect" parent="OldDoorLook"]
+[node name="LightUnderDoor" type="ColorRect" parent="OldDoorLook" unique_id=1825629621]
 offset_left = 160.0
 offset_top = 58.0
 offset_right = 192.0
@@ -214,13 +222,13 @@ offset_bottom = 60.0
 mouse_filter = 2
 color = Color(1, 0.97, 0.85, 0.55)
 
-[node name="OldDoorBody" type="StaticBody2D" parent="."]
+[node name="OldDoorBody" type="StaticBody2D" parent="." unique_id=852566024]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OldDoorBody"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OldDoorBody" unique_id=995465685]
 position = Vector2(176, 44)
 shape = SubResource("RectangleShape2D_old_door")
 
-[node name="OldDoor" parent="." instance=ExtResource("4_door")]
+[node name="OldDoor" parent="." unique_id=116518207 instance=ExtResource("4_door")]
 position = Vector2(176, 64)
 target_map = "res://scenes/the_end.tscn"
 prompt_text = "E: open"
@@ -233,7 +241,8 @@ unlock_text = "The iron key fits. The serpent turns, and the door swings open.
 White light pours out."
 fade_to_white = true
 
-[node name="ExitLight" type="ColorRect" parent="."]
+[node name="ExitLight" type="ColorRect" parent="." unique_id=243789220]
+z_index = -1
 offset_left = 166.0
 offset_top = 203.0
 offset_right = 186.0
@@ -241,20 +250,20 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.55, 0.7, 0.45, 0.6)
 
-[node name="ExitToForest" parent="." instance=ExtResource("4_door")]
+[node name="ExitToForest" parent="." unique_id=1980082131 instance=ExtResource("4_door")]
 position = Vector2(176, 204)
 target_map = "res://scenes/Game.tscn"
 target_spawn = "FromOldCave"
 prompt_text = "E: go outside"
 
-[node name="FromForest" type="Marker2D" parent="."]
+[node name="FromForest" type="Marker2D" parent="." unique_id=568296370]
 position = Vector2(176, 190)
 
-[node name="World" parent="." instance=ExtResource("2_world")]
+[node name="World" parent="." unique_id=1871046777 instance=ExtResource("2_world")]
 area_name = "Old Cave"
 
-[node name="Player" parent="." instance=ExtResource("3_player")]
+[node name="Player" parent="." unique_id=523066954 instance=ExtResource("3_player")]
 position = Vector2(176, 132)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=639053461]
 zoom = Vector2(4, 4)
