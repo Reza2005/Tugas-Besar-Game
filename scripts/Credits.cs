@@ -41,6 +41,7 @@ public partial class Credits : Control
 		"## Music",
 		"\"Time for Adventure\" by Brackeys and Sofia Thirslund (CC0)",
 		"\"For You (Instrumental)\" - source to be confirmed",
+		"\"Dark Atmosphere to Synth\" (Dystopian) - Music by Tim Beek",
 		"",
 		"## Sound",
 		"Sound effects by Brackeys and Asbjorn Thirslund (CC0)",
