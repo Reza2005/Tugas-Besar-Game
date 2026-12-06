@@ -12,11 +12,16 @@ public partial class Chest : Area2D
 	[Export] public string flag_name { get; set; } = "";
 	[Export(PropertyHint.MultilineText)] public string found_text { get; set; } = "A warm light rises from the chest and flows into you.";
 
+	// Optional sprite from the map's own sheet (e.g. the chest in forest_ [resources].png),
+	// drawn instead of the chest drawn in code. Its bottom edge sits 2 px below the node.
+	[Export] public Texture2D sprite_texture { get; set; }
+	[Export] public Rect2 sprite_region { get; set; }
+
 	private bool opened;
 	private bool fading;
 	private PlayerCombat player_in_range;
 	private Label prompt;
-	private MessageBox box;
+	protected MessageBox box;
 
 	public override void _Ready()
 	{
@@ -71,8 +76,12 @@ public partial class Chest : Area2D
 			return;
 
 		GetViewport().SetInputAsHandled();
-		open(player_in_range);
+		if (try_open(player_in_range))
+			open(player_in_range);
 	}
+
+	// A chest that is locked for now can say why here and return false.
+	protected virtual bool try_open(PlayerCombat player) => true;
 
 	private void open(PlayerCombat player)
 	{
@@ -115,6 +124,13 @@ public partial class Chest : Area2D
 
 	public override void _Draw()
 	{
+		if (sprite_texture != null && sprite_region.Size != Vector2.Zero)
+		{
+			var size = sprite_region.Size;
+			DrawTextureRectRegion(sprite_texture, new Rect2(-size.X / 2f, 2f - size.Y, size.X, size.Y), sprite_region);
+			return;
+		}
+
 		var wood = new Color(0.55f, 0.34f, 0.17f);
 		var wood_dark = new Color(0.33f, 0.19f, 0.09f);
 		var gold = new Color(0.95f, 0.78f, 0.25f);

@@ -21,8 +21,11 @@ public static class Objectives
 	private const string Cave2 = "res://scenes/cave_2.tscn";
 	private const string Library = "res://scenes/secret_library.tscn";
 
-	// The old man tells the knight to beat slimes; this is the level the objective asks for.
-	public const int TargetLevel = 3;
+	// The old man's quest: grow to this level. The King Slime is too strong below it.
+	// Reaching it also opens the old man's chest (OldMansChest).
+	public const int TargetLevel = 4;
+	// Index of that quest in the steps below.
+	private const int LevelStep = 1;
 
 	// Flags set only for the objectives (the rest come from the puzzles, chest, boss and key).
 	public const string TalkedToOldManFlag = "talked_old_man";
@@ -56,9 +59,11 @@ public static class Objectives
 		},
 		new()
 		{
-			text = player => $"Beat slimes to grow stronger (Lv {Mathf.Min(player.level, TargetLevel)}/{TargetLevel}).",
+			// Kept vague on purpose and without an arrow: the player finds their own way to grow.
+			text = player => $"Grow stronger (Lv {Mathf.Min(player.level, TargetLevel)}/{TargetLevel}).\n"
+				+ "Hint: defeating enemies and opening chests makes you stronger.",
 			done = player => player.level >= TargetLevel,
-			targets = () => new() { { OldCave, "ExitToForest" }, { Forest, NearestSlime }, { House, "ExitDoor" } }
+			targets = () => new()
 		},
 		new()
 		{
@@ -156,12 +161,27 @@ public static class Objectives
 
 	private static int current_index(PlayerCombat player)
 	{
+		// The furthest story step done. The level quest is left out: it is not a place
+		// on the path, the player can reach it at any time.
+		var furthest = -1;
 		for (var i = steps.Length - 1; i >= 0; i--)
 		{
-			if (steps[i].done(player))
-				return Mathf.Min(i + 1, steps.Length - 1);
+			if (i != LevelStep && steps[i].done(player))
+			{
+				furthest = i;
+				break;
+			}
 		}
-		return 0;
+
+		// Once the old man gave his quest, it stays the objective until it is done, even for
+		// a player who explores ahead (caves, puzzles) first: the King Slime needs that level.
+		if (furthest >= 0 && !steps[LevelStep].done(player) && !SaveGame.HasFlag("king_slime_defeated"))
+			return LevelStep;
+
+		var next = furthest + 1;
+		if (next == LevelStep)
+			next++;
+		return Mathf.Min(next, steps.Length - 1);
 	}
 
 	// The current objective's text, and the node on this map the arrow should point at

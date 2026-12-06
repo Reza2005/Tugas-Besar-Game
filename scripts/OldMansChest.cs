@@ -1,0 +1,141 @@
+using Godot;
+
+// The chest beside the old man's house. It is his reward for his quest (reach
+// Objectives.TargetLevel). Before that, trying to open it plays a short scene: the knight
+// freezes, a "!" pops over the old man, he walks over and scolds the knight, then walks back.
+// After the first time on a visit he only shouts from where he stands.
+// Once the knight has the level, it opens like any chest.
+[Tool]
+public partial class OldMansChest : Chest
+{
+	[Export] public NodePath old_man_path { get; set; } = "../OldMan";
+
+	[Export(PropertyHint.MultilineText)] public string scold_text { get; set; } =
+		"OLD MAN: Hey! Hands off my chest, young knight!\n\n"
+		+ "That isn't yours... not yet.\n\n"
+		+ "Grow stronger first. Come back when you've reached level 4, and then we'll talk.";
+
+	[Export(PropertyHint.MultilineText)] public string scold_again_text { get; set; } =
+		"OLD MAN: I can see you from here, you know!\n\n"
+		+ "Not until you're stronger.";
+
+	private const float WalkSpeed = 45f;
+	// How far below the knight the old man stops.
+	private const float StopDistance = 20f;
+
+	private bool in_scene;
+	private bool scolded_this_visit;
+
+	protected override bool try_open(PlayerCombat player)
+	{
+		if (player.level >= Objectives.TargetLevel)
+			return true;
+
+		if (!in_scene)
+			play_scold(player);
+		return false;
+	}
+
+	private void play_scold(PlayerCombat player)
+	{
+		var knight = player.GetParent<Node2D>();
+		var old_man = GetNodeOrNull<Node2D>(old_man_path);
+		in_scene = true;
+
+		// The knight stands still for the whole scene.
+		knight.SetPhysicsProcess(false);
+		if (knight is CharacterBody2D character)
+			character.Velocity = Vector2.Zero;
+		knight.GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D")?.Play("idle");
+
+		if (old_man == null)
+		{
+			say(scold_text, () => finish(knight));
+			return;
+		}
+
+		var walk = !scolded_this_visit;
+		scolded_this_visit = true;
+		var home = old_man.GlobalPosition;
+
+		// While he walks, he doesn't block the knight and doesn't offer "talk".
+		var old_body = old_man.GetNodeOrNull<CollisionObject2D>("Body");
+		var body_layer = old_body?.CollisionLayer ?? 0;
+		if (old_body != null)
+			old_body.CollisionLayer = 0;
+		if (old_man is Area2D area)
+			area.SetDeferred(Area2D.PropertyName.Monitoring, false);
+
+		var tween = CreateTween();
+		tween.TweenCallback(Callable.From(() => pop_exclamation(old_man)));
+		tween.TweenInterval(0.6);
+
+		Vector2 spot = home;
+		if (walk)
+		{
+			// Stop just below the knight: the chest stands against the house, so a spot to the
+			// left would put him inside its wall.
+			spot = knight.GlobalPosition + new Vector2(0f, StopDistance);
+			tween.TweenProperty(old_man, "global_position", spot, home.DistanceTo(spot) / WalkSpeed);
+		}
+
+		tween.TweenCallback(Callable.From(() => say(walk ? scold_text : scold_again_text, () =>
+		{
+			var back = CreateTween();
+			if (walk)
+				back.TweenProperty(old_man, "global_position", home, home.DistanceTo(spot) / WalkSpeed);
+			back.TweenCallback(Callable.From(() =>
+			{
+				if (old_body != null)
+					old_body.CollisionLayer = body_layer;
+				if (old_man is Area2D a)
+					a.Monitoring = true;
+				finish(knight);
+			}));
+		})));
+	}
+
+	// Shows the text in the chest's box and calls then() once it is closed.
+	private void say(string text, System.Action then)
+	{
+		void on_closed()
+		{
+			box.Closed -= on_closed;
+			then();
+		}
+		box.Closed += on_closed;
+		box.ShowText(text);
+	}
+
+	private void finish(Node2D knight)
+	{
+		knight.SetPhysicsProcess(true);
+		in_scene = false;
+	}
+
+	// A "!" that pops up over the old man's head and fades.
+	private static void pop_exclamation(Node2D old_man)
+	{
+		var mark = new Label
+		{
+			Text = "!",
+			ZIndex = 20,
+			HorizontalAlignment = HorizontalAlignment.Center,
+			Position = new Vector2(-10f, -34f),
+			Size = new Vector2(80f, 40f),
+			Scale = new Vector2(0.25f, 0.25f)
+		};
+		mark.AddThemeFontSizeOverride("font_size", 36);
+		mark.AddThemeColorOverride("font_color", new Color(1f, 0.85f, 0.3f));
+		mark.AddThemeColorOverride("font_outline_color", Colors.Black);
+		mark.AddThemeConstantOverride("outline_size", 10);
+		old_man.AddChild(mark);
+
+		var tween = mark.CreateTween();
+		tween.TweenProperty(mark, "position:y", -38f, 0.12).SetEase(Tween.EaseType.Out);
+		tween.TweenProperty(mark, "position:y", -34f, 0.12).SetEase(Tween.EaseType.In);
+		tween.TweenInterval(0.9);
+		tween.TweenProperty(mark, "modulate:a", 0f, 0.3);
+		tween.TweenCallback(Callable.From(mark.QueueFree));
+	}
+}
