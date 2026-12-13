@@ -1,47 +1,59 @@
 # OROUBOROS
 
-A top-down, turn-based 2.5D RPG inspired by the original Pokémon games. Made for the Tugas Besar of Pemrograman Game (TSK1624512).
+RPG turn-based 2D bergaya pixel art dengan eksplorasi tampak atas, terinspirasi J-RPG lama. Dibuat untuk Tugas Besar Pemrograman Game (TSK1624512), Kelompok 3.
 
-## Team
+## Core gameplay loop
 
-Trello board members: Farras Sheehan, Frin, M. Reswara Suryawan, Arga Mulyana Saputra.
+Pemain menjelajahi peta dan dikejar slime. Bila tertangkap, battle bergiliran dimulai, dan pemain memilih Attack, Guard, atau Retreat. Menang battle memberi XP untuk naik level. HP dipulihkan di api unggun, yang sekaligus menyimpan game. Setelah itu pemain kembali menjelajah dan turun ke gua untuk memecahkan puzzle switch, sampai King Slime dikalahkan dan pintu besi di Old Cave terbuka.
 
-Roles (temporary split):
+1. **Jelajah:** berjalan atau sprint, mengikuti objective di kanan atas.
+2. **Bertemu:** slime melihat ksatria, muncul tanda "!", lalu slime mengejar. Bila tertangkap, battle dimulai.
+3. **Bertarung:** Attack, Guard (3 kali per battle), atau Retreat.
+4. **Pulih:** istirahat di api unggun untuk memulihkan HP dan menyimpan game.
+5. **Ulang:** kembali menjelajah dengan level lebih tinggi. Bila HP habis, layar Game Over menampilkan ringkasan main, dan Play Again memuat save terakhir.
 
-| Person | Role |
+## Engine
+
+- Godot 4.7.2 (.NET)
+- C# di .NET 8. Semua script ditulis dalam C#, tanpa GDScript.
+
+## Kontrol
+
+| Aksi | Keyboard / mouse |
 | --- | --- |
-| Arga | Fighting Mechanics |
-| Farras | Quest Tracking & Shop mechanics |
-| Reswara | Map Design, Exploration & Puzzle |
-| Faiz | UI, Story & Sprite (helping out, not an official group member) |
+| Bergerak | W A S D atau tombol panah (juga D-pad atau stik kiri gamepad) |
+| Sprint | Tahan Shift sambil bergerak |
+| Interaksi (bicara, buka peti, pintu, tangga, istirahat dan simpan) | E |
+| Jeda | Esc |
+| Attack, Guard, Retreat | Klik tombol dengan mouse |
+| Menu | Klik mouse |
 
-## Tech stack
+## Build
 
-- Godot 4.7.2 (.NET build)
-- C# on .NET 8. Every script is C#, with no GDScript.
+Build Windows (ZIP): *tautan menyusul*.
 
-## Running the game
+Menjalankan dari source:
 
-1. Install the .NET build of Godot 4.7.2 and the .NET 8 SDK.
-2. Open `project.godot` in Godot.
-3. Press Play.
+1. Pasang Godot 4.7.2 versi .NET dan .NET 8 SDK.
+2. Buka `project.godot` di Godot.
+3. Tekan Play.
 
-## Current progress
+## Pembagian peran
 
-Working now:
+| Anggota | Peran |
+| --- | --- |
+| Arga Mulyana Saputra | Fighting mechanics |
+| Farras Sheehan Arnantyo | Quest tracking dan shop |
+| Muhamad Reswara Suryawan | Desain map, eksplorasi, dan puzzle |
 
-- Map exploration with collision against water and the bridge, item pickup and obstacle interaction
-- Turn-based combat against slimes: Attack, Block (limited Guard uses) and Flee
-- Title screen, file select with three save slots, pause menu and settings
-- Menu and battle music
-- Campfire that heals and saves the game
-- XP and levels
-- Doors into a house interior, a pitfall that drops into a cave, and a floor-switch puzzle with a chest
+## Kanban
 
-Still to do: see [docs/ROADMAP.md](docs/ROADMAP.md). Ideas nobody has picked up yet are in [docs/IDEAS.md](docs/IDEAS.md).
+Papan proyek: https://github.com/users/Reza2005/projects/2
 
-## Workflow
+Kartu bergerak lewat kolom Brainstorm → Tasks → Test (diperiksa anggota lain) → Ready For Deployment (selesai).
 
-Tasks move across the project board like this:
+## Dokumen
 
-Brainstorm → Tasks → Test (someone else checks it) → Ready For Deployment (done)
+- Catatan perubahan GDD: [docs/CHANGELOG-GDD.md](docs/CHANGELOG-GDD.md)
+- Kredit aset: [CREDITS.md](CREDITS.md)
+- Daftar fitur dari papan lama: [docs/ROADMAP.md](docs/ROADMAP.md), ide yang belum diambil: [docs/IDEAS.md](docs/IDEAS.md)
