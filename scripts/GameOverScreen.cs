@@ -12,6 +12,7 @@ public partial class GameOverScreen : Control
 		if (content == null)
 			return;
 
+		add_summary(content);
 		content.Modulate = new Color(1f, 1f, 1f, 0f);
 
 		// An invisible cover on top catches clicks until the buttons have faded in.
@@ -23,5 +24,28 @@ public partial class GameOverScreen : Control
 		tween.TweenProperty(content, "modulate:a", 1.0, FadeInSeconds)
 			.SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
 		tween.TweenCallback(Callable.From(cover.QueueFree));
+	}
+
+	// The final result (time played, enemies defeated, level, total XP) under GAME OVER.
+	private static void add_summary(Control content)
+	{
+		var column = content.GetNodeOrNull<VBoxContainer>("VBoxContainer");
+		if (column == null)
+			return;
+
+		var summary = new Label
+		{
+			Name = "Summary",
+			Text = RunStats.Summary(),
+			HorizontalAlignment = HorizontalAlignment.Center,
+			SizeFlagsHorizontal = SizeFlags.ShrinkCenter
+		};
+		summary.AddThemeColorOverride("font_color", new Color(0.957f, 0.918f, 0.824f));
+		summary.AddThemeColorOverride("font_outline_color", Colors.Black);
+		summary.AddThemeConstantOverride("outline_size", 6);
+		summary.AddThemeFontSizeOverride("font_size", 20);
+		column.AddChild(summary);
+		// Right under the GAME OVER title.
+		column.MoveChild(summary, 1);
 	}
 }

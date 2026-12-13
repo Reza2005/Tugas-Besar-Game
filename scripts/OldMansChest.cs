@@ -44,11 +44,10 @@ public partial class OldMansChest : Chest
 		// He is talking, so his talk song plays (see OldManNpc).
 		AudioManager.Instance?.PlayTalkMusic();
 
-		// The knight stands still for the whole scene.
+		// The knight stands still for the whole scene (his AnimationTree switches to idle).
 		knight.SetPhysicsProcess(false);
 		if (knight is CharacterBody2D character)
 			character.Velocity = Vector2.Zero;
-		knight.GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D")?.Play("idle");
 
 		if (old_man == null)
 		{

@@ -78,6 +78,10 @@ public partial class TheEnd : Control
 		var line = make_label("\"So it was, and so it will be.\"", font, 22, ink);
 		column.AddChild(line);
 
+		// The final result: time played, enemies defeated, level, total XP.
+		var summary = make_label(RunStats.Summary(), font, 16, ink);
+		column.AddChild(summary);
+
 		var hint = make_label("E: continue", font, 16, ink);
 		hint.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomRight);
 		hint.OffsetLeft = -260f;
@@ -94,6 +98,7 @@ public partial class TheEnd : Control
 
 		title.Modulate = new Color(1f, 1f, 1f, 0f);
 		line.Modulate = new Color(1f, 1f, 1f, 0f);
+		summary.Modulate = new Color(1f, 1f, 1f, 0f);
 		hint.Modulate = new Color(1f, 1f, 1f, 0f);
 
 		intro = CreateTween();
@@ -101,6 +106,7 @@ public partial class TheEnd : Control
 		intro.TweenProperty(title, "modulate:a", 1.0, 2.0);
 		intro.TweenInterval(1.0);
 		intro.TweenProperty(line, "modulate:a", 1.0, 1.5);
+		intro.TweenProperty(summary, "modulate:a", 1.0, 1.0);
 		intro.TweenCallback(Callable.From(() => can_leave = true));
 		intro.TweenProperty(hint, "modulate:a", 0.6, 0.8);
 		intro.TweenInterval(HoldSeconds);
