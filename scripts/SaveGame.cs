@@ -28,6 +28,7 @@ public static class SaveGame
 		public int xp;
 		public int hp; // 0 = full HP
 		public double play_seconds;
+		public int enemies_defeated;
 
 		// Where the player appears: a saved position, or else a Marker2D in the map with this name.
 		public Vector2 position;
@@ -128,6 +129,7 @@ public static class SaveGame
 			xp = player.xp,
 			hp = player.currentHP,
 			play_seconds = PlaySeconds,
+			enemies_defeated = RunStats.EnemiesDefeated,
 			position = position,
 			use_position = true,
 			flags = world_flags.ToArray()
@@ -146,6 +148,7 @@ public static class SaveGame
 			map_path = config.GetValue("save", "map", FirstMapPath).AsString(),
 			area = config.GetValue("save", "area", "").AsString(),
 			play_seconds = Mathf.Max(0.0, config.GetValue("save", "play_seconds", 0.0).AsDouble()),
+			enemies_defeated = Mathf.Max(0, config.GetValue("save", "enemies_defeated", 0).AsInt32()),
 			level = Mathf.Max(1, config.GetValue("player", "level", 1).AsInt32()),
 			xp = Mathf.Max(0, config.GetValue("player", "xp", 0).AsInt32()),
 			hp = config.GetValue("player", "hp", 0).AsInt32(),
@@ -184,6 +187,7 @@ public static class SaveGame
 
 		pending = data;
 		start_clock(data.play_seconds);
+		RunStats.EnemiesDefeated = data.enemies_defeated;
 		SlimeEnemy.ForgetAllDefeated();
 		ObjectiveGuide.ResetShown(false);
 		world_flags.Clear();
@@ -198,6 +202,7 @@ public static class SaveGame
 		CurrentSlot = slot;
 		pending = null;
 		start_clock(0.0);
+		RunStats.EnemiesDefeated = 0;
 		SlimeEnemy.ForgetAllDefeated();
 		ObjectiveGuide.ResetShown(true);
 		world_flags.Clear();
@@ -262,6 +267,7 @@ public static class SaveGame
 		config.SetValue("save", "map", data.map_path);
 		config.SetValue("save", "area", data.area);
 		config.SetValue("save", "play_seconds", data.play_seconds);
+		config.SetValue("save", "enemies_defeated", data.enemies_defeated);
 		config.SetValue("player", "level", data.level);
 		config.SetValue("player", "xp", data.xp);
 		config.SetValue("player", "hp", data.hp);

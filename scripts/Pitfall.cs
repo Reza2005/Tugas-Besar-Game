@@ -30,8 +30,8 @@ public partial class Pitfall : Area2D
 		if (body is CharacterBody2D character)
 			character.Velocity = Vector2.Zero;
 
+		// With physics off, the knight's AnimationTree switches to idle by itself.
 		var sprite = body.GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
-		sprite?.Play("idle");
 		AudioManager.Instance?.PlayStream(SfxSynth.FallWhistle());
 
 		// Slide to the middle of the hole, then sink into it: spinning, shrinking and going dark.

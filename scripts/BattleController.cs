@@ -268,6 +268,10 @@ public partial class BattleController : Control
 		if (player != null)
 		{
 			player.in_battle = false;
+			// The slime walks home and leaves the knight alone for a moment, so it doesn't
+			// catch them again right after they got away.
+			if (player.current_enemy is SlimeEnemy slime && GodotObject.IsInstanceValid(slime))
+				slime.on_knight_retreated();
 			player.current_enemy = null;
 		}
 		QueueFree();
@@ -356,6 +360,7 @@ public partial class BattleController : Control
 	private async Task win_battle()
 	{
 		txt_label.Text = $"You defeated the {enemy_name}!";
+		RunStats.EnemiesDefeated++;
 		fade_out(enemy_texture);
 		AudioManager.Instance?.PlaySfx("explosion");
 		await wait_seconds(1.2);

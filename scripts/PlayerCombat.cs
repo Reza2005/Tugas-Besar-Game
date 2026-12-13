@@ -63,6 +63,10 @@ public partial class PlayerCombat : Node
 			Callable.From(() => Pitfall.PlayLanding(body)).CallDeferred();
 	}
 
+	// Dying, going through a door or reaching the ending all remove the knight, so this is
+	// where the Game Over / THE END summary gets his last numbers.
+	public override void _ExitTree() => RunStats.Capture(this);
+
 	public void start_battle(EnemyData enemy, Node source = null)
 	{
 		if (in_battle || enemy == null)
