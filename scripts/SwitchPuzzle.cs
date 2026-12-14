@@ -2,12 +2,16 @@ using System.Collections.Generic;
 using Godot;
 
 // Floor switches (FloorSwitch children of this node) that must be stepped on in the order
-// given in "solution" (their switch_id values). A wrong step buzzes and resets them all.
+// given in "solution" (their switch_id values). Steps are checked in groups of check_every
+// (2 = in pairs), so the first switch alone gives nothing away. A group with a wrong step
+// buzzes and resets all switches; a right group stays down.
 // Solving it opens "gate" and is remembered with flag_name: kept through doors, and saved
 // with the file at the campfire.
 public partial class SwitchPuzzle : Node2D
 {
 	[Export] public string[] solution { get; set; } = System.Array.Empty<string>();
+	// How many steps are taken before they are checked together.
+	[Export] public int check_every { get; set; } = 2;
 	[Export] public NodePath gate_path { get; set; }
 	[Export] public string flag_name { get; set; } = "";
 	// Optional: darkness over the room behind the gate. It fades away when the gate opens.
@@ -16,7 +20,8 @@ public partial class SwitchPuzzle : Node2D
 	private readonly List<FloorSwitch> switches = new();
 	private Node2D gate;
 	private CanvasItem reveal;
-	private int progress;
+	// The switch_id of each switch stepped on so far, in order.
+	private readonly List<string> steps = new();
 	private bool solved;
 	private bool resetting;
 
@@ -54,18 +59,27 @@ public partial class SwitchPuzzle : Node2D
 			return;
 
 		floor_switch.set_pressed(true);
+		steps.Add(floor_switch.switch_id);
 
-		if (floor_switch.switch_id == solution[progress])
+		// Not a full group yet: just the click, no hint whether it was right.
+		var group = Mathf.Max(1, check_every);
+		var all_stepped = steps.Count >= solution.Length;
+		if (steps.Count % group != 0 && !all_stepped)
 		{
-			progress++;
-			if (progress >= solution.Length)
+			AudioManager.Instance?.PlayStream(SfxSynth.SwitchClick());
+			return;
+		}
+
+		if (group_is_right(steps.Count - 1 - (steps.Count - 1) % group))
+		{
+			if (all_stepped)
 				solve();
 			else
 				AudioManager.Instance?.PlayStream(SfxSynth.SwitchClick());
 			return;
 		}
 
-		// Wrong switch: show it pressed for a moment, then reset everything.
+		// A wrong step in the group: show the switches pressed for a moment, then reset them all.
 		resetting = true;
 		AudioManager.Instance?.PlayStream(SfxSynth.WrongBuzz());
 		var tween = CreateTween();
@@ -74,9 +88,20 @@ public partial class SwitchPuzzle : Node2D
 		{
 			foreach (var each in switches)
 				each.set_pressed(false);
-			progress = 0;
+			steps.Clear();
 			resetting = false;
 		}));
+	}
+
+	// The steps from "start" to the latest one match the solution.
+	private bool group_is_right(int start)
+	{
+		for (var i = start; i < steps.Count; i++)
+		{
+			if (i >= solution.Length || steps[i] != solution[i])
+				return false;
+		}
+		return true;
 	}
 
 	private void solve()

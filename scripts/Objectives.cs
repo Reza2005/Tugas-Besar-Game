@@ -22,10 +22,12 @@ public static class Objectives
 	private const string Library = "res://scenes/secret_library.tscn";
 
 	// The old man's quest: grow to this level. The King Slime is too strong below it.
-	// Reaching it also opens the old man's chest (OldMansChest).
+	// After it, the old man opens his chest for the knight and sends them underground (OldManNpc).
 	public const int TargetLevel = 4;
 	// Index of that quest in the steps below.
 	private const int LevelStep = 1;
+	// Going back to the old man for his chest, right after it.
+	private const int ReturnStep = 2;
 
 	// Flags set only for the objectives (the rest come from the puzzles, chest, boss and key).
 	public const string TalkedToOldManFlag = "talked_old_man";
@@ -56,15 +58,7 @@ public static class Objectives
 			text = _ => "Talk to the old man in the woods.",
 			done = _ => SaveGame.HasFlag(TalkedToOldManFlag),
 			// Underground (a player who went down first), the arrow shows the way back up.
-			targets = () => new()
-			{
-				{ OldCave, "ExitToForest" },
-				{ Forest, "OldMan" },
-				{ House, "ExitDoor" },
-				{ Cave1, "LadderUp" },
-				{ Cave2, "LadderUp" },
-				{ Library, "ExitDoor" }
-			}
+			targets = toward_old_man
 		},
 		new()
 		{
@@ -73,6 +67,12 @@ public static class Objectives
 				+ "Hint: defeating enemies and opening chests makes you stronger.",
 			done = player => player.level >= TargetLevel,
 			targets = () => new()
+		},
+		new()
+		{
+			text = _ => "Return to the old man. He has something for you.",
+			done = _ => SaveGame.HasFlag(OldManNpc.ChestGivenFlag),
+			targets = toward_old_man
 		},
 		new()
 		{
@@ -124,6 +124,12 @@ public static class Objectives
 		},
 		new()
 		{
+			text = _ => "Bring the key to the old man.",
+			done = _ => SaveGame.HasFlag(OldManNpc.KeyKeptFlag),
+			targets = toward_old_man
+		},
+		new()
+		{
 			text = _ => "Open the old iron door in the cave at the top of the woods.",
 			done = _ => false,
 			targets = () => new()
@@ -136,6 +142,17 @@ public static class Objectives
 				{ OldCave, "OldDoor" }
 			}
 		}
+	};
+
+	// The old man, or the way back up to him.
+	private static Dictionary<string, string> toward_old_man() => new()
+	{
+		{ OldCave, "ExitToForest" },
+		{ Forest, "OldMan" },
+		{ House, "ExitDoor" },
+		{ Cave1, "LadderUp" },
+		{ Cave2, "LadderUp" },
+		{ Library, "ExitDoor" }
 	};
 
 	// The way down: the pitfall at first, the house trapdoor once the cave_1 puzzle opened it
@@ -182,9 +199,11 @@ public static class Objectives
 		return steps.Length - 1;
 	}
 
-	// The old man's level quest also counts as done once the King Slime is beaten anyway.
+	// The old man's level quest, and going back to him for the chest, also count as done once
+	// the King Slime is beaten anyway (a player who went ahead without him).
 	private static bool is_done(int index, PlayerCombat player) =>
-		steps[index].done(player) || (index == LevelStep && SaveGame.HasFlag("king_slime_defeated"));
+		steps[index].done(player)
+		|| ((index == LevelStep || index == ReturnStep) && SaveGame.HasFlag("king_slime_defeated"));
 
 	// The current objective's text, and the node on this map the arrow should point at
 	// (null = no arrow on this map).

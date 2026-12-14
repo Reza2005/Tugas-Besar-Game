@@ -1107,6 +1107,9 @@ Grow stronger first. Come back when you've reached level 4, and then we'll talk.
 scold_again_text = "OLD MAN: I can see you from here, you know!
 
 Not until you're stronger."
+talk_first_text = "OLD MAN: Not so fast, young knight!
+
+Come and talk to me first. That chest isn't going anywhere."
 xp_reward = 20
 flag_name = "old_man_chest"
 found_text = "Inside the old man's chest lies his worn training gear, still warm from years of use.
