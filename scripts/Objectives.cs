@@ -31,9 +31,11 @@ public static class Objectives
 
 	// Flags set only for the objectives (the rest come from the puzzles, chest, boss and key).
 	public const string TalkedToOldManFlag = "talked_old_man";
+	// Set the first time the knight reaches the first cave (the old man's cave quest checks it).
+	public const string VisitedCave1Flag = "visited_cave_1";
 	private static readonly Dictionary<string, string> visited_flags = new()
 	{
-		{ Cave1, "visited_cave_1" },
+		{ Cave1, VisitedCave1Flag },
 		{ Cave2, "visited_cave_2" },
 		{ Library, "visited_library" }
 	};
@@ -76,7 +78,7 @@ public static class Objectives
 		},
 		new()
 		{
-			text = _ => "Find a way under the earth.",
+			text = _ => "Find the key under the earth.",
 			done = _ => SaveGame.HasFlag(visited_flags[Cave1]),
 			targets = toward_cave_1
 		},

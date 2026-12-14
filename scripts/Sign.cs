@@ -46,7 +46,11 @@ public partial class Sign : Area2D
 
 	private void on_body_exited(Node2D body)
 	{
-		if (body.GetNodeOrNull<PlayerCombat>("CombatController") != player_in_range)
+		// Only the knight walking off closes the box. Any other body leaving (e.g. the old man's
+		// chest fading away while he talks in front of it) must not, even when the knight is
+		// already out of range (both would be null).
+		var player = body.GetNodeOrNull<PlayerCombat>("CombatController");
+		if (player == null || player != player_in_range)
 			return;
 
 		player_in_range = null;

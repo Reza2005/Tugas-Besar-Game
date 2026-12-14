@@ -31,19 +31,25 @@ public partial class OldManNpc : Sign
 		"Look at you! You've grown strong, knight. I can see it.\n\n"
 		+ "Come with me. I promised you something.";
 
-	// 2. After the chest: the new quest.
+	// 2. After the chest: the new quest, for a knight who hasn't been under the earth yet.
 	[Export(PropertyHint.MultilineText)] public string cave_quest_text { get; set; } =
 		"That gear was mine, a long time ago. Yes, I was a knight once. "
 		+ "I came out of that same cave at the top of the woods.\n\n"
-		+ "The old iron door in there is the only way out of these woods. "
-		+ "It has been locked for a very long time.\n\n"
-		+ "They say the key sleeps under the earth, with a king who has forgotten his name.\n\n"
-		+ "Find a way down, knight. And when you have the key... bring it to me first.";
+		+ "Now, would you do something for an old man? There is a key somewhere under the earth.\n\n"
+		+ "Could you find it for me? And when you have it... bring it to me first.";
+
+	// The same quest for a knight who already went under the earth before reaching the level.
+	[Export(PropertyHint.MultilineText)] public string cave_quest_visited_text { get; set; } =
+		"That gear was mine, a long time ago. Yes, I was a knight once. "
+		+ "I came out of that same cave at the top of the woods.\n\n"
+		+ "Hm. You've already been under the earth, haven't you? I can smell the cave on you.\n\n"
+		+ "Then you can go back down. There is a key somewhere down there. "
+		+ "Could you find it for me? And when you have it... bring it to me first.";
 
 	// Talking to him again while the key is still underground.
 	[Export(PropertyHint.MultilineText)] public string quest_reminder_text { get; set; } =
-		"The key sleeps under the earth, with the king who forgot his name.\n\n"
-		+ "Find a way down. And bring the key to me first, will you?";
+		"Have you found the key yet? It is somewhere under the earth.\n\n"
+		+ "Take your time, knight. Rest by the fire when you're hurt... I'll be right here waiting for you.";
 
 	// 3. With the key. The last page is the question (keep it one line).
 	[Export(PropertyHint.MultilineText)] public string key_ask_text { get; set; } =
@@ -229,7 +235,8 @@ public partial class OldManNpc : Sign
 				chest.OpenFor(player, () =>
 				{
 					FaceToward(knight.GlobalPosition);
-					say(cave_quest_text, () =>
+					var quest = SaveGame.HasFlag(Objectives.VisitedCave1Flag) ? cave_quest_visited_text : cave_quest_text;
+					say(quest, () =>
 					{
 						var back = CreateTween();
 						walk_to(back, front, corner);

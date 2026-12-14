@@ -6,7 +6,12 @@ using System.Collections.Generic;
 // (the title screen and the pause menu both use it).
 public partial class OptionsMenu : Control
 {
-	private const string ThemePath = "res://assets/ui elements/new_theme.tres";
+	// Same look as the title screen and the pause menu.
+	private const string ThemePath = "res://assets/ui elements/title_theme.tres";
+	private const string TitleFontPath = "res://assets/fonts/PixelOperator8-Bold.ttf";
+	// The pixel font is wide, so the rows use a smaller size than the title theme's buttons.
+	private const int RowFontSize = 22;
+	private const int BottomButtonFontSize = 24;
 
 	[Signal]
 	public delegate void ClosedEventHandler();
@@ -28,7 +33,7 @@ public partial class OptionsMenu : Control
 			Theme = GD.Load<Theme>(ThemePath);
 
 		settings = GetNode<GameSettings>("/root/GameSettings");
-		row_font_size = GetThemeFontSize("font_size", "CheckButton");
+		row_font_size = RowFontSize;
 		build_ui();
 		back_button.GrabFocus();
 	}
@@ -56,7 +61,9 @@ public partial class OptionsMenu : Control
 		center.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
 		AddChild(center);
 
+		// The navy panel with the gold border, like the HUD's objective box.
 		var panel = new PanelContainer();
+		panel.AddThemeStyleboxOverride("panel", PlayerHud.PanelStyle());
 		center.AddChild(panel);
 
 		var margin = new MarginContainer();
@@ -75,7 +82,12 @@ public partial class OptionsMenu : Control
 			Text = "SETTINGS",
 			HorizontalAlignment = HorizontalAlignment.Center
 		};
-		title.AddThemeFontSizeOverride("font_size", 40);
+		title.AddThemeFontSizeOverride("font_size", 48);
+		title.AddThemeColorOverride("font_color", PlayerHud.HeadingColor);
+		title.AddThemeColorOverride("font_outline_color", new Color(0.102f, 0.043f, 0.18f));
+		title.AddThemeConstantOverride("outline_size", 10);
+		if (ResourceLoader.Exists(TitleFontPath))
+			title.AddThemeFontOverride("font", GD.Load<Font>(TitleFontPath));
 		column.AddChild(title);
 
 		add_volume_row(column, "Master", () => settings.MasterVolume, value => settings.MasterVolume = value, false);
@@ -88,6 +100,9 @@ public partial class OptionsMenu : Control
 			ButtonPressed = settings.Fullscreen
 		};
 		fullscreen_toggle.Toggled += on_fullscreen_toggled;
+		fullscreen_toggle.AddThemeFontSizeOverride("font_size", row_font_size);
+		foreach (var state in new[] { "font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color" })
+			fullscreen_toggle.AddThemeColorOverride(state, PlayerHud.TextColor);
 		column.AddChild(fullscreen_toggle);
 
 		add_controls_list(column);
@@ -103,6 +118,7 @@ public partial class OptionsMenu : Control
 			SizeFlagsHorizontal = SizeFlags.ExpandFill
 		};
 		reset_button.Pressed += reset_defaults;
+		reset_button.AddThemeFontSizeOverride("font_size", BottomButtonFontSize);
 		buttons.AddChild(reset_button);
 
 		back_button = new Button
@@ -112,6 +128,7 @@ public partial class OptionsMenu : Control
 			SizeFlagsHorizontal = SizeFlags.ExpandFill
 		};
 		back_button.Pressed += close;
+		back_button.AddThemeFontSizeOverride("font_size", BottomButtonFontSize);
 		buttons.AddChild(back_button);
 	}
 
@@ -122,7 +139,7 @@ public partial class OptionsMenu : Control
 		row.AddThemeConstantOverride("separation", 16);
 		parent.AddChild(row);
 
-		var label = new Label { Text = label_text, CustomMinimumSize = new Vector2(180f, 0f) };
+		var label = new Label { Text = label_text, CustomMinimumSize = new Vector2(200f, 0f) };
 		apply_row_font(label);
 		row.AddChild(label);
 
@@ -135,6 +152,7 @@ public partial class OptionsMenu : Control
 			CustomMinimumSize = new Vector2(300f, 32f),
 			SizeFlagsVertical = SizeFlags.ShrinkCenter
 		};
+		style_slider(slider);
 		row.AddChild(slider);
 
 		var value_label = new Label
@@ -206,6 +224,30 @@ public partial class OptionsMenu : Control
 	{
 		if (row_font_size > 0)
 			label.AddThemeFontSizeOverride("font_size", row_font_size);
+		label.AddThemeColorOverride("font_color", PlayerHud.TextColor);
+	}
+
+	// Dark track with a gold fill, in the colors of the HUD bars.
+	private static void style_slider(HSlider slider)
+	{
+		StyleBoxFlat bar(Color color)
+		{
+			var style = new StyleBoxFlat
+			{
+				BgColor = color,
+				ContentMarginTop = 4f,
+				ContentMarginBottom = 4f
+			};
+			style.SetCornerRadiusAll(4);
+			return style;
+		}
+
+		var track = bar(new Color(0.02f, 0.01f, 0.06f, 0.9f));
+		track.BorderColor = PlayerHud.Gold.Darkened(0.35f);
+		track.SetBorderWidthAll(2);
+		slider.AddThemeStyleboxOverride("slider", track);
+		slider.AddThemeStyleboxOverride("grabber_area", bar(PlayerHud.Gold));
+		slider.AddThemeStyleboxOverride("grabber_area_highlight", bar(PlayerHud.HeadingColor));
 	}
 
 	private void on_fullscreen_toggled(bool pressed)

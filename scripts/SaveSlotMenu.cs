@@ -6,7 +6,12 @@ using Godot;
 // The UI is built here in code, in the same style as the pause menu.
 public partial class SaveSlotMenu : CanvasLayer
 {
-	private const string ThemePath = "res://assets/ui elements/new_theme.tres";
+	// Same look as the title, file select, pause and settings screens.
+	private const string ThemePath = "res://assets/ui elements/title_theme.tres";
+	private const string TitleFontPath = "res://assets/fonts/PixelOperator8-Bold.ttf";
+	// The slot lines are long and the pixel font is wide, so they use a smaller size.
+	private const int SlotFontSize = 22;
+	private const int CancelFontSize = 24;
 
 	// slot 1-3 when a file was chosen, 0 when cancelled.
 	[Signal]
@@ -64,7 +69,9 @@ public partial class SaveSlotMenu : CanvasLayer
 		center.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
 		root.AddChild(center);
 
+		// The navy panel with the gold border, like the HUD's objective box.
 		var panel = new PanelContainer();
+		panel.AddThemeStyleboxOverride("panel", PlayerHud.PanelStyle());
 		center.AddChild(panel);
 
 		var margin = new MarginContainer();
@@ -79,13 +86,19 @@ public partial class SaveSlotMenu : CanvasLayer
 		margin.AddChild(column);
 
 		var title = new Label { Text = "SAVE TO WHICH FILE?", HorizontalAlignment = HorizontalAlignment.Center };
-		title.AddThemeFontSizeOverride("font_size", 36);
+		title.AddThemeFontSizeOverride("font_size", 40);
+		title.AddThemeColorOverride("font_color", PlayerHud.HeadingColor);
+		title.AddThemeColorOverride("font_outline_color", new Color(0.102f, 0.043f, 0.18f));
+		title.AddThemeConstantOverride("outline_size", 10);
+		if (ResourceLoader.Exists(TitleFontPath))
+			title.AddThemeFontOverride("font", GD.Load<Font>(TitleFontPath));
 		column.AddChild(title);
 
 		for (var i = 0; i < SaveGame.SlotCount; i++)
 		{
 			var slot = i + 1;
 			var button = new Button { CustomMinimumSize = new Vector2(640f, 64f) };
+			button.AddThemeFontSizeOverride("font_size", SlotFontSize);
 			button.Pressed += () => on_slot_pressed(slot);
 			column.AddChild(button);
 			slot_buttons[i] = button;
@@ -98,6 +111,7 @@ public partial class SaveSlotMenu : CanvasLayer
 			SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter
 		};
 		cancel.Pressed += () => finish(0);
+		cancel.AddThemeFontSizeOverride("font_size", CancelFontSize);
 		column.AddChild(cancel);
 	}
 
