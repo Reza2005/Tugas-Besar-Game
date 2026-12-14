@@ -13,6 +13,9 @@ public partial class Sign : Area2D
 	private Label prompt;
 	private MessageBox box;
 
+	// The typing blip of the text box. A sign has the plain tick; NPCs override this.
+	protected virtual TalkVoice talk_voice => TalkVoice.Plain;
+
 	public override void _Ready()
 	{
 		if (Engine.IsEditorHint())
@@ -22,7 +25,7 @@ public partial class Sign : Area2D
 		if (prompt != null)
 			prompt.Visible = false;
 
-		box = new MessageBox();
+		box = new MessageBox { voice = talk_voice };
 		AddChild(box);
 		box.Closed += on_closed;
 

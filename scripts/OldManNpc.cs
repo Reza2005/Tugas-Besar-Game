@@ -1,8 +1,11 @@
 using Godot;
 
 // The old villager near the start. Talks like a Sign (stand next to him, press E, read page by
-// page) but is drawn as a small old man with a white beard and a cane. There is no villager
-// sprite in the assets, so he is drawn in code; [Tool] shows him in the editor.
+// page). His look is the "Sprite" child: assets/sprites/old_man_sheet.png, 5 columns (stand +
+// 4 walk frames) by 4 rows (down, up, left, right).
+// Standing, he only faces up or down (towards whoever he talks to); left and right are only
+// used while he walks. He walks whenever something moves him (the chest scold scene tweens
+// his position), so the walk frames play on their own.
 [Tool]
 public partial class OldManNpc : Sign
 {
@@ -13,8 +16,70 @@ public partial class OldManNpc : Sign
 		+ "That chest beside my house... it's yours now. You've earned it.\n\n"
 		+ "They say the key sleeps under the earth, with a king who has forgotten his name.";
 
+	// Rows of the sprite sheet.
+	private enum Facing { Down = 0, Up = 1, Left = 2, Right = 3 }
+	private const int Columns = 5;
+	private const float WalkFrameTime = 0.15f;
+	// A frame without movement in the middle of a walk does not count as stopping.
+	private const float StopDelay = 0.1f;
+	// How long each half of his idle breathing lasts.
+	private const float IdleFrameTime = 0.6f;
+	// The knight must be this much higher before he looks up (beside him counts as below).
+	private const float LookUpMargin = 4f;
+
+	private Sprite2D sprite;
+	private Facing standing_facing = Facing.Down;
+	private Vector2 last_position;
+	private float walk_time;
+	private float still_time;
+	private PlayerCombat talking_to;
+
+	public override void _Ready()
+	{
+		base._Ready();
+		sprite = GetNodeOrNull<Sprite2D>("Sprite");
+		last_position = GlobalPosition;
+	}
+
+	public override void _Process(double delta)
+	{
+		if (Engine.IsEditorHint() || sprite == null)
+			return;
+
+		var moved = GlobalPosition - last_position;
+		last_position = GlobalPosition;
+		if (moved.LengthSquared() > 0.0001f)
+		{
+			still_time = 0f;
+			walk_time += (float)delta;
+			var dir = Mathf.Abs(moved.X) > Mathf.Abs(moved.Y)
+				? (moved.X < 0f ? Facing.Left : Facing.Right)
+				: (moved.Y < 0f ? Facing.Up : Facing.Down);
+			sprite.Frame = (int)dir * Columns + 1 + (int)(walk_time / WalkFrameTime) % 4;
+			return;
+		}
+
+		still_time += (float)delta;
+		if (still_time < StopDelay)
+			return;
+		walk_time = 0f;
+		// Breathing: his body slowly rises 1 px and sinks again, feet planted. The raised pose
+		// is the walk's "pass" frame (column 2), which for up/down keeps both feet on the ground.
+		var raised = (int)((still_time - StopDelay) / IdleFrameTime) % 2 == 1;
+		sprite.Frame = (int)standing_facing * Columns + (raised ? 2 : 0);
+	}
+
+	// Look up if the point is above him, otherwise down.
+	public void FaceToward(Vector2 global_point) =>
+		standing_facing = global_point.Y < GlobalPosition.Y - LookUpMargin ? Facing.Up : Facing.Down;
+
+	public void FaceDown() => standing_facing = Facing.Down;
+
+	protected override TalkVoice talk_voice => TalkVoice.OldMan;
+
 	protected override string text_for(PlayerCombat player)
 	{
+		talking_to = player;
 		if (player != null && player.level >= Objectives.TargetLevel && quest_done_text != "")
 			return quest_done_text;
 		return text;
@@ -25,36 +90,17 @@ public partial class OldManNpc : Sign
 	{
 		SaveGame.SetFlag(Objectives.TalkedToOldManFlag);
 		AudioManager.Instance?.PlayTalkMusic();
+		var knight = talking_to?.GetParent<Node2D>();
+		if (knight != null)
+			FaceToward(knight.GlobalPosition);
 	}
 
-	protected override void on_closed() => AudioManager.Instance?.StopTalkMusic();
-
-	public override void _Draw()
+	protected override void on_closed()
 	{
-		var robe = new Color(0.42f, 0.29f, 0.2f);
-		var robe_dark = new Color(0.29f, 0.19f, 0.12f);
-		var skin = new Color(0.93f, 0.76f, 0.6f);
-		var white = new Color(0.93f, 0.93f, 0.9f);
-		var dark = new Color(0.1f, 0.08f, 0.08f);
-		var wood = new Color(0.55f, 0.38f, 0.2f);
-
-		// Feet at y = 0.
-		DrawRect(new Rect2(-4f, -1f, 3f, 1f), dark);
-		DrawRect(new Rect2(1f, -1f, 3f, 1f), dark);
-		DrawRect(new Rect2(-5f, -10f, 10f, 9f), robe);
-		DrawRect(new Rect2(-5f, -10f, 1f, 9f), robe_dark);
-		DrawRect(new Rect2(-5f, -6f, 10f, 1f), robe_dark);
-
-		DrawRect(new Rect2(-3f, -16f, 6f, 6f), skin);
-		DrawRect(new Rect2(-3f, -17f, 6f, 2f), white);
-		DrawRect(new Rect2(-4f, -16f, 1f, 3f), white);
-		DrawRect(new Rect2(3f, -16f, 1f, 3f), white);
-		DrawRect(new Rect2(-3f, -12f, 6f, 4f), white);
-		DrawRect(new Rect2(-2f, -14f, 1f, 1f), dark);
-		DrawRect(new Rect2(1f, -14f, 1f, 1f), dark);
-
-		DrawRect(new Rect2(6f, -12f, 1f, 12f), wood);
-		DrawRect(new Rect2(5f, -13f, 2f, 1f), wood);
-		DrawRect(new Rect2(5f, -8f, 1f, 2f), skin);
+		AudioManager.Instance?.StopTalkMusic();
+		FaceDown();
 	}
+
+	// The sprite draws him; this stops Sign from drawing its stone slab under him.
+	public override void _Draw() { }
 }

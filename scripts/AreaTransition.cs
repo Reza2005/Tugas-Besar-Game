@@ -30,7 +30,7 @@ public static class AreaTransition
 
 	// True from the first fade until the color is fully back.
 	public static bool Playing { get; private set; }
-	// Fires once the color is fully back (e.g. so the objective sound waits for it).
+	// Fires once the color is fully back.
 	public static event System.Action Finished;
 
 	public static bool ChangesArea(string from_map, string to_map) => area_of(from_map) != area_of(to_map);

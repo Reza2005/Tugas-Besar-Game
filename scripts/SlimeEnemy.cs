@@ -112,7 +112,7 @@ public partial class SlimeEnemy : AnimatableBody2D
 		if (talk_text != "")
 		{
 			prompt = GetNodeOrNull<Label>("Prompt");
-			talk_box = new MessageBox();
+			talk_box = new MessageBox { voice = TalkVoice.Slime };
 			AddChild(talk_box);
 			talk_box.Closed += on_talk_closed;
 			detection_area.BodyExited += on_body_exited;
@@ -571,7 +571,7 @@ public partial class SlimeEnemy : AnimatableBody2D
 			var map = GetParent();
 			var spot = GlobalPosition;
 			var item = item_scene;
-			var box = new MessageBox();
+			var box = new MessageBox { voice = TalkVoice.Slime };
 			map.AddChild(box);
 			box.Closed += () =>
 			{

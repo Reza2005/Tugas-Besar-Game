@@ -189,7 +189,6 @@ public static class SaveGame
 		start_clock(data.play_seconds);
 		RunStats.EnemiesDefeated = data.enemies_defeated;
 		SlimeEnemy.ForgetAllDefeated();
-		ObjectiveGuide.ResetShown(false);
 		world_flags.Clear();
 		world_flags.UnionWith(data.flags);
 		tree.Paused = false;
@@ -204,7 +203,6 @@ public static class SaveGame
 		start_clock(0.0);
 		RunStats.EnemiesDefeated = 0;
 		SlimeEnemy.ForgetAllDefeated();
-		ObjectiveGuide.ResetShown(true);
 		world_flags.Clear();
 		write(slot, new Data { area = "Start" });
 		tree.Paused = false;
