@@ -1131,7 +1131,7 @@ sprite_texture = ExtResource("2_78awf")
 sprite_region = Rect2(16, 94, 16, 18)
 
 [node name="ForestChest3" parent="." unique_id=1554823240 instance=ExtResource("21_bneo8")]
-position = Vector2(-32, 15)
+position = Vector2(-523, 275)
 xp_reward = 15
 flag_name = "forest_chest_3"
 found_text = "A small chest waits quietly in the grass. A warm light flows into you."
