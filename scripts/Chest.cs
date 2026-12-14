@@ -60,7 +60,9 @@ public partial class Chest : Area2D
 
 	private void on_body_exited(Node2D body)
 	{
-		if (body.GetNodeOrNull<PlayerCombat>("CombatController") != player_in_range)
+		// Only the knight walking off closes the box, never another body leaving (both would be null).
+		var player = body.GetNodeOrNull<PlayerCombat>("CombatController");
+		if (player == null || player != player_in_range)
 			return;
 
 		player_in_range = null;

@@ -4,7 +4,9 @@ using Godot;
 // in the game scene. It builds its own UI in code.
 public partial class PauseMenu : CanvasLayer
 {
-	private const string ThemePath = "res://assets/ui elements/new_theme.tres";
+	// Same look as the title and file select screens.
+	private const string ThemePath = "res://assets/ui elements/title_theme.tres";
+	private const string TitleFontPath = "res://assets/fonts/PixelOperator8-Bold.ttf";
 	private const string TitleScenePath = "res://scenes/Title_Screen.tscn";
 
 	private Control root;
@@ -58,7 +60,9 @@ public partial class PauseMenu : CanvasLayer
 		root.AddChild(center);
 		menu_panel = center;
 
+		// The navy panel with the gold border, like the HUD's objective box.
 		var panel = new PanelContainer();
+		panel.AddThemeStyleboxOverride("panel", PlayerHud.PanelStyle());
 		center.AddChild(panel);
 
 		var margin = new MarginContainer();
@@ -77,7 +81,12 @@ public partial class PauseMenu : CanvasLayer
 			Text = "PAUSED",
 			HorizontalAlignment = HorizontalAlignment.Center
 		};
-		title.AddThemeFontSizeOverride("font_size", 40);
+		title.AddThemeFontSizeOverride("font_size", 48);
+		title.AddThemeColorOverride("font_color", PlayerHud.HeadingColor);
+		title.AddThemeColorOverride("font_outline_color", new Color(0.102f, 0.043f, 0.18f));
+		title.AddThemeConstantOverride("outline_size", 10);
+		if (ResourceLoader.Exists(TitleFontPath))
+			title.AddThemeFontOverride("font", GD.Load<Font>(TitleFontPath));
 		column.AddChild(title);
 
 		resume_button = add_button(column, "Resume", close_menu);

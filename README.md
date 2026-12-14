@@ -43,7 +43,7 @@ Menjalankan dari source:
 | Anggota | Peran |
 | --- | --- |
 | Arga Mulyana Saputra | Fighting mechanics |
-| Farras Sheehan Arnantyo | Quest tracking dan shop |
+| Farras Sheehan Arnantyo | Quest tracking |
 | Muhamad Reswara Suryawan | Desain map, eksplorasi, dan puzzle |
 
 ## Kanban
