@@ -29,17 +29,13 @@ public static class SfxSynth
 	// A heavy gate grinding open.
 	public static AudioStreamWav GateRumble() => gate_rumble ??= make_gate_rumble();
 
-	private static AudioStreamWav objective_done;
-	private static AudioStreamWav objective_new;
+	private static readonly AudioStreamWav[] talk_blips = new AudioStreamWav[3];
+
+	// One short blip of a voice, played while a text box types (see MessageBox).
+	public static AudioStreamWav TalkBlip(TalkVoice voice) =>
+		talk_blips[(int)voice] ??= make_talk_blip(voice);
+
 	private static AudioStreamWav level_up;
-
-	// Three bright rising notes, for finishing an objective.
-	public static AudioStreamWav ObjectiveDone() => objective_done ??= make_notes(
-		new[] { 784.0, 1046.5, 1318.5 }, new[] { 0.09, 0.09, 0.45 }, 0.22);
-
-	// Two soft notes, for a new objective showing up.
-	public static AudioStreamWav ObjectiveNew() => objective_new ??= make_notes(
-		new[] { 659.3, 880.0 }, new[] { 0.08, 0.3 }, 0.16);
 
 	// A quick climbing fanfare that ends on a held high note, for a level-up.
 	public static AudioStreamWav LevelUp() => level_up ??= make_notes(
@@ -75,6 +71,40 @@ public static class SfxSynth
 				samples[start + i] = (float)(tone * fade * edge * volume);
 			}
 			start += count;
+		}
+
+		return to_wav(samples);
+	}
+
+	// Plain: a soft high tick, for signs, chests and doors.
+	// OldMan: a low, buzzy square blip that sags a little in pitch.
+	// Slime: a squishy "bloop" that drops from high to low.
+	private static AudioStreamWav make_talk_blip(TalkVoice voice)
+	{
+		var (length, from_hz, to_hz, decay, volume) = voice switch
+		{
+			TalkVoice.OldMan => (0.07, 200.0, 165.0, 30.0, 0.16),
+			TalkVoice.Slime => (0.055, 950.0, 480.0, 45.0, 0.2),
+			_ => (0.035, 760.0, 720.0, 90.0, 0.13)
+		};
+
+		var samples = new float[(int)(MixRate * length)];
+		var phase = 0.0;
+		for (var i = 0; i < samples.Length; i++)
+		{
+			var t = (double)i / MixRate;
+			var frequency = from_hz * Math.Pow(to_hz / from_hz, t / length);
+			phase += 2.0 * Math.PI * frequency / MixRate;
+
+			var tone = voice switch
+			{
+				// Half square, half sine: buzzy but not harsh.
+				TalkVoice.OldMan => (Math.Sin(phase) >= 0.3 ? 0.5 : -0.5) + Math.Sin(phase) * 0.5,
+				TalkVoice.Slime => Math.Sin(phase),
+				_ => Math.Sin(phase) * 0.7 + (Math.Sin(phase) >= 0.0 ? 0.3 : -0.3)
+			};
+			var edge = Math.Min(1.0, t / 0.003) * Math.Min(1.0, (length - t) / 0.008);
+			samples[i] = (float)(tone * Math.Exp(-t * decay) * edge * volume);
 		}
 
 		return to_wav(samples);

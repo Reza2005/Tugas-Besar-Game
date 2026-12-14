@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ddfxk0r75uj8w"]
 
-[ext_resource type="Script" path="res://scripts/OldManNpc.cs" id="1_npc"]
+[ext_resource type="Script" uid="uid://chql00rsb71cd" path="res://scripts/OldManNpc.cs" id="1_npc"]
+[ext_resource type="Texture2D" uid="uid://bwcm8dcgiryij" path="res://assets/sprites/old_man_sheet.png" id="2_5643s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_talk"]
 size = Vector2(30, 28)
@@ -8,20 +9,20 @@ size = Vector2(30, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(10, 6)
 
-[node name="OldMan" type="Area2D"]
+[node name="OldMan" type="Area2D" unique_id=141723876]
 script = ExtResource("1_npc")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2016410703]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_talk")
 
-[node name="Body" type="StaticBody2D" parent="."]
+[node name="Body" type="StaticBody2D" parent="." unique_id=1026281594]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=7965484]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_body")
 
-[node name="Prompt" type="Label" parent="."]
+[node name="Prompt" type="Label" parent="." unique_id=895592273]
 visible = false
 z_index = 10
 offset_left = -35.0
@@ -34,3 +35,9 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 24
 text = "E: talk"
 horizontal_alignment = 1
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1228905153]
+position = Vector2(0, -11)
+texture = ExtResource("2_5643s")
+hframes = 5
+vframes = 4

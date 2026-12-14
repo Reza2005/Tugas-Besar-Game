@@ -8,6 +8,9 @@ using Godot;
 // the box closes. A small arrow blinks when a page is done.
 //
 // In ShowText, an empty line in the text starts a new page.
+//
+// While a page types, a short blip plays every few letters (like Undertale). The blip is
+// the voice of whoever is talking: set "voice" before showing the text.
 public partial class MessageBox : CanvasLayer
 {
 	private const string FontPath = "res://assets/fonts/PixelOperator8.ttf";
@@ -21,6 +24,14 @@ public partial class MessageBox : CanvasLayer
 	private int page_index;
 
 	public bool IsOpen => Visible;
+
+	public TalkVoice voice { get; set; } = TalkVoice.Plain;
+
+	private AudioStreamPlayer blip_player;
+	private readonly RandomNumberGenerator blip_random = new();
+	// How many letters were visible last frame, and letters typed since the last blip.
+	private int last_visible;
+	private int letters_since_blip;
 
 	// Fires whenever the box closes: after the last page, or when HideBox is called.
 	public event Action Closed;
@@ -73,6 +84,45 @@ public partial class MessageBox : CanvasLayer
 			new[] { new Vector2(0f, 0f), new Vector2(14f, 0f), new Vector2(7f, 10f) },
 			new Color(0.95f, 0.95f, 1f));
 		AddChild(next_arrow);
+
+		blip_player = new AudioStreamPlayer { Name = "TalkBlip", Bus = "SFX" };
+		AddChild(blip_player);
+	}
+
+	public override void _Process(double delta)
+	{
+		if (!Visible || label.VisibleRatio >= 1f)
+			return;
+
+		// Only letters and digits count, so spaces and dots are little pauses in the voice.
+		var shown = Math.Min(label.VisibleCharacters, label.Text.Length);
+		var blip = false;
+		for (var i = last_visible; i < shown; i++)
+		{
+			if (!char.IsLetterOrDigit(label.Text[i]) || ++letters_since_blip < letters_per_blip())
+				continue;
+			letters_since_blip = 0;
+			blip = true;
+		}
+		last_visible = Math.Max(last_visible, shown);
+		if (blip)
+			play_blip();
+	}
+
+	// The old man talks slower and lower, so his blips come further apart.
+	private int letters_per_blip() => voice == TalkVoice.OldMan ? 3 : 2;
+
+	// A small random pitch change each time, so the voice doesn't sound like a machine gun.
+	private void play_blip()
+	{
+		blip_player.Stream = SfxSynth.TalkBlip(voice);
+		blip_player.PitchScale = voice switch
+		{
+			TalkVoice.OldMan => blip_random.RandfRange(0.88f, 1.04f),
+			TalkVoice.Slime => blip_random.RandfRange(0.92f, 1.12f),
+			_ => blip_random.RandfRange(0.97f, 1.03f)
+		};
+		blip_player.Play();
 	}
 
 	// Shows text split into pages at empty lines.
@@ -160,6 +210,9 @@ public partial class MessageBox : CanvasLayer
 
 		label.Text = pages[page_index];
 		label.VisibleRatio = 0f;
+		last_visible = 0;
+		// The first letter of a page always blips.
+		letters_since_blip = letters_per_blip() - 1;
 
 		typing?.Kill();
 		typing = CreateTween();
@@ -178,4 +231,12 @@ public partial class MessageBox : CanvasLayer
 		arrow_blink.TweenProperty(next_arrow, "modulate:a", 0.2f, 0.4);
 		arrow_blink.TweenProperty(next_arrow, "modulate:a", 1f, 0.4);
 	}
+}
+
+// Whose voice the typing blips use (SfxSynth.TalkBlip).
+public enum TalkVoice
+{
+	Plain,  // signs, chests, doors: a soft tick
+	OldMan,
+	Slime
 }

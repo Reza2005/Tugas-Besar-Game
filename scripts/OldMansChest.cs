@@ -80,6 +80,10 @@ public partial class OldMansChest : Chest
 			tween.TweenProperty(old_man, "global_position", spot, home.DistanceTo(spot) / WalkSpeed);
 		}
 
+		// He looks at the knight while he scolds (his sprite plays the walk on its own).
+		var npc = old_man as OldManNpc;
+		tween.TweenCallback(Callable.From(() => npc?.FaceToward(knight.GlobalPosition)));
+
 		tween.TweenCallback(Callable.From(() => say(walk ? scold_text : scold_again_text, () =>
 		{
 			var back = CreateTween();
@@ -87,6 +91,7 @@ public partial class OldMansChest : Chest
 				back.TweenProperty(old_man, "global_position", home, home.DistanceTo(spot) / WalkSpeed);
 			back.TweenCallback(Callable.From(() =>
 			{
+				npc?.FaceDown();
 				if (old_body != null)
 					old_body.CollisionLayer = body_layer;
 				if (old_man is Area2D a)
@@ -102,9 +107,12 @@ public partial class OldMansChest : Chest
 		void on_closed()
 		{
 			box.Closed -= on_closed;
+			box.voice = TalkVoice.Plain;
 			then();
 		}
 		box.Closed += on_closed;
+		// The scold is the old man talking; the chest's own messages stay plain.
+		box.voice = TalkVoice.OldMan;
 		box.ShowText(text);
 	}
 
