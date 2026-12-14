@@ -5,8 +5,21 @@ using Godot;
 // later the screen fades to black and the scrolling credits start; E, Enter or Esc goes to them
 // sooner. Reaching this screen marks the save file as finished, which unlocks the credits on the
 // title screen. The UI is built in code.
+//
+// The other ending (the knight gave the key to the old man and stayed behind, see OldManNpc)
+// sets KnightStayed before loading this scene: the screen comes in from black instead of white,
+// with its own line.
 public partial class TheEnd : Control
 {
+	// Set right before this scene loads; read once in _Ready.
+	public static bool KnightStayed { get; set; }
+
+	// The line under THE END (and at the top of the credits) for each ending.
+	public const string CanonQuote = "\"So it was, and so it will be.\"";
+	public const string StayedQuote = "\"Only one may leave. The woods are yours to keep now.\"";
+
+	private bool knight_stayed;
+
 	private const string CreditsScenePath = "res://scenes/Credits.tscn";
 	private const string FontPath = "res://assets/fonts/PixelOperator8.ttf";
 	private const string BoldFontPath = "res://assets/fonts/PixelOperator8-Bold.ttf";
@@ -22,7 +35,10 @@ public partial class TheEnd : Control
 	public override void _Ready()
 	{
 		SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+		knight_stayed = KnightStayed;
+		KnightStayed = false;
 		SaveGame.MarkFinished();
+		SaveGame.RecordEnding(knight_stayed);
 		build_ui();
 	}
 
@@ -58,9 +74,10 @@ public partial class TheEnd : Control
 	{
 		var font = ResourceLoader.Exists(FontPath) ? GD.Load<Font>(FontPath) : null;
 		var bold = ResourceLoader.Exists(BoldFontPath) ? GD.Load<Font>(BoldFontPath) : font;
-		var ink = new Color(0.12f, 0.11f, 0.14f);
+		var ink = knight_stayed ? new Color(0.88f, 0.86f, 0.82f) : new Color(0.12f, 0.11f, 0.14f);
+		var background = knight_stayed ? new Color(0.04f, 0.04f, 0.06f) : Colors.White;
 
-		var white = new ColorRect { Color = Colors.White, MouseFilter = MouseFilterEnum.Ignore };
+		var white = new ColorRect { Color = background, MouseFilter = MouseFilterEnum.Ignore };
 		white.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
 		AddChild(white);
 
@@ -75,7 +92,7 @@ public partial class TheEnd : Control
 		var title = make_label("THE END", bold, 64, ink);
 		column.AddChild(title);
 
-		var line = make_label("\"So it was, and so it will be.\"", font, 22, ink);
+		var line = make_label(knight_stayed ? StayedQuote : CanonQuote, font, 22, ink);
 		column.AddChild(line);
 
 		// The final result: time played, enemies defeated, level, total XP.

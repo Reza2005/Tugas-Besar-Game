@@ -10,8 +10,8 @@ public partial class Sign : Area2D
 	[Export(PropertyHint.MultilineText)] public string text { get; set; } = "";
 
 	private PlayerCombat player_in_range;
-	private Label prompt;
-	private MessageBox box;
+	protected Label prompt;
+	protected MessageBox box;
 
 	// The typing blip of the text box. A sign has the plain tick; NPCs override this.
 	protected virtual TalkVoice talk_voice => TalkVoice.Plain;
@@ -62,7 +62,13 @@ public partial class Sign : Area2D
 			return;
 
 		GetViewport().SetInputAsHandled();
-		box.ShowText(text_for(player_in_range));
+		talk(player_in_range);
+	}
+
+	// Pressing E next to it. A sign shows its text; an NPC can play a scene instead.
+	protected virtual void talk(PlayerCombat player)
+	{
+		box.ShowText(text_for(player));
 		on_read();
 	}
 

@@ -9,6 +9,9 @@ using Godot;
 //
 // In ShowText, an empty line in the text starts a new page.
 //
+// ShowChoice asks a question: the options are listed under the last page, Up/Down moves the
+// "> " marker and E/Enter picks one. The box closes, then the chosen index is passed on.
+//
 // While a page types, a short blip plays every few letters (like Undertale). The blip is
 // the voice of whoever is talking: set "voice" before showing the text.
 public partial class MessageBox : CanvasLayer
@@ -26,6 +29,11 @@ public partial class MessageBox : CanvasLayer
 	public bool IsOpen => Visible;
 
 	public TalkVoice voice { get; set; } = TalkVoice.Plain;
+
+	// The options of a question (ShowChoice), shown under its last page. null = no question.
+	private string[] choices;
+	private int choice_index;
+	private Action<int> on_chosen;
 
 	private AudioStreamPlayer blip_player;
 	private readonly RandomNumberGenerator blip_random = new();
@@ -138,6 +146,16 @@ public partial class MessageBox : CanvasLayer
 		ShowPages(page_list);
 	}
 
+	// Shows the text like ShowText, with the options listed under the last page. Keep that
+	// page short (one line), so it fits with the options. chosen gets the picked option's index.
+	public void ShowChoice(string text, string[] options, Action<int> chosen)
+	{
+		choices = options;
+		choice_index = 0;
+		on_chosen = chosen;
+		ShowText(text);
+	}
+
 	public void ShowPages(IEnumerable<string> new_pages)
 	{
 		pages.Clear();
@@ -159,8 +177,13 @@ public partial class MessageBox : CanvasLayer
 		typing?.Kill();
 		arrow_blink?.Kill();
 		Visible = false;
+		choices = null;
+		on_chosen = null;
 		Closed?.Invoke();
 	}
+
+	// The last page of a question is up: the options can be picked.
+	private bool on_choice_page => choices != null && page_index == pages.Count - 1;
 
 	// Finishes the page if it is still typing, otherwise goes to the next page or closes.
 	public void Advance()
@@ -176,6 +199,15 @@ public partial class MessageBox : CanvasLayer
 			return;
 		}
 
+		if (on_choice_page)
+		{
+			var chosen = on_chosen;
+			var index = choice_index;
+			HideBox();
+			chosen?.Invoke(index);
+			return;
+		}
+
 		page_index++;
 		if (page_index >= pages.Count)
 			HideBox();
@@ -187,6 +219,20 @@ public partial class MessageBox : CanvasLayer
 	{
 		if (!Visible)
 			return;
+
+		var up = @event.IsActionPressed("ui_up");
+		if (on_choice_page && label.VisibleRatio >= 1f && (up || @event.IsActionPressed("ui_down")))
+		{
+			GetViewport().SetInputAsHandled();
+			choice_index = (choice_index + (up ? choices.Length - 1 : 1)) % choices.Length;
+			label.Text = page_text(page_index);
+			label.VisibleRatio = 1f;
+			blip_player.Stream = SfxSynth.TalkBlip(TalkVoice.Plain);
+			blip_player.PitchScale = 1.3f;
+			blip_player.Play();
+			return;
+		}
+
 		if (!@event.IsActionPressed("interact") && !@event.IsActionPressed("ui_accept"))
 			return;
 
@@ -208,7 +254,7 @@ public partial class MessageBox : CanvasLayer
 		arrow_blink?.Kill();
 		next_arrow.Visible = false;
 
-		label.Text = pages[page_index];
+		label.Text = page_text(page_index);
 		label.VisibleRatio = 0f;
 		last_visible = 0;
 		// The first letter of a page always blips.
@@ -221,8 +267,24 @@ public partial class MessageBox : CanvasLayer
 		typing.TweenCallback(Callable.From(page_done));
 	}
 
+	// A page's text; the question's last page gets the options under it, "> " on the picked one.
+	private string page_text(int index)
+	{
+		if (choices == null || index != pages.Count - 1)
+			return pages[index];
+
+		var text = pages[index];
+		for (var i = 0; i < choices.Length; i++)
+			text += (i == choice_index ? "\n> " : "\n   ") + choices[i];
+		return text;
+	}
+
 	private void page_done()
 	{
+		// The options are the way on, so the "next" arrow stays hidden.
+		if (on_choice_page)
+			return;
+
 		next_arrow.Visible = true;
 		next_arrow.Modulate = Colors.White;
 

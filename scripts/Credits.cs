@@ -20,7 +20,7 @@ public partial class Credits : Control
 	{
 		"# OROUBOROS",
 		"",
-		"\"So it was, and so it will be.\"",
+		TheEnd.CanonQuote,
 		"",
 		"",
 		"## A game by",
@@ -119,9 +119,12 @@ public partial class Credits : Control
 		column.AddThemeConstantOverride("separation", 10);
 		AddChild(column);
 
+		// The quote at the top is the line of the last ending reached (from THE END or the menu).
+		var knight_stayed = SaveGame.LastEndingKnightStayed();
+
 		foreach (var line in Lines)
 		{
-			var text = line;
+			var text = knight_stayed && line == TheEnd.CanonQuote ? TheEnd.StayedQuote : line;
 			var size = 22;
 			var color = new Color(0.95f, 0.93f, 0.88f);
 			var line_font = font;

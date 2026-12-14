@@ -4,7 +4,9 @@ using Godot;
 // Objectives.TargetLevel). Before that, trying to open it plays a short scene: the knight
 // freezes, a "!" pops over the old man, he walks over and scolds the knight, then walks back.
 // After the first time on a visit he only shouts from where he stands.
-// Once the knight has the level, it opens like any chest.
+// Once the knight has the level, the chest still stays shut: the old man opens it himself
+// and gives it away when the knight talks to him (OldManNpc). Until then he shouts
+// "talk to me first".
 [Tool]
 public partial class OldMansChest : Chest
 {
@@ -19,6 +21,10 @@ public partial class OldMansChest : Chest
 		"OLD MAN: I can see you from here, you know!\n\n"
 		+ "Not until you're stronger.";
 
+	[Export(PropertyHint.MultilineText)] public string talk_first_text { get; set; } =
+		"OLD MAN: Not so fast, young knight!\n\n"
+		+ "Come and talk to me first. That chest isn't going anywhere.";
+
 	private const float WalkSpeed = 45f;
 	// How far below the knight the old man stops.
 	private const float StopDistance = 20f;
@@ -28,12 +34,37 @@ public partial class OldMansChest : Chest
 
 	protected override bool try_open(PlayerCombat player)
 	{
-		if (player.level >= Objectives.TargetLevel)
-			return true;
+		if (in_scene)
+			return false;
 
-		if (!in_scene)
+		if (player.level >= Objectives.TargetLevel)
+			shout_talk_first(player);
+		else
 			play_scold(player);
 		return false;
+	}
+
+	// He stays where he is and calls the knight over.
+	private void shout_talk_first(PlayerCombat player)
+	{
+		var knight = player.GetParent<Node2D>();
+		var old_man = GetNodeOrNull<Node2D>(old_man_path);
+		in_scene = true;
+		AudioManager.Instance?.PlayTalkMusic();
+		knight.SetPhysicsProcess(false);
+		if (knight is CharacterBody2D character)
+			character.Velocity = Vector2.Zero;
+
+		if (old_man != null)
+		{
+			pop_exclamation(old_man);
+			(old_man as OldManNpc)?.FaceToward(knight.GlobalPosition);
+		}
+		say(talk_first_text, () =>
+		{
+			(old_man as OldManNpc)?.FaceDown();
+			finish(knight);
+		});
 	}
 
 	private void play_scold(PlayerCombat player)

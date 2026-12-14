@@ -83,6 +83,19 @@ public partial class Chest : Area2D
 	// A chest that is locked for now can say why here and return false.
 	protected virtual bool try_open(PlayerCombat player) => true;
 
+	// Opened by someone else in a scene (the old man gives his chest): the reward goes to
+	// player as usual, then "after" runs once the reward text is closed.
+	public void OpenFor(PlayerCombat player, System.Action after)
+	{
+		void on_closed()
+		{
+			box.Closed -= on_closed;
+			after?.Invoke();
+		}
+		box.Closed += on_closed;
+		open(player);
+	}
+
 	private void open(PlayerCombat player)
 	{
 		opened = true;

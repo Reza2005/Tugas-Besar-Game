@@ -80,6 +80,27 @@ public static class SaveGame
 			GD.PushError($"Could not mark file {CurrentSlot} as finished: {error}");
 	}
 
+	// Which ending was reached last, from any file. Kept in its own small file, so the credits
+	// on the title screen can show that ending's line.
+	private const string LastEndingPath = "user://last_ending.cfg";
+
+	public static void RecordEnding(bool knight_stayed)
+	{
+		var config = new ConfigFile();
+		config.SetValue("ending", "knight_stayed", knight_stayed);
+		var error = config.Save(LastEndingPath);
+		if (error != Error.Ok)
+			GD.PushError($"Could not save the last ending: {error}");
+	}
+
+	// True if the last ending reached was the one where the knight stayed behind.
+	public static bool LastEndingKnightStayed()
+	{
+		var config = new ConfigFile();
+		return config.Load(LastEndingPath) == Error.Ok
+			&& config.GetValue("ending", "knight_stayed", false).AsBool();
+	}
+
 	// True if any of the save files has been played to THE END.
 	public static bool AnyFileFinished()
 	{
