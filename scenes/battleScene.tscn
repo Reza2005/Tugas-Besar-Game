@@ -1,12 +1,8 @@
 [gd_scene format=3 uid="uid://dq7viy3jea2hr"]
 
 [ext_resource type="Script" uid="uid://cjocvfclpcknn" path="res://scripts/BattleController.cs" id="1_o08tv"]
-[ext_resource type="Texture2D" uid="uid://btj4i6sf1cx65" path="res://temp. assets/dde.jpg" id="2_hd5oe"]
 [ext_resource type="Texture2D" uid="uid://bbbubj61ex26k" path="res://icon.svg" id="2_oygwv"]
 [ext_resource type="Material" uid="uid://dhpt51d6t1xj" path="res://shaders/battle_background_material.tres" id="2_xhgvj"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xhgvj"]
-atlas = ExtResource("2_hd5oe")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ex018"]
 bg_color = Color(0.1130865, 0.3778795, 0.08188937, 1)
@@ -76,7 +72,6 @@ layout_mode = 2
 texture_filter = 1
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-texture = SubResource("AtlasTexture_xhgvj")
 expand_mode = 1
 stretch_mode = 5
 

@@ -8,17 +8,17 @@ Versi lengkapnya, termasuk status pemeriksaan dan catatan per berkas, ada di [As
 
 | Nama aset | Jenis | Pembuat | Sumber atau tautan | Lisensi | Modifikasi |
 | --- | --- | --- | --- | --- | --- |
-| knight.png | Sprite karakter utama | camelot_ (analogStudios_), versi paket Brackeys | Brackeys' Platformer Bundle; karya asal: https://kevins-moms-house.itch.io/camelot | CC0 | Versi paket dibuat dari sprite asal; perubahan oleh tim belum dikonfirmasi |
-| slime_green.png | Sprite musuh | dungeonSprites_ (analogStudios_), versi paket Brackeys | Brackeys' Platformer Bundle | CC0 | Sama seperti di atas. King Slime memakai sprite ini, diwarnai emas dan diperbesar lewat Godot |
-| slime_purple.png | Sprite musuh | dungeonSprites_ (analogStudios_), versi paket Brackeys | Brackeys' Platformer Bundle | CC0 | Versi paket dibuat dari sprite asal; perubahan oleh tim belum dikonfirmasi |
+| knight.png | Sprite karakter utama | camelot_ (analogStudios_), versi paket Brackeys | Brackeys' Platformer Bundle; karya asal: https://kevins-moms-house.itch.io/camelot | CC0 | Versi paket dibuat Brackeys dari sprite asal; tidak diubah tim (sama persis dengan unduhan paket) |
+| slime_green.png | Sprite musuh | dungeonSprites_ (analogStudios_), versi paket Brackeys | Brackeys' Platformer Bundle | CC0 | Versi paket dibuat Brackeys dari sprite asal; tidak diubah tim (sama persis dengan unduhan paket). King Slime memakai sprite ini, diwarnai emas dan diperbesar lewat Godot |
+| slime_purple.png | Sprite musuh | dungeonSprites_ (analogStudios_), versi paket Brackeys | Brackeys' Platformer Bundle | CC0 | Versi paket dibuat Brackeys dari sprite asal; tidak diubah tim (sama persis dengan unduhan paket) |
 | old_man_sheet.png | Sprite NPC kakek (diam dan jalan, 4 arah) | Tim OROUBOROS | `assets/sprites/old_man_sheet.png` | Milik tim | Digambar baru untuk game, mengikuti gaya fantasy_ (analogStudios_) |
 
 ## Tileset dan objek
 
 | Nama aset | Jenis | Pembuat | Sumber atau tautan | Lisensi | Modifikasi |
 | --- | --- | --- | --- | --- | --- |
-| world_tileset.png | Tileset | RottingPixels (Four Seasons Platformer Tileset), versi paket Brackeys | Brackeys' Platformer Bundle | CC0 menurut paket Brackeys; halaman RottingPixels memakai ketentuan sendiri (boleh dipakai dan diubah, kredit tidak wajib) | Versi paket; perubahan oleh tim belum dikonfirmasi |
-| coin.png | Sprite objek | RottingPixels dan analogStudios_, versi paket Brackeys | Brackeys' Platformer Bundle | CC0 menurut paket Brackeys | Versi paket; perubahan oleh tim belum dikonfirmasi |
+| world_tileset.png | Tileset | RottingPixels (Four Seasons Platformer Tileset), versi paket Brackeys | Brackeys' Platformer Bundle | CC0 menurut paket Brackeys; halaman RottingPixels memakai ketentuan sendiri (boleh dipakai dan diubah, kredit tidak wajib) | Versi paket; tidak diubah tim (sama persis dengan unduhan paket) |
+| coin.png | Sprite objek | RottingPixels dan analogStudios_, versi paket Brackeys | Brackeys' Platformer Bundle | CC0 menurut paket Brackeys | Versi paket; tidak diubah tim (sama persis dengan unduhan paket) |
 | forest_.png, forest_ [resources].png, forest_ [bridgeVertical].png, forestPath_.png | Tileset dan objek hutan | analogStudios_ | fantasy_ (itch.io) | CC0 | Belum dikonfirmasi tim |
 | swamp_.png, swamp_ [fencesAndWalls].png, swamp_ [bridgeVertical].png | Tileset | analogStudios_ | fantasy_ (itch.io) | CC0 | Belum dikonfirmasi tim |
 | cave_.png, cave_ [resources].png | Tileset dan objek gua | analogStudios_ | fantasy_ (itch.io) | CC0 | Belum dikonfirmasi tim |
@@ -35,14 +35,14 @@ Versi lengkapnya, termasuk status pemeriksaan dan catatan per berkas, ada di [As
 | battle_theme_1.ogg | Musik battle | HydroGene | https://hydrogene.itch.io/high-quality-16-bit-music | CC0 1.0 | Tidak diubah |
 | boss_demon_king_castle.ogg | Musik battle King Slime | HydroGene | https://hydrogene.itch.io/high-quality-16-bit-music | CC0 1.0 | Tidak diubah |
 | game_over.ogg ("Dark Atmosphere to Synth") | Musik layar Game Over | Tim Beek | https://timbeek.itch.io/dystopian | Boleh dipakai di game komersial, kredit opsional (bukan lisensi CC); tidak boleh dijual terpisah | Tidak diubah. Kredit: Music by Tim Beek |
-| time_for_adventure.mp3 | Musik saat bicara dengan kakek | Brackeys dan Sofia Thirslund | Brackeys' Platformer Bundle | CC0 | Belum dikonfirmasi tim |
+| time_for_adventure.mp3 | Musik saat bicara dengan kakek | Brackeys dan Sofia Thirslund | Brackeys' Platformer Bundle | CC0 | Tidak diubah (sama persis dengan unduhan paket) |
 | glitch-orchestral-funky-hip-hop-beat.mp3 ("Orchestral Funky Hip-Hop Beat") | Musik layar judul | Glitch (https://soundcloud.com/glitch) | https://www.free-stock-music.com/glitch-orchestral-funky-hip-hop-beat.html | CC BY-NC 3.0 (non-komersial, atribusi wajib) | Tidak diubah. Atribusi: Orchestral Funky Hip-Hop Beat by Glitch \| https://soundcloud.com/glitch, Royalty Free Music by https://www.free-stock-music.com, Creative Commons / Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0), https://creativecommons.org/licenses/by-nc/3.0/ |
 
 ## Efek suara
 
 | Nama aset | Jenis | Pembuat | Sumber atau tautan | Lisensi | Modifikasi |
 | --- | --- | --- | --- | --- | --- |
-| tap.wav, hurt.wav, explosion.wav, power_up.wav, coin.wav | Efek suara | Brackeys dan Asbjørn Thirslund | Brackeys' Platformer Bundle | CC0 | Belum dikonfirmasi tim |
+| tap.wav, hurt.wav, explosion.wav, power_up.wav, coin.wav | Efek suara | Brackeys dan Asbjørn Thirslund | Brackeys' Platformer Bundle | CC0 | Tidak diubah (sama persis dengan unduhan paket) |
 | Bunyi buatan kode (`scripts/SfxSynth.cs`) | Efek suara | Tim OROUBOROS (dibuat dalam kode) | `scripts/SfxSynth.cs` | Milik tim | Dibuat dari nol dalam kode: level up, switch, salah langkah, gerbang, jatuh dan mendarat, serta bunyi bicara kakek, slime, dan objek |
 
 ## Font, ikon, shader, dan UI
@@ -52,17 +52,14 @@ Versi lengkapnya, termasuk status pemeriksaan dan catatan per berkas, ada di [As
 | PixelOperator8.ttf, PixelOperator8-Bold.ttf | Font | Jayvee Enaguas (HarvettFox96) | Pixel Operator (dafont) | CC0 1.0 | Tidak diubah |
 | Open Sans SemiBold | Font bawaan Godot | Steve Matteson, proyek Open Sans | Open Sans (GitHub) | SIL Open Font License 1.1 | Tidak diubah (bawaan engine) |
 | icon.svg | Ikon proyek | Andrea Calabró (logo Godot) | Lisensi logo Godot (GitHub) | CC BY 4.0 | Tidak diubah. Atribusi: Godot Engine Logo (c) 2017 Andrea Calabró, CC BY 4.0 |
-| menu_background.gdshader | Shader latar menu | Belum dikonfirmasi tim | `shaders/menu_background.gdshader` | Belum ditentukan | Belum dikonfirmasi tim |
-| battle_background.gdshader | Shader latar battle | Belum dikonfirmasi tim | `shaders/battle_background.gdshader` | Belum ditentukan | Belum dikonfirmasi tim |
+| menu_background.gdshader | Shader latar menu | Tim OROUBOROS | `shaders/menu_background.gdshader` | Milik tim | Ditulis tim untuk game ini |
+| battle_background.gdshader | Shader latar battle | Tim OROUBOROS | `shaders/battle_background.gdshader` | Milik tim | Ditulis tim untuk game ini |
 | Tema dan gaya tombol UI (.tres) | UI | Tim OROUBOROS | `assets/ui elements/` | Milik tim | Dibuat tim di Godot |
 | Panel HUD dan menu (PlayerHud.cs, PauseMenu.cs, OptionsMenu.cs, SaveSlotMenu.cs) | UI (digambar dalam kode) | Tim OROUBOROS | `scripts/PlayerHud.cs` dan skrip menu | Milik tim | Dibuat dari nol dalam kode; potret HUD memakai potongan knight.png (CC0) |
 
 ## Aset yang asalnya belum diketahui
 
-| Nama aset | Dipakai di | Keterangan |
-| --- | --- | --- |
-| dde.jpg (folder `temp. assets`) | Dirujuk `scenes/battleScene.tscn` dan `resources/enemies/scientist.tres` | Gambar sementara. Ganti atau hapus |
-| secguard.png (folder `temp. assets`) | Hanya dirujuk `resources/enemies/guard.tres`, yang tidak dipakai | Gambar sementara. Hapus |
+Tidak ada lagi. Gambar sementara dde.jpg dan secguard.png (folder `temp. assets`) beserta `scientist.tres` dan `guard.tres` dihapus pada 15 Desember 2026 karena tidak tampil di game.
 
 ## Aset orisinal buatan tim
 
@@ -72,8 +69,9 @@ Syaratnya minimal 4 aset buatan tim, salah satunya karakter atau objek utama, da
 2. `assets/ui elements/*.tres`: tema dan gaya tombol UI
 3. Panel HUD dan menu yang digambar dalam kode (`PlayerHud.cs`, `PauseMenu.cs`, `OptionsMenu.cs`, `SaveSlotMenu.cs`)
 4. Efek suara dan bunyi bicara buatan kode (`SfxSynth.cs`)
+5. Shader latar menu dan battle (`shaders/menu_background.gdshader`, `shaders/battle_background.gdshader`)
 
-Berkas sumber sprite kakek disimpan di `Source/old_man_sheet.png`. Tiga aset lainnya dibuat langsung di Godot atau dalam kode, jadi sumbernya adalah berkas `.tres` dan skrip yang disebut di atas.
+Berkas sumber sprite kakek disimpan di `Source/old_man_sheet.png`. Aset lainnya dibuat langsung di Godot atau dalam kode, jadi sumbernya adalah berkas `.tres`, `.gdshader`, dan skrip yang disebut di atas.
 
 ## Aset di proyek yang tidak tampil di game
 
