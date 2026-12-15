@@ -73,7 +73,7 @@ Syaratnya minimal 4 aset buatan tim, salah satunya karakter atau objek utama, da
 3. Panel HUD dan menu yang digambar dalam kode (`PlayerHud.cs`, `PauseMenu.cs`, `OptionsMenu.cs`, `SaveSlotMenu.cs`)
 4. Efek suara dan bunyi bicara buatan kode (`SfxSynth.cs`)
 
-Folder `Source/` belum dibuat.
+Berkas sumber sprite kakek disimpan di `Source/old_man_sheet.png`. Tiga aset lainnya dibuat langsung di Godot atau dalam kode, jadi sumbernya adalah berkas `.tres` dan skrip yang disebut di atas.
 
 ## Aset di proyek yang tidak tampil di game
 
