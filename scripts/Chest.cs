@@ -39,12 +39,50 @@ public partial class Chest : Area2D
 		if (prompt != null)
 			prompt.Visible = false;
 
+		fit_shapes();
+
 		box = new MessageBox();
 		AddChild(box);
 		box.Closed += on_text_closed;
 
 		BodyEntered += on_body_entered;
 		BodyExited += on_body_exited;
+	}
+
+	// The solid body covers the whole visible chest, so the knight can't stand inside it.
+	// The reach area (where E works) is 6 px bigger on every side.
+	private void fit_shapes()
+	{
+		var rect = new Rect2(-7f, -10f, 14f, 12f); // the chest drawn in code
+		if (sprite_texture != null && sprite_region.Size != Vector2.Zero)
+		{
+			var size = sprite_region.Size;
+			rect = new Rect2(-size.X / 2f, 2f - size.Y, size.X, size.Y);
+
+			// Trim the see-through edges of the sprite.
+			var image = sprite_texture.GetImage();
+			var region = image != null && !image.IsCompressed() ? image.GetRegion((Rect2I)sprite_region) : null;
+			if (region != null)
+			{
+				var used = region.GetUsedRect();
+				if (used.Size != Vector2I.Zero)
+					rect = new Rect2(rect.Position + used.Position, used.Size);
+			}
+		}
+
+		var solid = GetNodeOrNull<CollisionShape2D>("Solid/CollisionShape2D");
+		if (solid != null)
+		{
+			solid.Shape = new RectangleShape2D { Size = rect.Size };
+			solid.Position = rect.GetCenter();
+		}
+
+		var reach = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
+		if (reach != null)
+		{
+			reach.Shape = new RectangleShape2D { Size = rect.Size + new Vector2(12f, 12f) };
+			reach.Position = rect.GetCenter();
+		}
 	}
 
 	private void on_body_entered(Node2D body)
