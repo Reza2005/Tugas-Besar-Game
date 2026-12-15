@@ -30,7 +30,9 @@ Pemain menjelajahi peta dan dikejar slime. Bila tertangkap, battle bergiliran di
 
 ## Build
 
-Build Windows (ZIP): *tautan menyusul*.
+Build Windows (ZIP): https://llol25642.itch.io/orouboros
+
+Unduh ZIP, ekstrak, lalu jalankan `OROUBOROS.exe`. Biarkan file `.pck` dan folder data tetap di samping `.exe`.
 
 Menjalankan dari source:
 
