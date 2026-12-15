@@ -2,7 +2,7 @@
 
 Catatan ini mencatat perubahan game dibandingkan GDD, kapan terjadinya, dan alasannya, termasuk fitur yang dipotong atau belum ada. Nomor bagian mengikuti delapan bagian GDD.
 
-GDD ada di Google Drive. Draf 3 (4 Desember 2026) sudah diterima tim. Draf 4 (6 Desember 2026) masih berupa saran di dokumen yang sama dan belum diterima tim.
+Versi final GDD (15 Desember 2026) ada di [GDD.pdf](GDD.pdf). Versi ini menerima semua saran Draf 4 dan menyesuaikan isinya dengan game saat ini. Draf sebelumnya ada di Google Drive: Draf 3 (4 Desember 2026) dan Draf 4 (6 Desember 2026, berupa saran).
 
 Kolom Alasan yang bertanda *belum diisi tim* memang belum punya alasan tertulis di GDD, jadi tim perlu mengisinya.
 
@@ -37,6 +37,9 @@ Kolom Alasan yang bertanda *belum diisi tim* memang belum punya alasan tertulis 
 | 14 Des 2026 | 4. Mekanik | Slime tidak lagi diam: PATROL, CHASE, RETURN dengan A\* (sight 64 px, lepas 112 px, batas 128 px dari rumah, kecepatan 40, tanda "!" 0,4 s, tenang 3 s setelah Retreat). King Slime tidak berubah | Fitur wajib UAS nomor 6: musuh tiga state dengan pencarian jalur |
 | 14 Des 2026 | 5, 6 | Ringkasan main (waktu main, musuh dikalahkan, level, total XP) di Game Over dan THE END; jumlah musuh ikut tersimpan di save | Fitur wajib UAS nomor 3 dan 4: skor atau waktu di luar objek pemain dan hasil akhir di Game Over |
 | 14 Des 2026 | 7. Umpan balik | Animasi ksatria (idle, walk, sprint) lewat AnimationTree dengan dua ambang | Fitur wajib UAS nomor 7: perpindahan klip lewat parameter state machine |
+| 14 Des 2026 | 2, 4, 5 | Sprite kakek buatan tim dengan animasi jalan; bunyi ketik per tokoh; kakek membuka petinya di level 4; quest kunci; pilihan Give atau Keep dengan dua ending; menu Jeda, Settings, dan simpan diseragamkan; peti ketiga di hutan; bunyi objective dihapus | *Belum diisi tim* |
+| 15 Des 2026 | 4, 7, 8 | Collision objek disesuaikan dengan gambarnya; pohon dan objek menutupi ksatria saat ksatria di belakangnya; musik judul diganti ke Orchestral Funky Hip-Hop Beat (Glitch, CC BY-NC 3.0); gambar sementara dihapus; build Windows di itch.io | Temuan saat uji coba tim; asal dan lisensi musik judul lama tidak diketahui |
+| 15 Des 2026 | Semua | GDD versi final ([GDD.pdf](GDD.pdf)) | Menerima saran Draf 4 dan mencatat isi game saat ini |
 
 ## Fitur di GDD yang belum ada di game
 
