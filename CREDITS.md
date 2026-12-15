@@ -19,11 +19,11 @@ Versi lengkapnya, termasuk status pemeriksaan dan catatan per berkas, ada di [As
 | --- | --- | --- | --- | --- | --- |
 | world_tileset.png | Tileset | RottingPixels (Four Seasons Platformer Tileset), versi paket Brackeys | Brackeys' Platformer Bundle | CC0 menurut paket Brackeys; halaman RottingPixels memakai ketentuan sendiri (boleh dipakai dan diubah, kredit tidak wajib) | Versi paket; tidak diubah tim (sama persis dengan unduhan paket) |
 | coin.png | Sprite objek | RottingPixels dan analogStudios_, versi paket Brackeys | Brackeys' Platformer Bundle | CC0 menurut paket Brackeys | Versi paket; tidak diubah tim (sama persis dengan unduhan paket) |
-| forest_.png, forest_ [resources].png, forest_ [bridgeVertical].png, forestPath_.png | Tileset dan objek hutan | analogStudios_ | fantasy_ (itch.io) | CC0 | Belum dikonfirmasi tim |
-| swamp_.png, swamp_ [fencesAndWalls].png, swamp_ [bridgeVertical].png | Tileset | analogStudios_ | fantasy_ (itch.io) | CC0 | Belum dikonfirmasi tim |
-| cave_.png, cave_ [resources].png | Tileset dan objek gua | analogStudios_ | fantasy_ (itch.io) | CC0 | Belum dikonfirmasi tim |
-| forestVillageObjects_.png, redHouse_0_0.png | Objek desa dan rumah | analogStudios_ (Kevin's Mom's House) | forestVillage_ (itch.io) | CC0 | Belum dikonfirmasi tim |
-| interior_.png, interiorObjects_.png, books_.png | Tileset dan objek interior | analogStudios_ (Kevin's Mom's House) | forestVillage_ (itch.io) | CC0 | Belum dikonfirmasi tim |
+| forest_.png, forest_ [resources].png, forest_ [bridgeVertical].png, forestPath_.png | Tileset dan objek hutan | analogStudios_ | fantasy_ (itch.io) | CC0 | Tidak dimodifikasi |
+| swamp_.png, swamp_ [fencesAndWalls].png, swamp_ [bridgeVertical].png | Tileset | analogStudios_ | fantasy_ (itch.io) | CC0 | Tidak dimodifikasi |
+| cave_.png, cave_ [resources].png | Tileset dan objek gua | analogStudios_ | fantasy_ (itch.io) | CC0 | Tidak dimodifikasi |
+| forestVillageObjects_.png, redHouse_0_0.png | Objek desa dan rumah | analogStudios_ (Kevin's Mom's House) | forestVillage_ (itch.io) | CC0 | Tidak dimodifikasi |
+| interior_.png, interiorObjects_.png, books_.png | Tileset dan objek interior | analogStudios_ (Kevin's Mom's House) | forestVillage_ (itch.io) | CC0 | Tidak dimodifikasi |
 
 ## Musik
 
