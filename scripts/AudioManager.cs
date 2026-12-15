@@ -42,7 +42,7 @@ public partial class AudioManager : Node
 	private AudioStreamPlayer menu_player;
 
 	// The title screen has its own song.
-	private const string MenuMusicPath = "res://assets/music/For You (Instrumental).mp3";
+	private const string MenuMusicPath = "res://assets/music/glitch-orchestral-funky-hip-hop-beat.mp3";
 	private const string TitleScenePath = "res://scenes/Title_Screen.tscn";
 	private const string FileSelectScenePath = "res://scenes/File_Select.tscn";
 	private const string CreditsScenePath = "res://scenes/Credits.tscn";
