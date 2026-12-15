@@ -56,6 +56,7 @@ Kartu bergerak lewat kolom Brainstorm → Tasks → Test (diperiksa anggota lain
 
 ## Dokumen
 
+- Game Design Document (final): [docs/GDD.pdf](docs/GDD.pdf)
 - Catatan perubahan GDD: [docs/CHANGELOG-GDD.md](docs/CHANGELOG-GDD.md)
 - Kredit aset: [CREDITS.md](CREDITS.md)
 - Daftar fitur dari papan lama: [docs/ROADMAP.md](docs/ROADMAP.md), ide yang belum diambil: [docs/IDEAS.md](docs/IDEAS.md)
