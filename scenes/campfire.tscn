@@ -41,7 +41,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nnhtf"]
-size = Vector2(12, 10)
+size = Vector2(14, 16)
 
 [node name="Campfire" type="StaticBody2D" unique_id=723373634]
 script = ExtResource("1_54scn")
@@ -51,7 +51,6 @@ sprite_frames = SubResource("SpriteFrames_uuv2d")
 animation = &"campfire"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1330728856]
-position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_nnhtf")
 
 [node name="HealArea" type="Area2D" parent="." unique_id=191114094]

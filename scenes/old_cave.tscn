@@ -18,6 +18,9 @@ size = Vector2(22, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_old_door"]
 size = Vector2(40, 28)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mushroom"]
+size = Vector2(12, 6)
+
 [node name="OldCave" type="Node2D" unique_id=1887279929]
 y_sort_enabled = true
 
@@ -121,6 +124,14 @@ region_rect = Rect2(32, 48, 32, 32)
 position = Vector2(296, 82)
 shape = SubResource("RectangleShape2D_big_rock")
 
+[node name="MushroomShape" type="CollisionShape2D" parent="Decor" unique_id=1840011001]
+position = Vector2(130, 47)
+shape = SubResource("RectangleShape2D_mushroom")
+
+[node name="Mushroom2Shape" type="CollisionShape2D" parent="Decor" unique_id=1840011002]
+position = Vector2(222, 47)
+shape = SubResource("RectangleShape2D_mushroom")
+
 [node name="DarkRock" type="Sprite2D" parent="." unique_id=1180095127]
 z_index = -1
 position = Vector2(232, 186)
@@ -129,16 +140,18 @@ region_enabled = true
 region_rect = Rect2(80, 64, 16, 16)
 
 [node name="Mushroom" type="Sprite2D" parent="." unique_id=2025923882]
-position = Vector2(130, 36)
+position = Vector2(130, 52)
 texture = ExtResource("5_caveres")
 region_enabled = true
 region_rect = Rect2(16, 16, 16, 32)
+offset = Vector2(0, -16)
 
 [node name="Mushroom2" type="Sprite2D" parent="." unique_id=849869739]
-position = Vector2(222, 36)
+position = Vector2(222, 52)
 texture = ExtResource("5_caveres")
 region_enabled = true
 region_rect = Rect2(32, 16, 16, 32)
+offset = Vector2(0, -16)
 
 [node name="OldDoorLook" type="Node2D" parent="." unique_id=1315487771]
 
